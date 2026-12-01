@@ -49,6 +49,15 @@ html, body {
 /* Every chrome strip keeps its natural height; only #stage flexes. */
 #wrap > * { flex: none; }
 
+/* v3.7.2 in-game chrome (body.in-game is set by showSheet while a run
+ * is live): the title and wallet rows step aside so the jar gets
+ * their height — they are lobby furniture (the score header keeps
+ * SCORE/BEST/NEXT/MENU on screen). The state flips only at run
+ * boundaries (resetRun / sheets), never mid-run, so the playfield
+ * size is stable while playing. */
+body.in-game #title,
+body.in-game #walletBar { display: none; }
+
 #title {
   text-align: center;
   font-size: 27px;
@@ -111,26 +120,42 @@ header {
 #muteBtn:active, #menuBtn:active { transform: scale(0.96); }
 
 /* ---------- level bar ---------- */
+/* v3.7.2: a compact TWO-LINE bar by design — line 1: level name +
+ * drops left; line 2: goal + progress. The old single row let the
+ * centred goal wrap into a tall 3-4 line stack on narrow phones
+ * ("Target: buat Lapis Legit" stacked word by word), eating the
+ * jar's height. Every field is nowrap now; the goal ellipsizes
+ * rather than wrapping (the intro card shows it in full). */
 #levelBar {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  row-gap: 0;
   background: #7a3c07;
   color: #ffe9bd;
   border-radius: 10px;
-  padding: 6px 12px;
-  font-size: 12.5px;
+  padding: 5px 10px;
+  font-size: 11.5px;
   font-weight: 700;
+  line-height: 1.3;
 }
 #levelBar.hidden { display: none; }
-#lvlName { color: #ffb340; letter-spacing: 0.08em; }
-#lvlGoal { flex: 1; text-align: center; font-weight: 600; }
-#lvlProg { color: #ffd98a; }
-#lvlDrops { color: #fff; }
+#lvlName { color: #ffb340; letter-spacing: 0.04em; white-space: nowrap; }
+#lvlGoal { order: 3; flex: 1 1 50%; min-width: 0; text-align: left; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#lvlProg { order: 4; color: #ffd98a; white-space: nowrap; margin-left: auto; }
+#lvlDrops { order: 2; color: #fff; white-space: nowrap; margin-left: auto; }
 
 /* ---------- combo meter ---------- */
 #comboWrap {
-  height: 40px;
+  /* v3.7.2: the reserve exists ONLY while a run is live (body.in-game).
+   * Collapsing it when the combo is merely inactive was rejected: the
+   * meter appears mid-play, and growing the row then would shrink the
+   * stage and move the jar's floor under a live pile. Keyed to the
+   * run instead, the height is constant from the first drop to the
+   * result sheet — and the lobby gets the 40px back. */
+  height: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -139,6 +164,7 @@ header {
   opacity: 0;
   transition: opacity 0.18s ease;
 }
+body.in-game #comboWrap { height: 40px; }
 #comboWrap.on { opacity: 1; }
 #comboText {
   font-weight: 900;
@@ -200,13 +226,14 @@ header {
 #stage.armed { border-color: #ff5c39; cursor: crosshair; }
 
 #game {
-  /* The canvas is a replaced element with a 420x640 intrinsic size:
-   * capping both dimensions makes it scale DOWN with its aspect ratio
-   * preserved to fit whatever space #stage got, centred by the auto
-   * margins. Its rect therefore always matches the drawn playfield,
-   * so the pointer mapping (rect-based, in game.js) stays exact. */
-  width: auto;
-  height: auto;
+  /* v3.7.2: game.js (fitPlayfield) sets this canvas's px width/height
+   * explicitly so it fills #stage edge-to-edge at the ADAPTIVE logical
+   * height H (420 wide, H = stage aspect clamped to 460..680) — the
+   * jar is full-width on every phone, never pillarboxed. The auto
+   * margins centre it when a clamp leaves a margin. Its rect always
+   * matches the drawn playfield exactly, so the rect-based pointer
+   * mapping in game.js stays exact. Before JS runs it shows at its
+   * intrinsic 420x640, capped to the stage. */
   max-width: 100%;
   max-height: 100%;
   margin: auto;
@@ -424,22 +451,31 @@ body.themed .lvl-btn.boss { border-color: var(--accent); }
   #hint { display: none; }
 }
 
+/* On phone-height screens the hint line also steps aside DURING a run
+ * (it stays in the lobby, and Cara Main explains the same controls);
+ * every pixel of a short screen belongs to the jar while playing. */
+@media (max-height: 920px) {
+  body.in-game #hint { display: none; }
+}
+
 /* Short phones (down to 360x640): slim the fixed chrome so the jar
  * keeps a usable share of the viewport; tall panels scroll a little
  * sooner inside their sheets. Nothing here hides anything essential —
  * the power bar and the merge-chain strip always stay on screen. */
 @media (max-height: 720px) {
-  #wrap { padding: 6px 8px 8px; gap: 4px; }
+  #wrap { padding: 6px 8px 8px; gap: 3px; }
   #title { font-size: 22px; }
-  header { padding: 4px 8px; }
-  .next-box canvas { width: 36px; height: 36px; }
+  header { padding: 3px 8px; }
+  .score-box .value { font-size: 19px; }
+  .next-box canvas { width: 30px; height: 30px; }
   #walletBar { padding: 3px 10px; }
-  #levelBar { padding: 4px 10px; }
-  #comboWrap { height: 30px; }
+  #levelBar { padding: 3px 10px; font-size: 11px; }
+  body.in-game #comboWrap { height: 30px; }
   #levelGrid { max-height: 190px; }
   #skinRow, #collectionGrid { max-height: 190px; }
   #gachaStage { min-height: 170px; }
-  .power { min-height: 48px; }
+  .power { min-height: 44px; padding: 5px 4px 4px; }
+  .power small { font-size: 9.5px; }
 }
 
 /* =====================================================================
@@ -1285,7 +1321,7 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
   </div>
   <p id="powerHint" class="hidden"></p>
 
-  <canvas id="strip" width="420" height="92"></canvas>
+  <canvas id="strip" width="420" height="64"></canvas>
   <p id="hint">Move to aim &bull; click or release to drop &bull; match two of the same kue to merge them. Quick merges build a COMBO! Powers: tap SAMBAL/BUANG then tap a kue; ADUK shakes the jar.</p>
 </div>
 
@@ -1969,6 +2005,18 @@ var GOSONG_R = 30;
 var GOSONG_LIFE = 20; // seconds
 
 var W = 420, H = 640;          // logical playfield size (portrait)
+/* v3.7.2: the jar's logical HEIGHT is adaptive. W stays 420; H is
+ * derived from the stage's rendered aspect (fitPlayfield below) so
+ * the canvas fills the stage's full WIDTH on any phone instead of
+ * pillarboxing at the old fixed 420:640. H clamps to [H_MIN, H_MAX]:
+ * 460 keeps a phone jar playable (below it the stacking room between
+ * LINE_Y and the floor gets too tight for the big tiers), 680 caps
+ * very tall screens near the classic proportions. Everything that
+ * depends on the jar's height — physics floor (world.height), the
+ * background, scenery anchoring, the drop guide — reads the live H,
+ * and the top-anchored constants (LINE_Y, DROP_Y, boss art) are
+ * height-independent, so gameplay is identical at min and max H. */
+var H_MIN = 460, H_MAX = 680;
 var LINE_Y = 118;              // danger line
 var DROP_Y = 64;               // where snacks are released
 var DROP_COOLDOWN = 0.45;      // seconds between drops
@@ -2108,15 +2156,48 @@ function fitCanvas(c, w, h) {
   c.height = h * dpr;
   c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
 }
+var STRIP_H = 64;              // evolution strip height, tight to its content
 fitCanvas(canvas, W, H);
 fitCanvas(nextCanvas, 72, 72);
-fitCanvas(stripCanvas, W, 92);
+fitCanvas(stripCanvas, W, STRIP_H);
 fitCanvas(bossPortraitEl, 300, 180);
 
 function showSheet(which) {
   for (var i = 0; i < SHEETS.length; i++) {
     if (SHEETS[i] === which) SHEETS[i].classList.remove('hidden');
     else SHEETS[i].classList.add('hidden');
+  }
+  // In-game state (no sheet up = a run is live): the CSS gives the
+  // jar the title/wallet rows' space and reserves the combo meter's
+  // height for the whole run, so the playfield never resizes mid-run.
+  document.body.classList.toggle('in-game', which === null);
+}
+
+/* v3.7.2: size the canvas to the stage and derive the logical H from
+ * the stage's rendered aspect. The canvas CSS box is set explicitly
+ * (px) to the largest 420:H box that fits the stage — in practice
+ * that is the stage's full width with the height the aspect dictates.
+ * Runs from the frame loop (cheap early-out when nothing changed),
+ * so resizes, rotations and chrome show/hide transitions (lobby ->
+ * in-game) all refit. In the DOM-stub harness the stage has no
+ * clientWidth and this is a no-op: tests there keep the classic 640. */
+var fittedStageW = -1, fittedStageH = -1;
+function fitPlayfield() {
+  if (!stageEl) return;
+  var sw = stageEl.clientWidth, sh = stageEl.clientHeight;
+  if (typeof sw !== 'number' || typeof sh !== 'number' || sw < 60 || sh < 60) return;
+  if (sw === fittedStageW && sh === fittedStageH) return;
+  fittedStageW = sw; fittedStageH = sh;
+  var h = Math.round(W * sh / sw);
+  if (h < H_MIN) h = H_MIN; else if (h > H_MAX) h = H_MAX;
+  var scale = Math.min(sw / W, sh / h);
+  canvas.style.width = Math.max(10, Math.floor(W * scale)) + 'px';
+  canvas.style.height = Math.max(10, Math.floor(h * scale)) + 'px';
+  if (h !== H) {
+    H = h;
+    fitCanvas(canvas, W, H);       // backing store matches the new field
+    if (world) world.height = H;   // the physics floor follows at once
+    buildBackground();             // jar art is pre-rendered per H
   }
 }
 
@@ -4487,7 +4568,7 @@ function comboAssist() {
       onMerge(nb); // the free merge resolves like any other merge
     } else {
       powers.sambal++;
-      popups.push({ x: W / 2, y: 252, text: 'PERCIKAN! +1 SAMBAL', life: 1.0, max: 1.0, color: '#c2185b' });
+      popups.push({ x: W / 2, y: Math.round(H * 0.39), text: 'PERCIKAN! +1 SAMBAL', life: 1.0, max: 1.0, color: '#c2185b' });
       sndEarn();
     }
     assistDepth--;
@@ -4503,7 +4584,7 @@ function comboAssist() {
     var grant = names[earnCycle % 3];
     earnCycle++;
     powers[grant]++;
-    popups.push({ x: W / 2, y: 252, text: 'BADAI KOMBO! +1 ' + grant.toUpperCase() + (burnt.length ? ' • GOSONG BERSIH!' : ''), life: 1.2, max: 1.2, color: '#c2185b' });
+    popups.push({ x: W / 2, y: Math.round(H * 0.39), text: 'BADAI KOMBO! +1 ' + grant.toUpperCase() + (burnt.length ? ' • GOSONG BERSIH!' : ''), life: 1.2, max: 1.2, color: '#c2185b' });
     sndEarn();
     assistDepth--;
     updatePowerUI();
@@ -5002,29 +5083,29 @@ function drop() {
 function drawStrip() {
   var c = stripCtx;
   var skin = SKINS[currentSkin];
-  c.clearRect(0, 0, W, 92);
+  c.clearRect(0, 0, W, STRIP_H);
   var slot = W / TIERS.length;
   for (var i = 0; i < TIERS.length; i++) {
     var cx = slot * i + slot / 2;
-    var rr = Math.max(4.5, TIERS[i].r * 0.24);
+    var rr = Math.max(4.5, TIERS[i].r * 0.22);
     c.save();
     if (i > highestTier) c.globalAlpha = 0.35;
-    drawSnack(c, i, cx, 24, rr, i * 131 + 7);
+    drawSnack(c, i, cx, 21, rr, i * 131 + 7);
     c.restore();
     c.fillStyle = i <= highestTier ? skin.stripInk : skin.stripDim;
     c.font = '600 7.5px system-ui, sans-serif';
     c.textAlign = 'center';
     var words = TIERS[i].name.split(' ');
     if (words.length > 1 && TIERS[i].name.length > 9) {
-      c.fillText(words[0], cx, 56);
-      c.fillText(words.slice(1).join(' '), cx, 65);
+      c.fillText(words[0], cx, 44);
+      c.fillText(words.slice(1).join(' '), cx, 54);
     } else {
-      c.fillText(TIERS[i].name, cx, 60);
+      c.fillText(TIERS[i].name, cx, 51);
     }
     if (i < TIERS.length - 1) {
       c.fillStyle = skin.stripDim;
       c.font = '9px system-ui, sans-serif';
-      c.fillText('›', cx + slot / 2, 28);
+      c.fillText('›', cx + slot / 2, 25);
     }
   }
 }
@@ -5050,23 +5131,24 @@ function drawNext() {
 function drawSkinScene(c, id) {
   var motif = SKIN_MOTIFS[id];
   if (!motif) return;
-  // Layer 1: giant watermark motif behind the play area.
+  // Layer 1: giant watermark motif behind the play area. (Anchored to
+  // the jar's vertical centre, so it follows the adaptive H.)
   c.save();
   c.globalAlpha = id === 'wayang' ? 0.20 : 0.12;
   var s = 330 / 80;
-  c.translate(W / 2, 315);
+  c.translate(W / 2, Math.round(H * 0.49));
   c.scale(s, s);
   c.translate(-40, -28);
   motif(c);
   c.restore();
-  // Layer 2: faint repeating mini-motif texture.
+  // Layer 2: faint repeating mini-motif texture (rows spread over H).
   c.save();
   c.globalAlpha = 0.05;
   var ms = 46 / 80;
   for (var gy = 0; gy < 5; gy++) {
     for (var gx = 0; gx < 4; gx++) {
       c.save();
-      c.translate(30 + gx * 100 + (gy % 2) * 46, 150 + gy * 96);
+      c.translate(30 + gx * 100 + (gy % 2) * 46, 140 + gy * (H - 240) / 4);
       c.scale(ms, ms);
       c.translate(-40, -28);
       motif(c);
@@ -5077,11 +5159,11 @@ function drawSkinScene(c, id) {
   // Layer 3: named set pieces.
   c.save();
   if (id === 'wayang') { // the kelir puppet screen: a warm glow behind centre
-    var rg = c.createRadialGradient(W / 2, 300, 40, W / 2, 300, 280);
+    var rg = c.createRadialGradient(W / 2, H * 0.47, 40, W / 2, H * 0.47, H * 0.44);
     rg.addColorStop(0, 'rgba(255,190,80,0.20)');
     rg.addColorStop(1, 'rgba(255,190,80,0)');
     c.fillStyle = rg;
-    c.fillRect(0, 20, W, 560);
+    c.fillRect(0, 20, W, H - 40);
   } else if (id === 'malam') { // lantern string across the top of the jar
     c.beginPath();
     c.moveTo(4, 6);
@@ -5104,7 +5186,7 @@ function drawSkinScene(c, id) {
     for (var ry = 0; ry < 3; ry++) {
       for (var bx = 0; bx < 6; bx++) {
         c.beginPath();
-        c.arc(36 + bx * 70, 176 + ry * 74, 24, Math.PI * 1.05, Math.PI * 1.95);
+        c.arc(36 + bx * 70, H * 0.27 + ry * H * 0.115, 24, Math.PI * 1.05, Math.PI * 1.95);
         c.stroke();
       }
     }
@@ -5136,7 +5218,7 @@ function drawSkinScene(c, id) {
     c.fillStyle = 'rgba(201,162,39,0.13)';
     var cpos = [[52, 170], [330, 150], [120, 300], [368, 330], [60, 450], [300, 470], [180, 560]];
     for (var ci2 = 0; ci2 < cpos.length; ci2++) {
-      var cxp = cpos[ci2][0], cyp = cpos[ci2][1];
+      var cxp = cpos[ci2][0], cyp = cpos[ci2][1] * H / 640; // scale with the adaptive jar height
       polyS(c, [cxp - 13, cyp + 8, cxp - 13, cyp - 6, cxp - 5, cyp + 1, cxp, cyp - 10, cxp + 5, cyp + 1, cxp + 13, cyp - 6, cxp + 13, cyp + 8], 'rgba(201,162,39,0.13)');
     }
   }
@@ -5350,6 +5432,7 @@ var lastTime = 0;
 var stripTimer = 0;
 function frame(now) {
   requestAnimationFrame(frame);
+  fitPlayfield(); // adaptive jar height: refits only when the stage moved
   if (!lastTime) lastTime = now;
   var dt = Math.min((now - lastTime) / 1000, 1 / 30);
   lastTime = now;
@@ -5615,6 +5698,7 @@ powerBtns.buang.addEventListener('click', function () { userGestured = true; arm
 applySkin(currentSkin);
 resetRun({ mode: 'endless', pool: 'std', drops: null, powers: { sambal: 1, aduk: 1, buang: 1 } });
 openMenu(); // the game opens on the menu; the empty jar idles behind it
+fitPlayfield(); // size the jar to this screen before the first frame
 PortalSDK.loadingFinished();
 requestAnimationFrame(frame);
 
@@ -5624,6 +5708,8 @@ window.__KUE__ = {
   LEVELS: LEVELS,
   SKINS: SKINS,
   getWorld: function () { return world; },
+  getH: function () { return H; }, // v3.7.2: the adaptive logical jar height
+  fitPlayfield: function () { fitPlayfield(); },
   getScore: function () { return score; },
   getBest: function () { return best; },
   getCurrentTier: function () { return currentTier; },
