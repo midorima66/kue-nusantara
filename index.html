@@ -2138,8 +2138,8 @@ function genLevel(n) {
   var type = types[n % 4];
   var goal, drops;
   var pool = pools[(n + 1) % 4];
-  if (type === 'score') { goal = { type: type, value: Math.round((3400 + 5400 * t) / 100) * 100 }; drops = Math.round(60 - 8 * t); }
-  else if (type === 'merges') { goal = { type: type, value: Math.round(30 + 18 * t) }; drops = Math.round(58 - 3 * t); }
+  if (type === 'score') { goal = { type: type, value: Math.round((3400 + 5400 * t) / 100) * 100 }; drops = Math.round(63 - 2 * t); }
+  else if (type === 'merges') { goal = { type: type, value: Math.round(30 + 18 * t) }; drops = Math.round(58 + 9 * t); }
   /* v3.7.3 (merges curve): the old ramp demanded 0.55 -> 1.44 merges per
    * drop across the ladder, but strong play sustains ~0.85-0.9 (measured
    * over the whole playthrough; L53 won at exactly 46/46 on attempt 5,
@@ -2148,13 +2148,32 @@ function genLevel(n) {
    * 41-46 vs 48) to value 30 + 18t over drops 58 - 3t: ~0.52 -> ~0.85
    * merges/drop, the measured strong-play ceiling.
    * See BUILD-NOTES v3.7.3. */
+  /* v3.8.2 fairness audit (all 100 levels, playthrough data + mass math;
+   * see BUILD-NOTES v3.8.2): the top of the merges ramp still sat AT the
+   * ceiling — L97 (47 in 55 = 0.855/drop) took 5 attempts on the final
+   * v3.7.3 curve and L77/L89/L93 won at 98-100% of budget. The merges
+   * budget now GROWS with t instead of shrinking (58 + 9t: 58 -> 67),
+   * so the required rate eases to 0.52 -> ~0.70 across the ladder.
+   * Same audit, two sibling curves: generated tier-9 levels were
+   * mass-rich (x1.5) but concentration-poor — five of them needed
+   * 4-6 attempts, every fail reaching tier 8 with drops exhausted —
+   * so tier drops went 120 - 5t -> 144 - 5t (+20%, in two steps: at
+   * +10% six of seven flagged tier levels verified within 1-3
+   * attempts, but L34 still blocked at 0/4 — its fails reach tier 8
+   * with drops exhausted, so concentration time is the binding
+   * constraint and the full band was used); and generated
+   * score levels tightened too fast (L96 needed 163.5 score/drop and
+   * its win consumed 52/52 drops), so score drops went 60 - 8t ->
+   * 63 - 2t (a first re-check at 60 - 2t still had L96 winning at
+   * 56/58, so +3 more across the family). Goal values, pools,
+   * bosses: untouched. */
   /* v3.7.3 balance fix: a tier-9 goal (Tumpeng) embodies 2^9 = 512 base
    * units of dropped mass, but the rotation paired every tier level with
    * the 'small' pool (~2.5 units/drop x 70-85 drops = ~175-210 units) —
    * mathematically impossible. Tier levels now draw from the 'big' pool
    * (~6.8 units/drop) with a ~100-drop budget (~650 units expected),
    * the same medicine as hand-designed L12/L17. See BUILD-NOTES v3.7.3. */
-  else if (type === 'tier') { goal = { type: type, value: 9 }; drops = Math.round(120 - 5 * t); pool = 'big'; }
+  else if (type === 'tier') { goal = { type: type, value: 9 }; drops = Math.round(144 - 5 * t); pool = 'big'; }
   else { goal = { type: type, value: 5 }; drops = Math.round(45 - 5 * t); }
   var pw = [{ sambal: 2, aduk: 1, buang: 2 }, { sambal: 1, aduk: 2, buang: 1 }, { sambal: 2, aduk: 2, buang: 2 }];
   return {
