@@ -2901,7 +2901,7 @@ function renderSkinGallery(container) {
         var sw = document.createElement('span');
         sw.className = 'gsw sw-' + id;
         card.appendChild(sw);
-        paintSkinArt(sw, id, 80, 56);
+        paintSkinArt(sw, id, 80, 56, { cakes: true });
         var rar = document.createElement('span');
         if (sk.gacha) {
           rar.className = 'rar rar-' + sk.rarity;
@@ -3179,7 +3179,7 @@ function renderShop() {
       var sw = document.createElement('span');
       sw.className = 'gsw sw-' + id;
       card.appendChild(sw);
-      paintSkinArt(sw, id, 80, 56);
+      paintSkinArt(sw, id, 80, 56, { cakes: true });
       var rar = document.createElement('span');
       rar.className = 'rar rar-' + sk.rarity;
       rar.textContent = RARITY_LABEL[sk.rarity];
@@ -3366,19 +3366,201 @@ function layeredRect(c, x, y, hw, hh, rad, colors) {
   c.stroke();
 }
 
+/* ---------------- Cake palettes per skin (v3.9) ----------------
+ * Niccolò's ask: "saya ingin kue nya punya skin" — an equipped skin
+ * must restyle THE CAKES THEMSELVES, not just the jar scene. And his
+ * clarification: only for a skin the player OWNS (shop/gacha/level)
+ * and has EQUIPPED — "di shop dulu kalo mereka mau gitu". No
+ * ownership = default cakes, enforced in cakeSkinId() below: the
+ * palette is derived from the equipped id ONLY when skinUnlocked()
+ * passes, so no code path (UI, save import, test hook) can dress
+ * the cakes in an unowned skin.
+ *
+ * How: snackPalDefault() holds the exact colours drawSnack has
+ * always used (the Dapur look is pixel-identical). Every other skin
+ * gets a SKIN_CAKE transform — a hue rotation + saturation/lightness
+ * scaling applied to the whole default palette. A rigid transform
+ * preserves the palette's internal hue/lightness separation, so the
+ * 10 tiers stay pairwise distinct under every skin by construction
+ * (asserted in tests for several skins). On top of the recolour,
+ * each cake wears the skin's motif stamp (spark/star/flower/wave…)
+ * in the skin's accent colours. Shapes, sizes and faces never
+ * change — only colours + the stamp.
+ *
+ * Performance: palettes are precomputed once per equip (applySkin)
+ * into CPAL; the per-frame path is plain string lookups — no
+ * gradients, no shadowBlur, no colour math while playing. Pieces
+ * are re-drawn every frame from CPAL, so switching skins mid-run
+ * restyles the settled pile on the next frame (nothing is cached
+ * per piece). Shop/gallery tiles preview the same restyle (gated
+ * by ownership there too: an unowned tile shows default cakes). */
+function snackPalDefault() {
+  return [
+    { base: '#57b25e', accent: '#b06a28', accentD: '#8a5423' },
+    { base: '#eec987' },
+    { base: '#3e9c4f', base2: '#57b25e' },
+    { base: '#dda13e' },
+    { layers: ['#f28bb4', '#fff3e0', '#8bc98b', '#fff3e0', '#f28bb4', '#fff3e0', '#8bc98b'] },
+    { base: '#f3e5c3', base2: '#f8eed6', accent: '#a5672f', accentD: '#8a5423' },
+    { base: '#f6bd4a' },
+    { layers: ['#b57e22', '#eec25e', '#b57e22', '#eec25e', '#b57e22', '#eec25e', '#b57e22', '#eec25e', '#b57e22', '#eec25e', '#b57e22'] },
+    { base: '#86c86a' },
+    { base: '#f7c948', leaf: '#3f9142', leaf2: '#55a84f', accent: '#e23b3b', side1: '#e2703a', side2: '#8a5423', side3: '#f3e5c3' }
+  ];
+}
+var SNACK_PAL = snackPalDefault();
+var CPAL = SNACK_PAL;   // active cake palette (rebuilt by applySkin)
+var CAKE_MOTIF = null;  // active motif stamp spec, or null (Dapur)
+
+var SKIN_CAKE = {
+  malam:     { dh: 185, sat: 1.05, lit: 1.00, motif: 'star',     a: '#ffd23c', b: '#ff5ca8' },
+  emas:      { dh: -22, sat: 0.95, lit: 1.05, motif: 'spark',    a: '#c99612', b: '#fff3c4' },
+  klepon:    { dh: 12,  sat: 1.12, lit: 0.99, motif: 'sprinkle', a: '#ffffff', b: '#2e9e4f' },
+  sunda:     { dh: 20,  sat: 1.06, lit: 0.97, motif: 'leaf',     a: '#7ac74f', b: '#1d5c33' },
+  jogja:     { dh: -16, sat: 0.92, lit: 0.96, motif: 'dot',      a: '#8a5a22', b: '#e8cf9f' },
+  eskrim:    { dh: 42,  sat: 0.78, lit: 1.10, motif: 'sprinkle', a: '#ff5ca8', b: '#4a90d9' },
+  lapisby:   { dh: -8,  sat: 1.06, lit: 1.00, motif: 'dot',      a: '#8a5a22', b: '#f7c948' },
+  bali:      { dh: 48,  sat: 1.02, lit: 1.01, motif: 'flower',   a: '#ff9ec4', b: '#ffe066' },
+  kamboja:   { dh: 24,  sat: 0.74, lit: 1.10, motif: 'flower',   a: '#ff9ec4', b: '#ffd23c' },
+  rajaampat: { dh: 78,  sat: 1.00, lit: 1.00, motif: 'wave',     a: '#5ee7df', b: '#0b5fa5' },
+  batik:     { dh: 88,  sat: 0.95, lit: 0.98, motif: 'wave',     a: '#7fb2ff', b: '#ffffff' },
+  wayang:    { dh: -30, sat: 0.95, lit: 0.94, motif: 'spark',    a: '#d4a017', b: '#8a5a22' },
+  bugis:     { dh: 125, sat: 1.14, lit: 1.02, motif: 'sprinkle', a: '#ff5c39', b: '#57b25e' },
+  padang:    { dh: -36, sat: 1.06, lit: 0.97, motif: 'spark',    a: '#f7c948', b: '#e23b3b' },
+  tumpeng:   { dh: -12, sat: 1.08, lit: 1.03, motif: 'crown',    a: '#c99612', b: '#e23b3b' },
+  mahkota:   { dh: 14,  sat: 1.18, lit: 1.05, motif: 'crown',    a: '#ffd23c', b: '#7a4fd0' }
+};
+
+function hexToHsl(hex) {
+  var r = parseInt(hex.slice(1, 3), 16) / 255,
+      g = parseInt(hex.slice(3, 5), 16) / 255,
+      b = parseInt(hex.slice(5, 7), 16) / 255;
+  var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, s = 0;
+  if (mx !== mn) {
+    var d = mx - mn;
+    s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+    if (mx === r) h = (g - b) / d + (g < b ? 6 : 0);
+    else if (mx === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60;
+  }
+  return [h, s, l];
+}
+function hslToHex(h, s, l) {
+  h = ((h % 360) + 360) % 360;
+  s = Math.min(1, Math.max(0, s));
+  l = Math.min(1, Math.max(0, l));
+  var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, r, g, b;
+  if (h < 60) { r = c; g = x; b = 0; }
+  else if (h < 120) { r = x; g = c; b = 0; }
+  else if (h < 180) { r = 0; g = c; b = x; }
+  else if (h < 240) { r = 0; g = x; b = c; }
+  else if (h < 300) { r = x; g = 0; b = c; }
+  else { r = c; g = 0; b = x; }
+  function q(v) { var n = Math.round((v + m) * 255); return (n < 16 ? '0' : '') + n.toString(16); }
+  return '#' + q(r) + q(g) + q(b);
+}
+function xformHex(hex, spec) {
+  var hsl = hexToHsl(hex);
+  return hslToHex(hsl[0] + spec.dh, hsl[1] * spec.sat, hsl[2] * spec.lit);
+}
+/* Build the cake palette + motif for a skin id. 'dapur' (and any id
+ * without a SKIN_CAKE entry) returns the untouched default palette. */
+function buildCakePal(id) {
+  var spec = SKIN_CAKE[id];
+  if (!spec) return { pal: SNACK_PAL, motif: null };
+  var pal = SNACK_PAL.map(function (t) {
+    var o = {};
+    for (var k in t) {
+      var v = t[k];
+      o[k] = Array.isArray(v) ? v.map(function (col) { return xformHex(col, spec); }) : xformHex(v, spec);
+    }
+    return o;
+  });
+  return { pal: pal, motif: spec };
+}
+/* The skin whose style the CAKES wear: the equipped skin, but only
+ * while the player actually owns/unlocks it — otherwise Dapur.
+ * This is the single gate that keeps unowned skins off the cakes. */
+function cakeSkinId() {
+  return skinUnlocked(currentSkin) ? currentSkin : 'dapur';
+}
+/* The skin's motif stamp, drawn small at a cake's top-right —
+ * clear of every tier's face and inside (or on the platter of)
+ * every tier's silhouette. Pure fills/strokes, no gradients. */
+function drawCakeMotif(c, spec, x, y, s) {
+  var a = spec.a, b = spec.b, i;
+  if (spec.motif === 'spark') {
+    c.beginPath();
+    c.moveTo(x, y - s);
+    c.quadraticCurveTo(x, y, x + s, y);
+    c.quadraticCurveTo(x, y, x, y + s);
+    c.quadraticCurveTo(x, y, x - s, y);
+    c.quadraticCurveTo(x, y, x, y - s);
+    c.fillStyle = a;
+    c.fill();
+    circle(c, x, y, s * 0.22, b);
+  } else if (spec.motif === 'star') {
+    var pts = [];
+    for (i = 0; i < 10; i++) {
+      var ang = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? s * 0.45 : s;
+      pts.push(x + Math.cos(ang) * rad, y + Math.sin(ang) * rad);
+    }
+    polyS(c, pts, a, null, 0);
+  } else if (spec.motif === 'dot') {
+    circle(c, x, y - s * 0.45, s * 0.34, a);
+    circle(c, x - s * 0.55, y + s * 0.42, s * 0.34, b);
+    circle(c, x + s * 0.55, y + s * 0.42, s * 0.34, a);
+  } else if (spec.motif === 'sprinkle') {
+    var offs = [[-0.6, -0.4, a], [0.15, -0.65, b], [0.65, -0.1, a], [-0.25, 0.3, b], [0.35, 0.55, a]];
+    for (i = 0; i < offs.length; i++) circle(c, x + offs[i][0] * s, y + offs[i][1] * s, s * 0.24, offs[i][2]);
+  } else if (spec.motif === 'flower') {
+    flowerC(c, x, y, s * 1.05, a, b);
+  } else if (spec.motif === 'wave') {
+    c.lineWidth = Math.max(1.1, s * 0.26);
+    for (i = -1; i <= 1; i++) {
+      c.beginPath();
+      c.moveTo(x + i * s * 0.66 - s * 0.34, y + s * 0.2);
+      c.arc(x + i * s * 0.66, y + s * 0.2, s * 0.34, Math.PI, Math.PI * 2);
+      c.strokeStyle = a;
+      c.stroke();
+      c.beginPath();
+      c.moveTo(x + i * s * 0.66 - s * 0.34, y + s * 0.74);
+      c.arc(x + i * s * 0.66, y + s * 0.74, s * 0.34, Math.PI, Math.PI * 2);
+      c.strokeStyle = b;
+      c.stroke();
+    }
+  } else if (spec.motif === 'leaf') {
+    c.save();
+    c.translate(x, y);
+    c.rotate(-0.6);
+    c.beginPath();
+    c.ellipse(0, 0, s, s * 0.45, 0, 0, Math.PI * 2);
+    c.fillStyle = a;
+    c.fill();
+    c.restore();
+    segC(c, x - s * 0.7, y + s * 0.7, x + s * 0.7, y - s * 0.7, b, Math.max(1, s * 0.18));
+  } else if (spec.motif === 'crown') {
+    polyS(c, [x - s, y + s * 0.7, x - s, y - s * 0.4, x - s * 0.45, y + s * 0.05, x, y - s * 0.75,
+              x + s * 0.45, y + s * 0.05, x + s, y - s * 0.4, x + s, y + s * 0.7], a, null, 0);
+    circle(c, x, y + s * 0.28, s * 0.2, b);
+  }
+}
+
 function drawSnack(c, tier, x, y, r, seed) {
   seed = seed || (tier * 131 + 7);
+  var P = CPAL[tier]; // v3.9: the equipped (owned) skin's cake palette
   switch (tier) {
     case 0: // Klepon — green glutinous ball rolled in coconut (it IS a ball)
-      baseBall(c, x, y, r, '#57b25e');
+      baseBall(c, x, y, r, P.base);
       speckles(c, x, y, r, seed, 7, 'rgba(255,255,255,0.9)', r * 0.07, r * 0.13);
       speckles(c, x, y, r, seed + 3, 5, 'rgba(30,110,40,0.5)', r * 0.06, r * 0.1);
-      circle(c, x + r * 0.42, y + r * 0.48, r * 0.17, '#b06a28'); // palm-sugar heart peeking out
-      circle(c, x + r * 0.42, y + r * 0.48, r * 0.09, '#8a5423');
+      circle(c, x + r * 0.42, y + r * 0.48, r * 0.17, P.accent); // palm-sugar heart peeking out
+      circle(c, x + r * 0.42, y + r * 0.48, r * 0.09, P.accentD);
       face(c, x, y, r);
       break;
     case 1: // Onde-Onde — sesame-coated ball
-      baseBall(c, x, y, r, '#eec987');
+      baseBall(c, x, y, r, P.base);
       speckles(c, x, y, r, seed, 16, 'rgba(255,250,230,0.95)', r * 0.05, r * 0.08);
       speckles(c, x, y, r, seed + 5, 6, 'rgba(190,140,60,0.55)', r * 0.05, r * 0.08);
       face(c, x, y, r);
@@ -3389,7 +3571,7 @@ function drawSnack(c, tier, x, y, r, seed) {
         c.save();
         rrectPath(c, x - hw, y - hh, hw * 2, hh * 2, hh);
         c.clip();
-        c.fillStyle = '#3e9c4f';
+        c.fillStyle = P.base;
         c.fillRect(x - hw - 2, y - hh - 2, hw * 2 + 4, hh * 2 + 4);
         c.fillStyle = 'rgba(255,255,255,0.10)'; // pancake bands along the roll
         c.fillRect(x - hw * 0.5, y - hh - 2, r * 0.15, hh * 2 + 4);
@@ -3405,7 +3587,7 @@ function drawSnack(c, tier, x, y, r, seed) {
         c.fillStyle = 'rgba(255,255,255,0.22)';
         c.fill();
         // the roll's end, with its spiral, on the right
-        circle(c, x + hw * 0.55, y, r * 0.35, '#57b25e');
+        circle(c, x + hw * 0.55, y, r * 0.35, P.base2);
         c.beginPath();
         c.arc(x + hw * 0.55, y, r * 0.21, 0.4, 0.4 + Math.PI * 1.5);
         c.lineWidth = r * 0.07;
@@ -3433,12 +3615,12 @@ function drawSnack(c, tier, x, y, r, seed) {
         // crimp bumps along the dome (their outer halves survive the fill)
         for (var k = 0; k < 7; k++) {
           var p = domePoint(0.25 + k * (Math.PI - 0.5) / 6);
-          circle(c, p[0], p[1], r * 0.1, '#dda13e');
+          circle(c, p[0], p[1], r * 0.1, P.base);
         }
         c.save();
         path();
         c.clip();
-        c.fillStyle = '#dda13e';
+        c.fillStyle = P.base;
         c.fillRect(x - hw - 2, y - top - 2, hw * 2 + 4, top + bot + 4);
         speckles(c, x, y, r * 0.85, seed, 14, 'rgba(160,105,30,0.6)', r * 0.05, r * 0.1);
         speckles(c, x, y, r * 0.85, seed + 9, 6, 'rgba(255,225,160,0.7)', r * 0.05, r * 0.09);
@@ -3451,29 +3633,28 @@ function drawSnack(c, tier, x, y, r, seed) {
       })();
       break;
     case 4: // Kue Lapis — a square layered slice
-      layeredRect(c, x, y, r * 0.7, r * 0.7, r * 0.12,
-        ['#f28bb4', '#fff3e0', '#8bc98b', '#fff3e0', '#f28bb4', '#fff3e0', '#8bc98b']);
+      layeredRect(c, x, y, r * 0.7, r * 0.7, r * 0.12, P.layers);
       break;
     case 5: // Serabi — a flat wide disc with a lacy edge and domed centre
       (function () {
         var rx = r * 0.96, ry = r * 0.6, cy = y + r * 0.12;
         for (var i = 0; i < 14; i++) { // lacy rim bumps
           var a = i / 14 * Math.PI * 2;
-          circle(c, x + Math.cos(a) * rx * 0.92, cy + Math.sin(a) * ry * 0.92, r * 0.09, '#f3e5c3');
+          circle(c, x + Math.cos(a) * rx * 0.92, cy + Math.sin(a) * ry * 0.92, r * 0.09, P.base);
         }
         c.beginPath();
         c.ellipse(x, cy, rx, ry, 0, 0, Math.PI * 2);
-        c.fillStyle = '#f3e5c3';
+        c.fillStyle = P.base;
         c.fill();
         c.lineWidth = Math.max(1.5, r * 0.05);
         c.strokeStyle = SNACK_RIM;
         c.stroke();
         c.beginPath(); // domed centre
         c.ellipse(x, cy - ry * 0.14, rx * 0.72, ry * 0.64, 0, 0, Math.PI * 2);
-        c.fillStyle = '#f8eed6';
+        c.fillStyle = P.base2;
         c.fill();
-        circle(c, x, cy - ry * 0.12, r * 0.3, '#a5672f'); // palm-sugar heart
-        circle(c, x, cy - ry * 0.12, r * 0.2, '#8a5423');
+        circle(c, x, cy - ry * 0.12, r * 0.3, P.accent); // palm-sugar heart
+        circle(c, x, cy - ry * 0.12, r * 0.2, P.accentD);
         c.save();
         c.beginPath();
         c.ellipse(x, cy, rx, ry, 0, 0, Math.PI * 2);
@@ -3496,7 +3677,7 @@ function drawSnack(c, tier, x, y, r, seed) {
         c.save();
         path();
         c.clip();
-        c.fillStyle = '#f6bd4a';
+        c.fillStyle = P.base;
         c.fillRect(x - tw - 2, y - th - 2, tw * 2 + 4, th + bh + 4);
         c.strokeStyle = 'rgba(200,130,30,0.35)'; // fibrous strands
         c.lineWidth = Math.max(1, r * 0.03);
@@ -3524,8 +3705,7 @@ function drawSnack(c, tier, x, y, r, seed) {
       })();
       break;
     case 7: // Lapis Legit — a rectangular block of many thin layers
-      layeredRect(c, x, y, r * 0.82, r * 0.55, r * 0.1,
-        ['#b57e22', '#eec25e', '#b57e22', '#eec25e', '#b57e22', '#eec25e', '#b57e22', '#eec25e', '#b57e22', '#eec25e', '#b57e22']);
+      layeredRect(c, x, y, r * 0.82, r * 0.55, r * 0.1, P.layers);
       break;
     case 8: // Bolu Pandan — a chiffon slice with the ring hole
       (function () {
@@ -3541,7 +3721,7 @@ function drawSnack(c, tier, x, y, r, seed) {
         c.save();
         path();
         c.clip();
-        c.fillStyle = '#86c86a';
+        c.fillStyle = P.base;
         c.fillRect(x - r, y - r, r * 2, r * 2);
         speckles(c, x, y, r * 0.85, seed, 10, 'rgba(90,150,60,0.5)', r * 0.05, r * 0.09);
         speckles(c, x, y, r * 0.85, seed + 4, 6, 'rgba(215,245,190,0.55)', r * 0.04, r * 0.07);
@@ -3560,8 +3740,8 @@ function drawSnack(c, tier, x, y, r, seed) {
       })();
       break;
     case 9: // Tumpeng — the giant yellow rice cone on a banana leaf
-      circle(c, x, y, r, '#3f9142');                       // banana-leaf platter
-      circle(c, x, y, r * 0.88, '#55a84f');
+      circle(c, x, y, r, P.leaf);                       // banana-leaf platter
+      circle(c, x, y, r * 0.88, P.leaf2);
       c.beginPath();                                        // leaf veins
       c.strokeStyle = 'rgba(20,90,25,0.45)';
       c.lineWidth = Math.max(1.2, r * 0.03);
@@ -3576,7 +3756,7 @@ function drawSnack(c, tier, x, y, r, seed) {
       c.lineTo(x + r * 0.58, y + r * 0.42);
       c.lineTo(x, y - r * 0.8);
       c.closePath();
-      c.fillStyle = '#f7c948';
+      c.fillStyle = P.base;
       c.fill();
       c.lineWidth = Math.max(1.5, r * 0.04);
       c.strokeStyle = 'rgba(150,100,10,0.4)';
@@ -3588,12 +3768,14 @@ function drawSnack(c, tier, x, y, r, seed) {
       c.closePath();
       c.fillStyle = 'rgba(220,160,30,0.5)';
       c.fill();
-      circle(c, x, y - r * 0.8, r * 0.09, '#e23b3b');        // chilli on top
-      circle(c, x - r * 0.3, y + r * 0.55, r * 0.1, '#e2703a'); // side dishes
-      circle(c, x + r * 0.32, y + r * 0.52, r * 0.1, '#8a5423');
-      circle(c, x + r * 0.05, y + r * 0.62, r * 0.09, '#f3e5c3');
+      circle(c, x, y - r * 0.8, r * 0.09, P.accent);        // chilli on top
+      circle(c, x - r * 0.3, y + r * 0.55, r * 0.1, P.side1); // side dishes
+      circle(c, x + r * 0.32, y + r * 0.52, r * 0.1, P.side2);
+      circle(c, x + r * 0.05, y + r * 0.62, r * 0.09, P.side3);
       break;
   }
+  // v3.9: the equipped skin's motif stamp on every cake (none for Dapur)
+  if (CAKE_MOTIF) drawCakeMotif(c, CAKE_MOTIF, x + r * 0.44, y - r * 0.36, Math.max(2.2, r * 0.18));
 }
 
 /* ---------------- Skin tile artwork (v3.2) ----------------
@@ -3902,7 +4084,7 @@ var SKIN_MOTIFS = {
     circle(c, 51, 35, 1.8, '#4a90d9');
   }
 };
-function drawSkinArt(c, id, W, H) {
+function drawSkinArt(c, id, W, H, opts) {
   var stops = SKIN_BG[id] || SKIN_BG.dapur;
   var grad = c.createLinearGradient(0, 0, W, H);
   for (var i = 0; i < stops.length; i++) grad.addColorStop(stops[i][0], stops[i][1]);
@@ -3920,16 +4102,37 @@ function drawSkinArt(c, id, W, H) {
     }
   }
   var motif = SKIN_MOTIFS[id];
-  if (!motif) return;
-  var s = Math.min(W / 80, H / 56);
-  c.save();
-  c.translate(W / 2, H / 2);
-  c.scale(s, s);
-  c.translate(-40, -28);
-  motif(c);
-  c.restore();
+  if (motif) {
+    var s = Math.min(W / 80, H / 56);
+    if (opts && opts.cakes) s *= 0.84; // make room for the cake row
+    c.save();
+    c.translate(W / 2, H / 2 - ((opts && opts.cakes) ? H * 0.09 : 0));
+    c.scale(s, s);
+    c.translate(-40, -28);
+    motif(c);
+    c.restore();
+  }
+  // v3.9: gallery/shop tiles preview the cakes wearing this skin —
+  // in the skin's palette only when the player owns the skin
+  // (skinUnlocked), otherwise in the default Dapur palette. The
+  // arena gate (cakeSkinId) is the same rule: no ownership, no
+  // styled cakes anywhere.
+  if (opts && opts.cakes) {
+    var savedPal = CPAL, savedMotif = CAKE_MOTIF, savedRim = SNACK_RIM;
+    var ck = buildCakePal(skinUnlocked(id) ? id : 'dapur');
+    CPAL = ck.pal;
+    CAKE_MOTIF = ck.motif;
+    SNACK_RIM = SKINS[id].rim;
+    var cr = Math.min(W, H) * 0.17, ccy = H - cr * 1.04;
+    drawSnack(c, 0, W * 0.18, ccy, cr, 7);
+    drawSnack(c, 4, W * 0.5, ccy, cr, 4 * 131 + 7);
+    drawSnack(c, 9, W * 0.82, ccy, cr, 9 * 131 + 7);
+    CPAL = savedPal;
+    CAKE_MOTIF = savedMotif;
+    SNACK_RIM = savedRim;
+  }
 }
-function paintSkinArt(el, id, cw, ch) {
+function paintSkinArt(el, id, cw, ch, opts) {
   var cv = el.querySelector('canvas.skin-art');
   if (!cv) {
     cv = document.createElement('canvas');
@@ -3938,7 +4141,7 @@ function paintSkinArt(el, id, cw, ch) {
   }
   cv.width = cw;
   cv.height = ch;
-  drawSkinArt(cv.getContext('2d'), id, cw, ch);
+  drawSkinArt(cv.getContext('2d'), id, cw, ch, opts);
 }
 
 /* ---------------- Boss artwork (v3.3) ----------------
@@ -5823,6 +6026,11 @@ function applySkin(id) {
   document.body.setAttribute('data-skin', id);
   document.body.classList.toggle('themed', !!SKINS[id].gacha);
   SNACK_RIM = SKINS[id].rim;
+  // v3.9: rebuild the cake palette — gated by ownership via
+  // cakeSkinId(), so the cakes wear the skin only while it is owned.
+  var ck = buildCakePal(cakeSkinId());
+  CPAL = ck.pal;
+  CAKE_MOTIF = ck.motif;
   try { localStorage.setItem('kueSkin', id); } catch (e) { /* ignore */ }
   touchSaved();
   buildBackground();
@@ -6313,6 +6521,18 @@ window.__KUE__ = {
   },
   getSkin: function () { return currentSkin; },
   skinUnlocked: skinUnlocked,
+  /* v3.9: cake-palette test accessors */
+  getCakePal: function () { return JSON.parse(JSON.stringify(CPAL)); },
+  cakePalFor: function (id) { return JSON.parse(JSON.stringify(buildCakePal(id).pal)); },
+  getCakeSkin: function () { return cakeSkinId(); },
+  getDefaultPal: function () { return JSON.parse(JSON.stringify(SNACK_PAL)); },
+  paintSnack: function (tier, r) {
+    var cv = document.createElement('canvas');
+    cv.width = 220;
+    cv.height = 220;
+    drawSnack(cv.getContext('2d'), tier, 110, 110, r || 60, tier * 131 + 7);
+    return cv;
+  },
   dropAt: function (x, tier) {
     aimX = x;
     aimTX = x;
