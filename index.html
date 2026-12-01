@@ -26,18 +26,28 @@ html, body {
   background: #241407 radial-gradient(circle at 50% 0%, #3d2410 0%, #241407 60%);
   color: #3a2410;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  min-height: 100%;
+  /* The app is exactly one viewport tall — the document itself never
+   * scrolls (v3.7.1 fix: on tall-content phones the page used to scroll,
+   * pushing the top strips off-screen and the bottom bars below the
+   * fold). Only overlay sheets scroll, internally. */
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 #wrap {
   max-width: 440px;
   margin: 0 auto;
-  padding: 10px 10px 16px;
+  padding: 8px 10px 10px;
+  height: 100vh;  /* fallback for browsers without dvh */
+  height: 100dvh; /* tracks the phone browser's visible viewport */
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 6px;
 }
+/* Every chrome strip keeps its natural height; only #stage flexes. */
+#wrap > * { flex: none; }
 
 #title {
   text-align: center;
@@ -166,6 +176,12 @@ header {
 /* ---------- stage & sheets ---------- */
 #stage {
   position: relative;
+  /* The one flexible row of the app column: whatever height the fixed
+   * chrome leaves over is the jar's. min-height: 0 lets it shrink below
+   * the canvas's intrinsic 640px on short screens. */
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
   border-radius: 14px;
   overflow: hidden;
   border: 3px solid #d9a75a;
@@ -184,8 +200,16 @@ header {
 #stage.armed { border-color: #ff5c39; cursor: crosshair; }
 
 #game {
-  width: 100%;
+  /* The canvas is a replaced element with a 420x640 intrinsic size:
+   * capping both dimensions makes it scale DOWN with its aspect ratio
+   * preserved to fit whatever space #stage got, centred by the auto
+   * margins. Its rect therefore always matches the drawn playfield,
+   * so the pointer mapping (rect-based, in game.js) stays exact. */
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
   display: block;
   touch-action: none;
   cursor: pointer;
@@ -194,13 +218,15 @@ header {
 
 .sheet {
   position: absolute;
-  inset: 0;
+  inset: 0; /* bounded by #stage, which lives inside the 100dvh column —
+             * a sheet can never be taller than the viewport */
   background: rgba(36, 18, 4, 0.74);
   display: flex;
   align-items: center;
   justify-content: center;
   line-height: 1.4;
-  overflow-y: auto;
+  overflow-y: auto; /* the ONLY scrolling in the app: inside the sheet */
+  overscroll-behavior: contain;
   padding: 10px;
   z-index: 5;
 }
@@ -396,6 +422,24 @@ body.themed .lvl-btn.boss { border-color: var(--accent); }
 
 @media (max-height: 760px) {
   #hint { display: none; }
+}
+
+/* Short phones (down to 360x640): slim the fixed chrome so the jar
+ * keeps a usable share of the viewport; tall panels scroll a little
+ * sooner inside their sheets. Nothing here hides anything essential —
+ * the power bar and the merge-chain strip always stay on screen. */
+@media (max-height: 720px) {
+  #wrap { padding: 6px 8px 8px; gap: 4px; }
+  #title { font-size: 22px; }
+  header { padding: 4px 8px; }
+  .next-box canvas { width: 36px; height: 36px; }
+  #walletBar { padding: 3px 10px; }
+  #levelBar { padding: 4px 10px; }
+  #comboWrap { height: 30px; }
+  #levelGrid { max-height: 190px; }
+  #skinRow, #collectionGrid { max-height: 190px; }
+  #gachaStage { min-height: 170px; }
+  .power { min-height: 48px; }
 }
 
 /* =====================================================================
