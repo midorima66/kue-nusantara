@@ -1909,14 +1909,14 @@ var LEVELS = [
     boss: { name: 'Kue Delapan Jam', art: 'delapanjam', hp: 550, shakeEvery: 10, gosongEvery: 2, bonus: 100,
             flavour: 'Kue Palembang yang dikukus DELAPAN JAM penuh sampai gula merahnya jadi karamel pekat mengkilap. Satu loyang bisa seharian — langka banget!' } },
   { name: 'Kombo Badai',   goal: { type: 'combo',  value: 5 },    drops: 55, pool: 'std',   powers: { sambal: 1, aduk: 2, buang: 1 } },
-  { name: 'Tumpeng Agung', goal: { type: 'tier',   value: 9 },    drops: 95, pool: 'std',   powers: { sambal: 2, aduk: 2, buang: 2 } },
+  { name: 'Tumpeng Agung', goal: { type: 'tier',   value: 9 },    drops: 110, pool: 'big',   powers: { sambal: 2, aduk: 2, buang: 2 } },
   { name: 'Panen Skor',    goal: { type: 'score',  value: 3000 }, drops: 60, pool: 'std',   powers: { sambal: 2, aduk: 1, buang: 2 } },
   { name: 'Rantai Panjang', goal: { type: 'merges', value: 26 },  drops: 50, pool: 'small', powers: { sambal: 1, aduk: 2, buang: 1 } },
   { name: 'Bos Engkak Ketan', goal: { type: 'boss', value: 0 },   drops: 100, pool: 'std',  powers: { sambal: 2, aduk: 2, buang: 2 },
     boss: { name: 'Engkak Ketan', art: 'engkak', hp: 700, shakeEvery: 8, gosongEvery: 2, bonus: 150,
             flavour: 'Kue lapis ketan dari Lampung — lengket, legit, berlapis-lapis dari beras ketan dan santan kental. Tetangga sebelah aja sudah jarang yang masih bisa bikin!' } },
   { name: 'Toples Neraka', goal: { type: 'score',  value: 3400 }, drops: 60, pool: 'big',   powers: { sambal: 2, aduk: 1, buang: 2 } },
-  { name: 'Jalan Tumpeng', goal: { type: 'tier',   value: 9 },    drops: 85, pool: 'std',   powers: { sambal: 2, aduk: 2, buang: 1 } },
+  { name: 'Jalan Tumpeng', goal: { type: 'tier',   value: 9 },    drops: 110, pool: 'big',   powers: { sambal: 2, aduk: 2, buang: 1 } },
   { name: 'Kombo Gila',    goal: { type: 'combo',  value: 5 },    drops: 45, pool: 'std',   powers: { sambal: 1, aduk: 2, buang: 1 } },
   { name: 'Gabungan Akbar', goal: { type: 'merges', value: 30 },  drops: 55, pool: 'std',   powers: { sambal: 2, aduk: 1, buang: 2 } },
   { name: 'Bos Lapis India', goal: { type: 'boss', value: 0 },    drops: 110, pool: 'std',  powers: { sambal: 2, aduk: 2, buang: 2 },
@@ -1983,14 +1983,29 @@ function genLevel(n) {
   var pools = ['std', 'big', 'std', 'small'];
   var type = types[n % 4];
   var goal, drops;
+  var pool = pools[(n + 1) % 4];
   if (type === 'score') { goal = { type: type, value: Math.round((3400 + 5400 * t) / 100) * 100 }; drops = Math.round(60 - 8 * t); }
-  else if (type === 'merges') { goal = { type: type, value: Math.round(30 + 39 * t) }; drops = Math.round(55 - 7 * t); }
-  else if (type === 'tier') { goal = { type: type, value: 9 }; drops = Math.round(85 - 15 * t); }
+  else if (type === 'merges') { goal = { type: type, value: Math.round(30 + 18 * t) }; drops = Math.round(58 - 3 * t); }
+  /* v3.7.3 (merges curve): the old ramp demanded 0.55 -> 1.44 merges per
+   * drop across the ladder, but strong play sustains ~0.85-0.9 (measured
+   * over the whole playthrough; L53 won at exactly 46/46 on attempt 5,
+   * L57 blocked at 45/48 after 6 attempts). The ramp was softened in two
+   * steps (L77 landed 1-2 short six times running; L93 then stalled at
+   * 41-46 vs 48) to value 30 + 18t over drops 58 - 3t: ~0.52 -> ~0.85
+   * merges/drop, the measured strong-play ceiling.
+   * See BUILD-NOTES v3.7.3. */
+  /* v3.7.3 balance fix: a tier-9 goal (Tumpeng) embodies 2^9 = 512 base
+   * units of dropped mass, but the rotation paired every tier level with
+   * the 'small' pool (~2.5 units/drop x 70-85 drops = ~175-210 units) —
+   * mathematically impossible. Tier levels now draw from the 'big' pool
+   * (~6.8 units/drop) with a ~100-drop budget (~650 units expected),
+   * the same medicine as hand-designed L12/L17. See BUILD-NOTES v3.7.3. */
+  else if (type === 'tier') { goal = { type: type, value: 9 }; drops = Math.round(120 - 5 * t); pool = 'big'; }
   else { goal = { type: type, value: 5 }; drops = Math.round(45 - 5 * t); }
   var pw = [{ sambal: 2, aduk: 1, buang: 2 }, { sambal: 1, aduk: 2, buang: 1 }, { sambal: 2, aduk: 2, buang: 2 }];
   return {
     name: GEN_NAME_A[n % 10] + ' ' + GEN_NAME_B[(n * 7) % 10],
-    goal: goal, drops: drops, pool: pools[(n + 1) % 4], powers: pw[n % 3]
+    goal: goal, drops: drops, pool: pool, powers: pw[n % 3]
   };
 }
 for (var gn = 21; gn <= 100; gn++) LEVELS.push(genLevel(gn));
