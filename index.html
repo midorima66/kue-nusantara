@@ -1206,7 +1206,7 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
   <div id="walletBar">
     <span class="coin-ico"></span>
     <span id="coinCount">0</span>
-    <span class="wallet-label">Koin Kue</span>
+    <span class="wallet-label" id="walletLabelMain">Koin Kue</span>
     <span id="vipMini" class="hidden">VIP 1</span>
   </div>
 
@@ -1240,11 +1240,11 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
     <div id="menu" class="sheet hidden">
       <div class="panel wide">
         <h1>Kue Nusantara</h1>
-        <p class="flavour">Gabungkan dua kue yang sama, naik tingkat sampai jadi Tumpeng!</p>
+        <p class="flavour" id="menuFlavour">Gabungkan dua kue yang sama, naik tingkat sampai jadi Tumpeng!</p>
         <button id="profileStrip" type="button">
           <span id="stripAvatarWrap" class="avatar-wrap frame-kayu"></span>
           <span class="strip-info"><span id="stripName">Pemain</span><span id="stripTitle"></span></span>
-          <span class="strip-go">PROFIL ▸</span>
+          <span class="strip-go" id="stripGo">PROFIL ▸</span>
         </button>
         <button id="continueBtn" type="button" class="big-btn">▶ Main Level <span id="continueLvl">1</span></button>
         <div id="levelGrid"></div>
@@ -1255,9 +1255,9 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
         </div>
         <button id="endlessBtn" type="button" class="big-btn alt">Mode Bebas — Endless</button>
         <button id="gachaBtn" type="button" class="big-btn gacha">✦ GACHA SKIN ✦</button>
-        <p class="tiny gacha-sub">Buka Toples Misteri — 100 koin per buka</p>
+        <p class="tiny gacha-sub" id="gachaSub">Buka Toples Misteri — 100 koin per buka</p>
         <button id="shopBtn" type="button" class="big-btn shop">🛒 SHOP SKIN</button>
-        <p class="tiny gacha-sub">Beli skin langsung pakai Koin Kue — tanpa gacha</p>
+        <p class="tiny gacha-sub" id="shopSub">Beli skin langsung pakai Koin Kue — tanpa gacha</p>
         <h2 class="sub">VIP</h2>
         <div id="vipBox">
           <div class="vip-head"><span id="vipLevel">VIP 0</span><span id="vipNext"></span></div>
@@ -1266,12 +1266,13 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
           <button id="dailyBtn" type="button" class="mini-btn">🎁 Bonus Harian</button>
           <p class="tiny" id="dailyMsg"></p>
         </div>
-        <h2 class="sub">Skin Toples</h2>
+        <h2 class="sub" id="menuSkinH">Skin Toples</h2>
         <div id="skinRow"></div>
-        <h2 class="sub">Pengaturan</h2>
+        <h2 class="sub" id="menuSetH">Pengaturan</h2>
         <div id="setRow">
           <button id="musicBtn" type="button" class="mini-btn">MUSIK: ON</button>
           <button id="soundBtn2" type="button" class="mini-btn">SUARA: ON</button>
+          <button id="langBtn" type="button" class="mini-btn">🌐 <b>ID</b> | EN</button>
           <button id="howBtn" type="button" class="mini-btn">CARA MAIN</button>
         </div>
         <p class="tiny" id="bestLine"></p>
@@ -1280,7 +1281,7 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
 
     <div id="profile" class="sheet hidden">
       <div class="panel wide">
-        <h1>Profil Pemain</h1>
+        <h1 id="profH">Profil Pemain</h1>
         <div id="profAvatarWrap" class="avatar-wrap big frame-kayu"></div>
         <div class="prof-name-row">
           <input id="profNameInput" type="text" maxlength="16" placeholder="Nama pemain">
@@ -1290,22 +1291,22 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
         <h2 class="sub">Avatar</h2>
         <div id="avatarGrid"></div>
         <p id="avatarHint" class="avatar-hint"></p>
-        <h2 class="sub">Rank Lokal</h2>
+        <h2 class="sub" id="profRankH">Rank Lokal</h2>
         <div id="rankBox">
           <div class="rank-head"><span id="rankName">Anak Warung</span><span id="rankPoints"></span></div>
           <div class="vip-track"><div id="rankFill"></div></div>
           <p class="tiny" id="rankNext"></p>
         </div>
-        <h2 class="sub">Statistik</h2>
+        <h2 class="sub" id="profStatsH">Statistik</h2>
         <div id="profStats"></div>
-        <h2 class="sub">Bingkai</h2>
+        <h2 class="sub" id="profFramesH">Bingkai</h2>
         <div id="frameList"></div>
-        <h2 class="sub">Gelar</h2>
+        <h2 class="sub" id="profTitlesH">Gelar</h2>
         <div id="titleList"></div>
-        <h2 class="sub">Simpanan</h2>
+        <h2 class="sub" id="profSaveH">Simpanan</h2>
         <p id="saveAuto" class="save-auto">Tersimpan otomatis ✓</p>
         <div id="saveSlots"></div>
-        <p class="save-note">Pindahkan progres ke HP / browser lain dengan <b>Kode Save</b>:</p>
+        <p class="save-note" id="saveNote">Pindahkan progres ke HP / browser lain dengan <b>Kode Save</b>:</p>
         <button id="saveExportBtn" type="button" class="mini-btn">Salin Kode Save</button>
         <textarea id="saveCodeOut" class="save-code" rows="3" readonly placeholder="Kode save muncul di sini…"></textarea>
         <textarea id="saveCodeIn" class="save-code" rows="3" placeholder="Tempel kode save dari perangkat lain di sini…"></textarea>
@@ -1317,8 +1318,8 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
 
     <div id="howto" class="sheet hidden">
       <div class="panel wide">
-        <h1>Cara Main</h1>
-        <ul class="how-list">
+        <h1 id="howH">Cara Main</h1>
+        <ul class="how-list" id="howList">
           <li><b>Geser &amp; lepas</b> untuk menjatuhkan kue ke toples (di HP: seret lalu lepas; di komputer: gerakkan mouse lalu klik).</li>
           <li><b>Dua kue yang sama</b> kalau bersentuhan akan bergabung jadi kue yang lebih besar: Klepon → Onde-Onde → … → Tumpeng!</li>
           <li><b>Kombo:</b> gabungkan kue beruntun dengan cepat untuk mengalikan skor sampai ×5.</li>
@@ -1339,8 +1340,8 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
     <div id="gacha" class="sheet hidden">
       <div class="panel wide gacha-panel">
         <h1>Gacha Skin</h1>
-        <p class="flavour">Kocok Toples Misteri dan lihat skin apa yang keluar!</p>
-        <div class="gacha-wallet"><span class="coin-ico"></span><span id="gachaCoins">0</span><span class="wallet-label">Koin Kue</span></div>
+        <p class="flavour" id="gachaFlavour">Kocok Toples Misteri dan lihat skin apa yang keluar!</p>
+        <div class="gacha-wallet"><span class="coin-ico"></span><span id="gachaCoins">0</span><span class="wallet-label" id="walletLabelGacha">Koin Kue</span></div>
         <div id="gachaStage">
           <div id="gachaFlash"></div>
           <div id="gachaBox"><div class="box-lid"></div><div class="box-body"><span>?</span></div></div>
@@ -1358,7 +1359,7 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
         </div>
         <p class="tiny" id="gachaMsg"></p>
         <p class="tiny" id="gachaOdds">Peluang: Biasa 55% • Langka 30% • Epik 12% • Legenda 3%. Skin duplikat otomatis berubah jadi koin lagi (40–400 koin tergantung rarity).</p>
-        <h2 class="sub">Koleksi Skin</h2>
+        <h2 class="sub" id="gachaCollH">Koleksi Skin</h2>
         <div id="collectionGrid"></div>
         <button id="gachaShopBtn" type="button" class="mini-btn">🛒 Beli Langsung di Shop</button>
         <button id="gachaBack" type="button" class="mini-btn">Kembali ke Lobi</button>
@@ -1368,11 +1369,11 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
     <div id="shop" class="sheet hidden">
       <div class="panel wide shop-panel">
         <h1>Shop Skin</h1>
-        <p class="flavour">Pilih skin incaranmu dan beli langsung pakai Koin Kue — tanpa acak, tanpa uang asli.</p>
-        <div class="gacha-wallet"><span class="coin-ico"></span><span id="shopCoins">0</span><span class="wallet-label">Koin Kue</span></div>
+        <p class="flavour" id="shopFlavour">Pilih skin incaranmu dan beli langsung pakai Koin Kue — tanpa acak, tanpa uang asli.</p>
+        <div class="gacha-wallet"><span class="coin-ico"></span><span id="shopCoins">0</span><span class="wallet-label" id="walletLabelShop">Koin Kue</span></div>
         <p class="tiny" id="shopMsg"></p>
         <div id="shopGrid"></div>
-        <p class="tiny">Harga menurut rarity: Biasa 300 • Langka 800 • Epik 2.000 • Legenda 5.000 koin. Skin Level (Pasar Malam, Emas) tetap hadiah menyelesaikan level — tidak dijual. Skin VIP tetap butuh level VIP-nya dulu.</p>
+        <p class="tiny" id="shopNote">Harga menurut rarity: Biasa 300 • Langka 800 • Epik 2.000 • Legenda 5.000 koin. Skin Level (Pasar Malam, Emas) tetap hadiah menyelesaikan level — tidak dijual. Skin VIP tetap butuh level VIP-nya dulu.</p>
         <button id="shopBack" type="button" class="mini-btn">Kembali ke Lobi</button>
       </div>
     </div>
@@ -1401,7 +1402,7 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
         <p id="resultStats"></p>
         <p id="resultUnlock" class="unlock"></p>
         <div id="resultSaveTip" class="save-tip hidden">
-          <span class="tip-text">💾 Progres makin jauh! Backup pakai <b>Kode Save</b> yuk, biar aman kalau ganti HP.</span>
+          <span class="tip-text" id="resultTipText">💾 Progres makin jauh! Backup pakai <b>Kode Save</b> yuk, biar aman kalau ganti HP.</span>
           <button id="resultSaveBtn" type="button" class="mini-btn">Profil → Simpanan</button>
           <button id="resultSaveX" type="button" class="tip-x" aria-label="Tutup pengingat">✕</button>
         </div>
@@ -1417,15 +1418,15 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
   <div id="powers">
     <button class="power" id="powSambal" type="button">
       <span class="pname">SAMBAL</span><span class="cnt" id="powSambalCnt">×1</span>
-      <small>ledakkan kue kecil</small>
+      <small id="powSambalSub">ledakkan kue kecil</small>
     </button>
     <button class="power" id="powAduk" type="button">
       <span class="pname">ADUK</span><span class="cnt" id="powAdukCnt">×1</span>
-      <small>kocok toples</small>
+      <small id="powAdukSub">kocok toples</small>
     </button>
     <button class="power" id="powBuang" type="button">
       <span class="pname">BUANG</span><span class="cnt" id="powBuangCnt">×1</span>
-      <small>buang 1 kue</small>
+      <small id="powBuangSub">buang 1 kue</small>
     </button>
   </div>
   <p id="powerHint" class="hidden"></p>
@@ -1838,15 +1839,17 @@ var GACHA_PRICE = 100;
  * honest: it moves whenever any game state is persisted. */
 var SAVE_TS_KEY = 'kueLastSavedAt';
 var SAVE_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+var SAVE_MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 var lastSavedAt = 0;
 try { lastSavedAt = parseInt(localStorage.getItem(SAVE_TS_KEY) || '0', 10) || 0; } catch (e) { /* ignore */ }
 function fmtSaveTime(ts) {
   var d = new Date(ts);
   function p2(n) { return (n < 10 ? '0' : '') + n; }
-  return d.getDate() + ' ' + SAVE_MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ', ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  var months = (typeof LANG !== 'undefined' && LANG === 'en') ? SAVE_MONTHS_EN : SAVE_MONTHS;
+  return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() + ', ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
 }
 function autoSaveText() {
-  return lastSavedAt > 0 ? 'Tersimpan otomatis ✓ — terakhir ' + fmtSaveTime(lastSavedAt) : 'Tersimpan otomatis ✓';
+  return lastSavedAt > 0 ? tf('autoSavedAt', fmtSaveTime(lastSavedAt)) : t('autoSaved');
 }
 function touchSaved() {
   lastSavedAt = Date.now();
@@ -1905,7 +1908,12 @@ function saveStats() { try { localStorage.setItem('kueStatsV1', JSON.stringify(s
  * the top ones are deliberately scarce (all 100 levels, every skin,
  * VIP 10). Frames are milestone avatar borders. The player equips ONE
  * frame and ONE title; both show in the profile and the lobby strip. */
-var profile = { name: 'Pemain', avatar: 'dapur', frame: 'kayu', title: '' };
+/* v3.10: the active UI language ('id' default, 'en' optional) lives
+ * INSIDE the profile object, so it rides along in every save slot
+ * and save code for free (kueProfileV1 is one of the 8 SAVE_KEYS).
+ * Old saves/codes without the field simply default to Indonesian. */
+var LANG = 'id';
+var profile = { name: 'Pemain', avatar: 'dapur', frame: 'kayu', title: '', lang: 'id' };
 try {
   var savedProf = JSON.parse(localStorage.getItem('kueProfileV1') || 'null');
   if (savedProf) {
@@ -1913,36 +1921,337 @@ try {
     if (savedProf.avatar) profile.avatar = String(savedProf.avatar);
     if (savedProf.frame) profile.frame = String(savedProf.frame);
     if (savedProf.title) profile.title = String(savedProf.title);
+    if (savedProf.lang === 'en' || savedProf.lang === 'id') { profile.lang = savedProf.lang; LANG = savedProf.lang; }
   }
 } catch (e) {}
 function saveProfile() { try { localStorage.setItem('kueProfileV1', JSON.stringify(profile)); } catch (e) {} touchSaved(); }
+/* =====================================================================
+ * LANGUAGE (v3.10) — Bahasa Indonesia (default) ⇄ English.
+ * Every player-facing string goes through t()/tf() and this table;
+ * the Indonesian column reproduces the pre-v3.10 text byte-for-byte
+ * so the default experience (and every existing test) is unchanged.
+ * PROPER NAMES are never translated: cake names (Klepon, Tumpeng…),
+ * boss cake names, skin names, power names (SAMBAL/ADUK/BUANG).
+ * ===================================================================== */
+var STR = {
+  id: {
+    coinName: 'Koin Kue',
+    autoSaved: 'Tersimpan otomatis ✓',
+    autoSavedAt: 'Tersimpan otomatis ✓ — terakhir {0}',
+    defaultName: 'Pemain',
+    musicOn: 'MUSIK: ON', musicOff: 'MUSIK: OFF',
+    soundOn: 'SUARA: ON', soundOff: 'SUARA: OFF',
+    rar_biasa: 'BIASA', rar_langka: 'LANGKA', rar_epik: 'EPIK', rar_legenda: 'LEGENDA',
+    groupLevel: 'SKIN LEVEL',
+    vipPerksBase: 'Bonus harian: {0} koin • Charge kekuatan ekstra tiap main: +{1}',
+    vipPerks7: ' • Skin Legenda "Tumpeng Agung" & "Mahkota Emas" sudah masuk pool Gacha!',
+    vipPerks3: ' • Skin Legenda "Tumpeng Agung" sudah masuk pool Gacha! VIP 7 membuka "Mahkota Emas".',
+    vipPerks0: ' • VIP 3 membuka Skin Legenda "Tumpeng Agung", VIP 7 membuka "Mahkota Emas" di Gacha.',
+    vipMax: 'MAX • total koin seumur main: {0}',
+    vipNext: '{0} / {1} koin ke VIP {2}',
+    dailyClaimed: '✓ Bonus Hari Ini Sudah Diambil',
+    dailyBtn: '🎁 Bonus Harian: +{0} koin',
+    dailyComeBack: 'Datang lagi besok ya!',
+    dailyGot: 'Bonus +{0} koin masuk! Sampai jumpa besok.',
+    dailyAlready: 'Sudah diambil — datang lagi besok ya!',
+    statusEquipped: 'Dipakai', statusEquip: 'Pakai', statusInGacha: 'Di Gacha', statusLevel: 'Level {0}',
+    pullBtn: 'BUKA {0}× • {1}',
+    gachaPoor: 'Koin Kue kurang! Main dulu untuk mengumpulkan koin.',
+    gachaShaking: 'Mengocok toples…',
+    revealDup: 'Duplikat! +{0} koin kembali.',
+    revealNew: 'Skin baru masuk koleksi!',
+    gachaMsgDup: 'Dapat duplikat — koin kembali {0}.',
+    gachaMsgNew: 'Selamat! Skin baru: {0}',
+    multiNew: '{0} skin baru!',
+    multiDup: ' Duplikat kembali {0} koin.',
+    shopEquipped: 'Dipakai ✓', shopEquip: 'Pakai', shopVipLock: '🔒 VIP {0}+',
+    shopBuy: 'Beli • {0}', shopArm: 'Yakin? {0} koin',
+    shopPoor: 'Koin Kue kurang! "{0}" harganya {1}, kamu punya {2}. Main dulu yuk!',
+    shopArmMsg: 'Ketuk sekali lagi untuk membeli "{0}" seharga {1} koin.',
+    shopBought: '🎉 Skin "{0}" masuk koleksi! Ketuk "Pakai" untuk memakainya.',
+    shopFail: 'Yah, belum bisa dibeli. Coba lagi ya!',
+    targetPrefix: 'Target: ',
+    goalBoss: 'kalahkan BOS {0}!', goalScore: 'Skor {0}', goalTier: 'buat {0}',
+    goalMerges: '{0} gabungan', goalCombo: 'kombo ×{0}',
+    progBossHp: 'HP Bos: {0}/{1}', progTierBest: 'terbaik: {0}', progComboMax: 'maks ×{0} / ×{1}',
+    resultComplete: 'Level {0} Selesai!',
+    resultStats: 'Skor {0} • Jatuhan dipakai {1}/{2} • Gabungan {3} • Kombo maks ×{4} • Koin +{5}',
+    unlockSkin: 'Skin baru terbuka: {0}!',
+    bossBonusLine: '👑 BOS TAKLUK! Bonus +{0} koin! ',
+    resultRetry: 'Ulang',
+    failTitle: 'Belum Berhasil…',
+    failJar: 'Toples kepenuhan! Targetnya {0} dari {1}.',
+    failDrops: 'Jatuhan habis sebelum target tercapai ({0}).',
+    failRetry: 'Coba Lagi',
+    overCoins: 'Koin Kue didapat: +{0}',
+    popupBossDown: 'BOS TAKLUK!',
+    popupBossShake: 'BOS MENGGUNCANG TOPLES!',
+    popupSpark: 'PERCIKAN!',
+    popupSparkSambal: 'PERCIKAN! +1 SAMBAL',
+    popupStorm: 'BADAI KOMBO! +1 {0}',
+    popupStormClean: ' • GOSONG BERSIH!',
+    popupBurnt: 'Gosong hangus!',
+    popupFull: 'PENUH!',
+    powerOut: '{0} habis! Gabungkan kue besar (tier 6+) untuk dapat charge baru.',
+    hintSambal: 'SAMBAL aktif — ketuk satu kue untuk meledakkannya + kue kecil di sekitarnya!',
+    hintBuang: 'BUANG aktif — ketuk satu kue untuk membuangnya!',
+    dropsLabel: 'Jatuhan: {0}',
+    noTitle: 'Belum ada gelar',
+    bestLine: 'Level selesai: {0}/{1} • Best Mode Bebas: {2}',
+    noTitleEquipped: 'Belum memakai gelar',
+    avatarEquipped: 'Dipakai ✓', avatarTap: 'Ketuk untuk pakai',
+    avatarLockedHint: '🔒 Avatar {0} masih terkunci — syarat: {1}.',
+    rowLocked: '🔒 Terkunci', rowEquipped: 'Dipakai ✓', rowEquip: 'Pakai', rowUnequip: 'Lepas',
+    statHighest: 'Level Tertinggi', statDone: 'Level Selesai', statStars: 'Total Bintang',
+    statBosses: 'Bos Ditaklukkan', statLifetime: 'Koin Seumur Main', statSkins: 'Skin Dimiliki',
+    statEndless: 'Skor Mode Bebas Terbaik', statCombo: 'Kombo Terbaik (satu run)',
+    statStreak: 'Menang Beruntun Terbaik', streakUnit: ' level',
+    rankPoints: '{0} poin rank',
+    rankNext: '{0} poin lagi ke {1} • Poin = total bintang + 2 × level selesai',
+    rankTop: 'Rank tertinggi! 👑 • Poin = total bintang + 2 × level selesai',
+    slotSummary: 'Level maks {0} • {1} koin • VIP {2}',
+    slotEmpty: 'Kosong',
+    slotSave: 'Simpan', slotLoad: 'Muat', slotLoadArm: 'Yakin? Ketuk lagi',
+    slotDel: 'Hapus', slotDelArm: 'Hapus? Ketuk lagi',
+    slotSaved: 'Slot {0} tersimpan ✓', slotDeleted: 'Slot {0} dihapus.',
+    codeCopied: 'Kode save dibuat & disalin ✓ — tempel di perangkat/browser lain.',
+    codeMade: 'Kode save dibuat ✓ — salin teksnya dari kotak di atas.',
+    codeInvalid: 'Kode tidak valid ✗ — progresmu TIDAK berubah. Periksa lagi kodenya.',
+    introDrops: 'Kamu punya {0} jatuhan. Toples tidak boleh meluap!',
+    introPowers: 'Kekuatan awal: Sambal ×{0} • Aduk ×{1} • Buang ×{2}. Gabungkan kue tier 6+ untuk charge tambahan.',
+    bossBanner: 'BOS LEVEL {0}',
+    bossGoalSuffix: ' HP {0} — setiap gabungan melukainya (tier × kombo)!',
+    bossStart: 'MULAI ⚔️', startBtn: 'Mulai!',
+    bossWarn: ' ⚠️ Bos mengguncang toples tiap {0} jatuhan!',
+    bossWarnGosong: ' Dia juga menjatuhkan Kue Gosong — bakar dengan SAMBAL/BUANG!',
+    menuFlavour: 'Gabungkan dua kue yang sama, naik tingkat sampai jadi Tumpeng!',
+    stripGo: 'PROFIL ▸',
+    continuePre: '▶ Main Level ',
+    navStart: '⏮ Awal', navBoss: '⚔️ Bos Berikutnya', navLatest: 'Level Terbaru ⏭',
+    endlessBtn: 'Mode Bebas — Endless',
+    gachaSub: 'Buka Toples Misteri — 100 koin per buka',
+    shopSub: 'Beli skin langsung pakai Koin Kue — tanpa gacha',
+    menuSkinH: 'Skin Toples', menuSetH: 'Pengaturan', howBtn: 'CARA MAIN',
+    profH: 'Profil Pemain', profNamePlaceholder: 'Nama pemain', profSaveName: 'SIMPAN',
+    profRankH: 'Rank Lokal', profStatsH: 'Statistik', profFramesH: 'Bingkai',
+    profTitlesH: 'Gelar', profSaveH: 'Simpanan',
+    saveNote: 'Pindahkan progres ke HP / browser lain dengan <b>Kode Save</b>:',
+    saveExportBtn: 'Salin Kode Save',
+    saveCodeOutPh: 'Kode save muncul di sini…',
+    saveCodeInPh: 'Tempel kode save dari perangkat lain di sini…',
+    saveImportBtn: 'Muat dari Kode',
+    profileBack: 'Kembali ke Lobi',
+    howH: 'Cara Main', howBack: 'Kembali',
+    howItems: [
+      '<b>Geser &amp; lepas</b> untuk menjatuhkan kue ke toples (di HP: seret lalu lepas; di komputer: gerakkan mouse lalu klik).',
+      '<b>Dua kue yang sama</b> kalau bersentuhan akan bergabung jadi kue yang lebih besar: Klepon → Onde-Onde → … → Tumpeng!',
+      '<b>Kombo:</b> gabungkan kue beruntun dengan cepat untuk mengalikan skor sampai ×5.',
+      '<b>Jangan sampai penuh!</b> Kue yang menumpuk melewati garis putus-putus terlalu lama = permainan selesai.',
+      '<b>Kekuatan:</b> SAMBAL meledakkan kue kecil, ADUK mengocok toples, BUANG membuang 1 kue. Gabungkan kue tier 6+ untuk dapat charge ekstra.',
+      '<b>Level:</b> selesaikan target tiap level untuk dapat bintang, membuka level &amp; skin baru.',
+      '<b>Level Bos (5, 10, …):</b> kalahkan kue langka raksasa sebelum jatuhan habis! Setiap gabungan melukai bos (tier × kombo). Bos bisa mengguncang toples — dan Bos Level 10 menjatuhkan <b>Kue Gosong</b> yang tidak bisa bergabung; bakar pakai SAMBAL/BUANG atau tunggu 20 detik sampai hangus sendiri.',
+      '<b>Bonus Kombo:</b> kombo ×3 memicu <b>Percikan</b> — pasangan kue terkecil di toples bergabung sendiri (atau +1 SAMBAL). Kombo ×5 memicu <b>Badai Kombo</b> — semua Kue Gosong bersih + 1 charge kekuatan gratis!',
+      '<b>Koin Kue:</b> didapat dari menggabungkan kue, menyelesaikan level, dan bonus harian VIP. Pakai untuk membuka <b>Gacha Skin</b>!',
+      '<b>Shop Skin:</b> kalau lagi mengincar satu skin tertentu, beli langsung di Shop pakai Koin Kue — harganya menurut rarity (Biasa 300, Langka 800, Epik 2.000, Legenda 5.000). Gacha lebih murah tapi acak; Shop lebih mahal tapi pasti dapat yang kamu mau.',
+      '<b>Rank Lokal:</b> poin rank = total bintang + 2 × level selesai. Naikkan rankmu dari Anak Warung sampai Legenda Nusantara — lihat kemajuannya di Profil.',
+      '<b>VIP:</b> makin banyak koin seumur main yang kamu kumpulkan, makin tinggi level VIP-mu — bonus koin harian lebih besar dan charge kekuatan ekstra tiap main.'
+    ],
+    gachaFlavour: 'Kocok Toples Misteri dan lihat skin apa yang keluar!',
+    gachaOdds: 'Peluang: Biasa 55% • Langka 30% • Epik 12% • Legenda 3%. Skin duplikat otomatis berubah jadi koin lagi (40–400 koin tergantung rarity).',
+    gachaCollH: 'Koleksi Skin',
+    gachaShopBtn: '🛒 Beli Langsung di Shop',
+    gachaBack: 'Kembali ke Lobi',
+    shopFlavour: 'Pilih skin incaranmu dan beli langsung pakai Koin Kue — tanpa acak, tanpa uang asli.',
+    shopNote: 'Harga menurut rarity: Biasa 300 • Langka 800 • Epik 2.000 • Legenda 5.000 koin. Skin Level (Pasar Malam, Emas) tetap hadiah menyelesaikan level — tidak dijual. Skin VIP tetap butuh level VIP-nya dulu.',
+    shopBack: 'Kembali ke Lobi',
+    resultTipText: '💾 Progres makin jauh! Backup pakai <b>Kode Save</b> yuk, biar aman kalau ganti HP.',
+    resultSaveBtn: 'Profil → Simpanan',
+    resultNext: 'Lanjut ▶',
+    powSambalSub: 'ledakkan kue kecil', powAdukSub: 'kocok toples', powBuangSub: 'buang 1 kue'
+  },
+  en: {
+    coinName: 'Kue Coins',
+    autoSaved: 'Autosaved ✓',
+    autoSavedAt: 'Autosaved ✓ — last {0}',
+    defaultName: 'Player',
+    musicOn: 'MUSIC: ON', musicOff: 'MUSIC: OFF',
+    soundOn: 'SOUND: ON', soundOff: 'SOUND: OFF',
+    rar_biasa: 'COMMON', rar_langka: 'RARE', rar_epik: 'EPIC', rar_legenda: 'LEGENDARY',
+    groupLevel: 'SKIN LEVEL',
+    vipPerksBase: 'Daily bonus: {0} coins • Extra power charges per run: +{1}',
+    vipPerks7: ' • Legendary skins "Tumpeng Agung" & "Mahkota Emas" are in the Gacha pool!',
+    vipPerks3: ' • Legendary skin "Tumpeng Agung" is in the Gacha pool! VIP 7 unlocks "Mahkota Emas".',
+    vipPerks0: ' • VIP 3 unlocks the Legendary skin "Tumpeng Agung"; VIP 7 unlocks "Mahkota Emas" in the Gacha.',
+    vipMax: 'MAX • lifetime coins: {0}',
+    vipNext: '{0} / {1} coins to VIP {2}',
+    dailyClaimed: "✓ Today's Bonus Claimed",
+    dailyBtn: '🎁 Daily Bonus: +{0} coins',
+    dailyComeBack: 'Come back tomorrow!',
+    dailyGot: 'Bonus +{0} coins added! See you tomorrow.',
+    dailyAlready: 'Already claimed — come back tomorrow!',
+    statusEquipped: 'Equipped', statusEquip: 'Equip', statusInGacha: 'In Gacha', statusLevel: 'Level {0}',
+    pullBtn: 'OPEN {0}× • {1}',
+    gachaPoor: 'Not enough Kue Coins! Play first to earn more coins.',
+    gachaShaking: 'Shaking the jar…',
+    revealDup: 'Duplicate! +{0} coins back.',
+    revealNew: 'New skin added to your collection!',
+    gachaMsgDup: 'Got a duplicate — {0} coins back.',
+    gachaMsgNew: 'Congrats! New skin: {0}',
+    multiNew: '{0} new skins!',
+    multiDup: ' Duplicates returned {0} coins.',
+    shopEquipped: 'Equipped ✓', shopEquip: 'Equip', shopVipLock: '🔒 VIP {0}+',
+    shopBuy: 'Buy • {0}', shopArm: 'Sure? {0} coins',
+    shopPoor: 'Not enough Kue Coins! "{0}" costs {1}, you have {2}. Go play first!',
+    shopArmMsg: 'Tap once more to buy "{0}" for {1} coins.',
+    shopBought: '🎉 Skin "{0}" added to your collection! Tap "Equip" to wear it.',
+    shopFail: "Hmm, that purchase didn't go through. Try again!",
+    targetPrefix: 'Goal: ',
+    goalBoss: 'defeat BOSS {0}!', goalScore: 'Score {0}', goalTier: 'make {0}',
+    goalMerges: '{0} merges', goalCombo: 'combo ×{0}',
+    progBossHp: 'Boss HP: {0}/{1}', progTierBest: 'best: {0}', progComboMax: 'max ×{0} / ×{1}',
+    resultComplete: 'Level {0} Complete!',
+    resultStats: 'Score {0} • Drops used {1}/{2} • Merges {3} • Max combo ×{4} • Coins +{5}',
+    unlockSkin: 'New skin unlocked: {0}!',
+    bossBonusLine: '👑 BOSS DOWN! Bonus +{0} coins! ',
+    resultRetry: 'Retry',
+    failTitle: 'Not Quite…',
+    failJar: 'The jar overflowed! You reached {0} of {1}.',
+    failDrops: 'Out of drops before reaching the goal ({0}).',
+    failRetry: 'Try Again',
+    overCoins: 'Kue Coins earned: +{0}',
+    popupBossDown: 'BOSS DOWN!',
+    popupBossShake: 'THE BOSS SHAKES THE JAR!',
+    popupSpark: 'SPARK!',
+    popupSparkSambal: 'SPARK! +1 SAMBAL',
+    popupStorm: 'COMBO STORM! +1 {0}',
+    popupStormClean: ' • BURNT CLEARED!',
+    popupBurnt: 'Burnt away!',
+    popupFull: 'FULL!',
+    powerOut: '{0} is out! Merge big cakes (tier 6+) to earn new charges.',
+    hintSambal: 'SAMBAL armed — tap a cake to blast it + the small cakes around it!',
+    hintBuang: 'BUANG armed — tap a cake to remove it!',
+    dropsLabel: 'Drops: {0}',
+    noTitle: 'No title yet',
+    bestLine: 'Levels done: {0}/{1} • Endless Best: {2}',
+    noTitleEquipped: 'No title equipped',
+    avatarEquipped: 'Equipped ✓', avatarTap: 'Tap to equip',
+    avatarLockedHint: '🔒 Avatar {0} is still locked — requires: {1}.',
+    rowLocked: '🔒 Locked', rowEquipped: 'Equipped ✓', rowEquip: 'Equip', rowUnequip: 'Unequip',
+    statHighest: 'Highest Level', statDone: 'Levels Completed', statStars: 'Total Stars',
+    statBosses: 'Bosses Beaten', statLifetime: 'Lifetime Coins', statSkins: 'Skins Owned',
+    statEndless: 'Endless Best Score', statCombo: 'Best Combo (one run)',
+    statStreak: 'Best Win Streak', streakUnit: ' levels',
+    rankPoints: '{0} rank points',
+    rankNext: '{0} points to {1} • Points = total stars + 2 × levels completed',
+    rankTop: 'Top rank! 👑 • Points = total stars + 2 × levels completed',
+    slotSummary: 'Max level {0} • {1} coins • VIP {2}',
+    slotEmpty: 'Empty',
+    slotSave: 'Save', slotLoad: 'Load', slotLoadArm: 'Sure? Tap again',
+    slotDel: 'Delete', slotDelArm: 'Delete? Tap again',
+    slotSaved: 'Slot {0} saved ✓', slotDeleted: 'Slot {0} deleted.',
+    codeCopied: 'Save code created & copied ✓ — paste it on another device/browser.',
+    codeMade: 'Save code created ✓ — copy the text from the box above.',
+    codeInvalid: 'Invalid code ✗ — your progress did NOT change. Check the code and try again.',
+    introDrops: "You have {0} drops. Don't let the jar overflow!",
+    introPowers: 'Starting powers: Sambal ×{0} • Aduk ×{1} • Buang ×{2}. Merge tier-6+ cakes for extra charges.',
+    bossBanner: 'BOSS LEVEL {0}',
+    bossGoalSuffix: ' HP {0} — every merge wounds it (tier × combo)!',
+    bossStart: 'START ⚔️', startBtn: 'Start!',
+    bossWarn: ' ⚠️ The boss shakes the jar every {0} drops!',
+    bossWarnGosong: ' It also drops Kue Gosong — burn them with SAMBAL/BUANG!',
+    menuFlavour: 'Merge two of the same cake, climb the tiers all the way to Tumpeng!',
+    stripGo: 'PROFILE ▸',
+    continuePre: '▶ Play Level ',
+    navStart: '⏮ Start', navBoss: '⚔️ Next Boss', navLatest: 'Latest Level ⏭',
+    endlessBtn: 'Endless Mode',
+    gachaSub: 'Open the Mystery Jar — 100 coins per open',
+    shopSub: 'Buy skins directly with Kue Coins — no gacha',
+    menuSkinH: 'Jar Skins', menuSetH: 'Settings', howBtn: 'HOW TO PLAY',
+    profH: 'Player Profile', profNamePlaceholder: 'Player name', profSaveName: 'SAVE',
+    profRankH: 'Local Rank', profStatsH: 'Statistics', profFramesH: 'Frames',
+    profTitlesH: 'Titles', profSaveH: 'Save Game',
+    saveNote: 'Move your progress to another phone / browser with a <b>Save Code</b>:',
+    saveExportBtn: 'Copy Save Code',
+    saveCodeOutPh: 'Your save code appears here…',
+    saveCodeInPh: 'Paste a save code from another device here…',
+    saveImportBtn: 'Load from Code',
+    profileBack: 'Back to Lobby',
+    howH: 'How to Play', howBack: 'Back',
+    howItems: [
+      '<b>Slide &amp; release</b> to drop a cake into the jar (on phone: drag then release; on computer: move the mouse then click).',
+      '<b>Two of the same cake</b> merge on touch into a bigger cake: Klepon → Onde-Onde → … → Tumpeng!',
+      '<b>Combo:</b> merge cakes in quick succession to multiply your score up to ×5.',
+      "<b>Don't let it fill up!</b> Cakes piled above the dashed line for too long = game over.",
+      '<b>Powers:</b> SAMBAL blasts small cakes, ADUK shakes the jar, BUANG removes 1 cake. Merge tier-6+ cakes for extra charges.',
+      '<b>Levels:</b> complete the goal of each level to earn stars and unlock new levels &amp; skins.',
+      '<b>Boss Levels (5, 10, …):</b> defeat the giant rare cake before your drops run out! Every merge wounds the boss (tier × combo). The boss can shake the jar — and the Level 10 Boss drops <b>Kue Gosong</b> that can never merge; burn them with SAMBAL/BUANG or wait 20 seconds until they burn away on their own.',
+      '<b>Combo Bonus:</b> a ×3 combo triggers <b>Spark</b> — the smallest pair in the jar merges by itself (or +1 SAMBAL). A ×5 combo triggers <b>Combo Storm</b> — all Kue Gosong cleared + 1 free power charge!',
+      '<b>Kue Coins:</b> earned by merging cakes, completing levels, and the VIP daily bonus. Spend them to open the <b>Gacha Skin</b>!',
+      '<b>Skin Shop:</b> hunting one specific skin? Buy it directly in the Shop with Kue Coins — priced by rarity (Common 300, Rare 800, Epic 2,000, Legendary 5,000). Gacha is cheaper but random; the Shop costs more but you get exactly what you want.',
+      '<b>Local Rank:</b> rank points = total stars + 2 × levels completed. Climb from Stall Kid all the way to Nusantara Legend — track your progress in your Profile.',
+      '<b>VIP:</b> the more lifetime coins you collect, the higher your VIP level — bigger daily coin bonuses and extra power charges every run.'
+    ],
+    gachaFlavour: 'Shake the Mystery Jar and see which skin pops out!',
+    gachaOdds: 'Odds: Common 55% • Rare 30% • Epic 12% • Legendary 3%. Duplicate skins automatically turn back into coins (40–400 coins depending on rarity).',
+    gachaCollH: 'Skin Collection',
+    gachaShopBtn: '🛒 Buy Directly in the Shop',
+    gachaBack: 'Back to Lobby',
+    shopFlavour: 'Pick the skin you want and buy it directly with Kue Coins — no randomness, no real money.',
+    shopNote: 'Prices by rarity: Common 300 • Rare 800 • Epic 2,000 • Legendary 5,000 coins. Level Skins (Pasar Malam, Emas) stay level-completion rewards — not for sale. VIP skins still need their VIP level first.',
+    shopBack: 'Back to Lobby',
+    resultTipText: "💾 You're getting far! Back up with a <b>Save Code</b> so you're safe if you change phones.",
+    resultSaveBtn: 'Profile → Save Game',
+    resultNext: 'Next ▶',
+    powSambalSub: 'blast small cakes', powAdukSub: 'shake the jar', powBuangSub: 'remove 1 cake'
+  }
+};
+function t(key) {
+  var d = STR[LANG] || STR.id;
+  var s = d[key];
+  if (s === undefined) s = STR.id[key];
+  return s === undefined ? key : s;
+}
+function tf(key) {
+  var s = t(key);
+  for (var i = 1; i < arguments.length; i++) s = s.split('{' + (i - 1) + '}').join(String(arguments[i]));
+  return s;
+}
+/* Display-name/condition helpers: data tables carry nameEn/condEn
+ * beside the Indonesian originals; proper names have no *En field
+ * and fall through unchanged in both languages. */
+function dispName(o) { return (LANG === 'en' && o.nameEn) ? o.nameEn : o.name; }
+function dispCond(o) { return (LANG === 'en' && o.condEn) ? o.condEn : o.cond; }
+function levelName(lv) { return dispName(lv); }
+function bossFlavourOf(def) { return (LANG === 'en' && def.flavourEn) ? def.flavourEn : def.flavour; }
+function rarityLabel(r) { return t('rar_' + r); }
+
 function bossesBeatenCount() { var n = 0; for (var k in progress.bossBeaten) if (progress.bossBeaten[k]) n++; return n; }
 function levelsCompletedCount() { var n = 0; for (var k in progress.stars) if (progress.stars[k]) n++; return n; }
 function starsTotal() { var n = 0; for (var k in progress.stars) n += progress.stars[k] || 0; return n; }
 function skinsOwnedCount() { var n = 0; for (var i = 0; i < ALL_SKINS.length; i++) if (skinUnlocked(ALL_SKINS[i])) n++; return n; }
 var FRAMES = [
-  { id: 'kayu',     name: 'Bingkai Kayu',    cond: 'Bingkai awal setiap pemain',        test: function () { return true; } },
-  { id: 'perunggu', name: 'Perunggu',        cond: 'Kalahkan 5 bos',                    test: function () { return bossesBeatenCount() >= 5; } },
-  { id: 'perak',    name: 'Perak',           cond: 'Kalahkan 10 bos',                   test: function () { return bossesBeatenCount() >= 10; } },
-  { id: 'emas',     name: 'Emas',            cond: 'Kalahkan semua 20 bos',             test: function () { return bossesBeatenCount() >= 20; } },
-  { id: 'jepara',   name: 'Ukiran Jepara',   cond: 'Selesaikan 50 level',               test: function () { return levelsCompletedCount() >= 50; } },
-  { id: 'songket',  name: 'Songket',         cond: 'Capai VIP 3',                       test: function () { return eco.vip >= 3; } },
-  { id: 'keris',    name: 'Keris Pusaka',    cond: 'Selesaikan Level 100',              test: function () { return !!progress.stars[99]; } },
-  { id: 'mahkota',  name: 'Bingkai Mahkota', cond: 'Capai VIP 10',                      test: function () { return eco.vip >= 10; } }
+  { id: 'kayu',     name: 'Bingkai Kayu',    nameEn: 'Wooden Frame',   cond: 'Bingkai awal setiap pemain',        condEn: 'Every player\'s starting frame',        test: function () { return true; } },
+  { id: 'perunggu', name: 'Perunggu',        nameEn: 'Bronze',         cond: 'Kalahkan 5 bos',                    condEn: 'Defeat 5 bosses',                    test: function () { return bossesBeatenCount() >= 5; } },
+  { id: 'perak',    name: 'Perak',           nameEn: 'Silver',         cond: 'Kalahkan 10 bos',                   condEn: 'Defeat 10 bosses',                   test: function () { return bossesBeatenCount() >= 10; } },
+  { id: 'emas',     name: 'Emas',            nameEn: 'Gold',           cond: 'Kalahkan semua 20 bos',             condEn: 'Defeat all 20 bosses',             test: function () { return bossesBeatenCount() >= 20; } },
+  { id: 'jepara',   name: 'Ukiran Jepara',   nameEn: 'Jepara Carving', cond: 'Selesaikan 50 level',               condEn: 'Complete 50 levels',               test: function () { return levelsCompletedCount() >= 50; } },
+  { id: 'songket',  name: 'Songket',         nameEn: 'Songket',        cond: 'Capai VIP 3',                       condEn: 'Reach VIP 3',                       test: function () { return eco.vip >= 3; } },
+  { id: 'keris',    name: 'Keris Pusaka',    nameEn: 'Heirloom Keris', cond: 'Selesaikan Level 100',              condEn: 'Complete Level 100',              test: function () { return !!progress.stars[99]; } },
+  { id: 'mahkota',  name: 'Bingkai Mahkota', nameEn: 'Crown Frame',    cond: 'Capai VIP 10',                      condEn: 'Reach VIP 10',                      test: function () { return eco.vip >= 10; } }
 ];
 var TITLES = [
-  { id: 'penakluk',   name: 'Penakluk Bos',        cond: 'Kalahkan 1 bos',                          test: function () { return bossesBeatenCount() >= 1; } },
-  { id: 'pemburu',    name: 'Pemburu Gelar',       cond: 'Kalahkan 5 bos',                          test: function () { return bossesBeatenCount() >= 5; } },
-  { id: 'combo',      name: 'Raja Combo',          cond: 'Capai kombo ×8 dalam satu permainan',     test: function () { return stats.bestCombo >= 8; } },
-  { id: 'tanganemas', name: 'Tangan Emas',         cond: 'Kumpulkan 50.000 koin seumur main',       test: function () { return eco.lifetime >= 50000; } },
-  { id: 'kolektor',   name: 'Kolektor Sejati',     cond: 'Miliki semua skin',                       test: function () { return skinsOwnedCount() >= ALL_SKINS.length; } },
-  { id: 'streak',     name: 'Yang Tak Pernah Kalah', cond: 'Menang 10 level beruntun tanpa kalah',  test: function () { return stats.bestStreak >= 10; } },
-  { id: 'seratus',    name: 'Sang Penakluk Seratus', cond: 'Selesaikan semua 100 level',            test: function () { return levelsCompletedCount() >= 100; } },
-  { id: 'legenda',    name: 'Legenda Hidup',       cond: '100 level + semua skin + VIP 10',         test: function () { return levelsCompletedCount() >= 100 && skinsOwnedCount() >= ALL_SKINS.length && eco.vip >= 10; } }
+  { id: 'penakluk',   name: 'Penakluk Bos',        nameEn: 'Boss Conqueror',          cond: 'Kalahkan 1 bos',                          condEn: 'Defeat 1 boss',                          test: function () { return bossesBeatenCount() >= 1; } },
+  { id: 'pemburu',    name: 'Pemburu Gelar',       nameEn: 'Title Hunter',            cond: 'Kalahkan 5 bos',                          condEn: 'Defeat 5 bosses',                          test: function () { return bossesBeatenCount() >= 5; } },
+  { id: 'combo',      name: 'Raja Combo',          nameEn: 'Combo King',              cond: 'Capai kombo ×8 dalam satu permainan',     condEn: 'Reach a ×8 combo in one game',     test: function () { return stats.bestCombo >= 8; } },
+  { id: 'tanganemas', name: 'Tangan Emas',         nameEn: 'Golden Hands',            cond: 'Kumpulkan 50.000 koin seumur main',       condEn: 'Collect 50,000 lifetime coins',       test: function () { return eco.lifetime >= 50000; } },
+  { id: 'kolektor',   name: 'Kolektor Sejati',     nameEn: 'True Collector',          cond: 'Miliki semua skin',                       condEn: 'Own every skin',                       test: function () { return skinsOwnedCount() >= ALL_SKINS.length; } },
+  { id: 'streak',     name: 'Yang Tak Pernah Kalah', nameEn: 'The Undefeated',        cond: 'Menang 10 level beruntun tanpa kalah',  condEn: 'Win 10 levels in a row without losing',  test: function () { return stats.bestStreak >= 10; } },
+  { id: 'seratus',    name: 'Sang Penakluk Seratus', nameEn: 'Conqueror of the Hundred', cond: 'Selesaikan semua 100 level',            condEn: 'Complete all 100 levels',            test: function () { return levelsCompletedCount() >= 100; } },
+  { id: 'legenda',    name: 'Legenda Hidup',       nameEn: 'Living Legend',           cond: '100 level + semua skin + VIP 10',         condEn: '100 levels + every skin + VIP 10',         test: function () { return levelsCompletedCount() >= 100 && skinsOwnedCount() >= ALL_SKINS.length && eco.vip >= 10; } }
 ];
 function frameUnlocked(id) { for (var i = 0; i < FRAMES.length; i++) if (FRAMES[i].id === id) return FRAMES[i].test(); return false; }
 function titleUnlocked(id) { for (var i = 0; i < TITLES.length; i++) if (TITLES[i].id === id) return TITLES[i].test(); return false; }
-function titleName(id) { for (var i = 0; i < TITLES.length; i++) if (TITLES[i].id === id) return TITLES[i].name; return ''; }
+function titleName(id) { for (var i = 0; i < TITLES.length; i++) if (TITLES[i].id === id) return dispName(TITLES[i]); return ''; }
 
 /* ---------------- RANK LOKAL (v3.8) ----------------
  * A local ladder on top of the progress the game already tracks —
@@ -1954,16 +2263,16 @@ function titleName(id) { for (var i = 0; i < TITLES.length; i++) if (TITLES[i].i
  * stays rare; a full clear with the QA bot's 203 stars lands at
  * rank 8 (403 poin) — close, but not handed out. */
 var RANKS = [
-  { name: 'Anak Warung', min: 0 },
-  { name: 'Penjaga Gerobak', min: 15 },
-  { name: 'Peracik Pemula', min: 40 },
-  { name: 'Juru Masak Muda', min: 75 },
-  { name: 'Koki Warung', min: 120 },
-  { name: 'Koki Andal', min: 175 },
-  { name: 'Master Kue', min: 240 },
-  { name: 'Suhu Dapur', min: 310 },
-  { name: 'Raja Dapur Nusantara', min: 380 },
-  { name: 'Legenda Nusantara', min: 460 }
+  { name: 'Anak Warung', nameEn: 'Stall Kid', min: 0 },
+  { name: 'Penjaga Gerobak', nameEn: 'Cart Keeper', min: 15 },
+  { name: 'Peracik Pemula', nameEn: 'Novice Mixer', min: 40 },
+  { name: 'Juru Masak Muda', nameEn: 'Young Cook', min: 75 },
+  { name: 'Koki Warung', nameEn: 'Stall Chef', min: 120 },
+  { name: 'Koki Andal', nameEn: 'Reliable Chef', min: 175 },
+  { name: 'Master Kue', nameEn: 'Cake Master', min: 240 },
+  { name: 'Suhu Dapur', nameEn: 'Kitchen Master', min: 310 },
+  { name: 'Raja Dapur Nusantara', nameEn: 'King of the Nusantara Kitchen', min: 380 },
+  { name: 'Legenda Nusantara', nameEn: 'Nusantara Legend', min: 460 }
 ];
 function rankPoints() { return starsTotal() + levelsCompletedCount() * 2; }
 function rankInfo() {
@@ -1973,8 +2282,8 @@ function rankInfo() {
   var cur = RANKS[idx];
   var next = RANKS[idx + 1] || null;
   return {
-    points: pts, idx: idx, name: cur.name,
-    nextName: next ? next.name : null,
+    points: pts, idx: idx, name: dispName(cur),
+    nextName: next ? dispName(next) : null,
     toNext: next ? next.min - pts : 0,
     frac: next ? Math.min(1, Math.max(0, (pts - cur.min) / (next.min - cur.min))) : 1
   };
@@ -1982,11 +2291,11 @@ function rankInfo() {
 function renderRank() {
   var ri = rankInfo();
   rankNameEl.textContent = ri.name;
-  rankPointsEl.textContent = ri.points + ' poin rank';
+  rankPointsEl.textContent = tf('rankPoints', ri.points);
   rankFillEl.style.width = Math.round(ri.frac * 100) + '%';
   rankNextEl.textContent = ri.nextName
-    ? ri.toNext + ' poin lagi ke ' + ri.nextName + ' • Poin = total bintang + 2 × level selesai'
-    : 'Rank tertinggi! 👑 • Poin = total bintang + 2 × level selesai';
+    ? tf('rankNext', ri.toNext, ri.nextName)
+    : t('rankTop');
 }
 
 /* ---------------- Avatars (v3.5) ----------------
@@ -2004,31 +2313,37 @@ function avatarCondForSkin(id) {
   if (sk.vipGate) return 'Miliki skin ' + sk.name + ' dari Gacha (VIP ' + sk.vipGate + '+)';
   return 'Miliki skin ' + sk.name + ' dari Gacha';
 }
+function avatarCondEnForSkin(id) {
+  var sk = SKINS[id];
+  if (!sk.gacha) return 'Finish Level ' + (sk.unlockLevel + 1);
+  if (sk.vipGate) return 'Own the ' + sk.name + ' skin from Gacha (VIP ' + sk.vipGate + '+)';
+  return 'Own the ' + sk.name + ' skin from Gacha';
+}
 var AVATARS = [];
 (function () {
-  AVATARS.push({ id: 'dapur', name: 'Dapur', kind: 'skin', cond: 'Avatar awal setiap pemain',
+  AVATARS.push({ id: 'dapur', name: 'Dapur', kind: 'skin', cond: 'Avatar awal setiap pemain', condEn: 'Every player\'s starting avatar',
     test: function () { return true; } });
-  AVATARS.push({ id: 'klepon', name: 'Klepon Pandan', kind: 'skin', cond: 'Avatar awal setiap pemain',
+  AVATARS.push({ id: 'klepon', name: 'Klepon Pandan', kind: 'skin', cond: 'Avatar awal setiap pemain', condEn: 'Every player\'s starting avatar',
     test: function () { return true; } });
   for (var i = 0; i < ALL_SKINS.length; i++) {
     var sid = ALL_SKINS[i];
     if (sid === 'dapur' || sid === 'klepon') continue;
-    AVATARS.push({ id: sid, name: SKINS[sid].name, kind: 'skin', cond: avatarCondForSkin(sid),
+    AVATARS.push({ id: sid, name: SKINS[sid].name, kind: 'skin', cond: avatarCondForSkin(sid), condEn: avatarCondEnForSkin(sid),
       test: (function (s) { return function () { return skinUnlocked(s); }; })(sid) });
   }
   var bossAv = [
-    { lvl: 4,  art: 'maksuba',    name: 'Bos Maksuba' },
-    { lvl: 9,  art: 'delapanjam', name: 'Bos Kue Delapan Jam' },
-    { lvl: 14, art: 'engkak',     name: 'Bos Engkak Ketan' },
-    { lvl: 19, art: 'lapisindia', name: 'Bos Kue Lapis India' }
+    { lvl: 4,  art: 'maksuba',    name: 'Bos Maksuba',          nameEn: 'Boss Maksuba' },
+    { lvl: 9,  art: 'delapanjam', name: 'Bos Kue Delapan Jam',  nameEn: 'Boss Kue Delapan Jam' },
+    { lvl: 14, art: 'engkak',     name: 'Bos Engkak Ketan',     nameEn: 'Boss Engkak Ketan' },
+    { lvl: 19, art: 'lapisindia', name: 'Bos Kue Lapis India',  nameEn: 'Boss Kue Lapis India' }
   ];
   for (var b = 0; b < bossAv.length; b++) {
     var ba = bossAv[b];
-    AVATARS.push({ id: 'bos-' + ba.art, name: ba.name, kind: 'boss', art: ba.art,
-      cond: 'Kalahkan Bos Level ' + (ba.lvl + 1),
+    AVATARS.push({ id: 'bos-' + ba.art, name: ba.name, nameEn: ba.nameEn, kind: 'boss', art: ba.art,
+      cond: 'Kalahkan Bos Level ' + (ba.lvl + 1), condEn: 'Defeat the Level ' + (ba.lvl + 1) + ' Boss',
       test: (function (idx) { return function () { return !!progress.bossBeaten[idx]; }; })(ba.lvl) });
   }
-  AVATARS.push({ id: 'mahkotaagung', name: 'Mahkota Agung', kind: 'crown', cond: 'Capai VIP 10',
+  AVATARS.push({ id: 'mahkotaagung', name: 'Mahkota Agung', kind: 'crown', cond: 'Capai VIP 10', condEn: 'Reach VIP 10',
     test: function () { return eco.vip >= 10; } });
 })();
 function avatarDef(id) { for (var i = 0; i < AVATARS.length; i++) if (AVATARS[i].id === id) return AVATARS[i]; return null; }
@@ -2048,49 +2363,53 @@ function avatarUnlocked(id) { var d = avatarDef(id); return !!d && d.test(); }
  * fight back on a drop counter: a jar shake every `shakeEvery` drops,
  * and at L10 also a Kue Gosong blocker every `gosongEvery`-th attack. */
 var LEVELS = [
-  { name: 'Pemanasan',     goal: { type: 'score',  value: 300 },  drops: 30, pool: 'std',   powers: { sambal: 1, aduk: 1, buang: 1 } },
-  { name: 'Rantai Kue',    goal: { type: 'merges', value: 10 },   drops: 35, pool: 'std',   powers: { sambal: 1, aduk: 1, buang: 1 } },
-  { name: 'Serabi Pertama', goal: { type: 'tier',  value: 5 },    drops: 40, pool: 'std',   powers: { sambal: 1, aduk: 1, buang: 1 } },
-  { name: 'Hemat-Hemat',   goal: { type: 'score',  value: 700 },  drops: 35, pool: 'small', powers: { sambal: 1, aduk: 1, buang: 1 } },
-  { name: 'Bos Maksuba',   goal: { type: 'boss',   value: 0 },    drops: 60, pool: 'std',   powers: { sambal: 1, aduk: 2, buang: 1 },
+  { name: 'Pemanasan',     nameEn: 'Warm-Up',     goal: { type: 'score',  value: 300 },  drops: 30, pool: 'std',   powers: { sambal: 1, aduk: 1, buang: 1 } },
+  { name: 'Rantai Kue',    nameEn: 'Cake Chain',    goal: { type: 'merges', value: 10 },   drops: 35, pool: 'std',   powers: { sambal: 1, aduk: 1, buang: 1 } },
+  { name: 'Serabi Pertama', nameEn: 'First Serabi', goal: { type: 'tier',  value: 5 },    drops: 40, pool: 'std',   powers: { sambal: 1, aduk: 1, buang: 1 } },
+  { name: 'Hemat-Hemat',   nameEn: 'Save Up',   goal: { type: 'score',  value: 700 },  drops: 35, pool: 'small', powers: { sambal: 1, aduk: 1, buang: 1 } },
+  { name: 'Bos Maksuba',   nameEn: 'Boss Maksuba',   goal: { type: 'boss',   value: 0 },    drops: 60, pool: 'std',   powers: { sambal: 1, aduk: 2, buang: 1 },
     boss: { name: 'Maksuba', art: 'maksuba', hp: 250, shakeEvery: 15, gosongEvery: 0, bonus: 100,
-            flavour: 'Kue lapis telur legendaris dari Palembang — kaya, padat, manisnya nendang. Dulu cuma muncul di meja bangsawan dan acara paling istimewa!' } },
-  { name: 'Toples Sesak',  goal: { type: 'score',  value: 1100 }, drops: 40, pool: 'big',   powers: { sambal: 2, aduk: 1, buang: 1 } },
-  { name: 'Lapis Legit!',  goal: { type: 'tier',   value: 7 },    drops: 60, pool: 'big',   powers: { sambal: 1, aduk: 1, buang: 1 } },
-  { name: 'Tukang Gabung', goal: { type: 'merges', value: 20 },   drops: 45, pool: 'small', powers: { sambal: 1, aduk: 1, buang: 1 } },
-  { name: 'Skor Sultan',   goal: { type: 'score',  value: 2200 }, drops: 55, pool: 'std',   powers: { sambal: 2, aduk: 1, buang: 2 } },
-  { name: 'Bos Delapan Jam', goal: { type: 'boss', value: 0 },    drops: 90, pool: 'std',   powers: { sambal: 2, aduk: 2, buang: 1 },
+            flavour: 'Kue lapis telur legendaris dari Palembang — kaya, padat, manisnya nendang. Dulu cuma muncul di meja bangsawan dan acara paling istimewa!',
+            flavourEn: 'A legendary layered egg cake from Palembang — rich, dense, and powerfully sweet. It once graced only the tables of nobles and the grandest occasions!' } },
+  { name: 'Toples Sesak',  nameEn: 'Crowded Jar',  goal: { type: 'score',  value: 1100 }, drops: 40, pool: 'big',   powers: { sambal: 2, aduk: 1, buang: 1 } },
+  { name: 'Lapis Legit!',  nameEn: 'Lapis Legit!',  goal: { type: 'tier',   value: 7 },    drops: 60, pool: 'big',   powers: { sambal: 1, aduk: 1, buang: 1 } },
+  { name: 'Tukang Gabung', nameEn: 'Master Merger', goal: { type: 'merges', value: 20 },   drops: 45, pool: 'small', powers: { sambal: 1, aduk: 1, buang: 1 } },
+  { name: 'Skor Sultan',   nameEn: 'Sultan Score',   goal: { type: 'score',  value: 2200 }, drops: 55, pool: 'std',   powers: { sambal: 2, aduk: 1, buang: 2 } },
+  { name: 'Bos Delapan Jam', nameEn: 'Boss Delapan Jam', goal: { type: 'boss', value: 0 },    drops: 90, pool: 'std',   powers: { sambal: 2, aduk: 2, buang: 1 },
     boss: { name: 'Kue Delapan Jam', art: 'delapanjam', hp: 550, shakeEvery: 10, gosongEvery: 2, bonus: 100,
-            flavour: 'Kue Palembang yang dikukus DELAPAN JAM penuh sampai gula merahnya jadi karamel pekat mengkilap. Satu loyang bisa seharian — langka banget!' } },
-  { name: 'Kombo Badai',   goal: { type: 'combo',  value: 5 },    drops: 55, pool: 'std',   powers: { sambal: 1, aduk: 2, buang: 1 } },
-  { name: 'Tumpeng Agung', goal: { type: 'tier',   value: 9 },    drops: 110, pool: 'big',   powers: { sambal: 2, aduk: 2, buang: 2 } },
-  { name: 'Panen Skor',    goal: { type: 'score',  value: 3000 }, drops: 60, pool: 'std',   powers: { sambal: 2, aduk: 1, buang: 2 } },
-  { name: 'Rantai Panjang', goal: { type: 'merges', value: 26 },  drops: 50, pool: 'small', powers: { sambal: 1, aduk: 2, buang: 1 } },
-  { name: 'Bos Engkak Ketan', goal: { type: 'boss', value: 0 },   drops: 100, pool: 'std',  powers: { sambal: 2, aduk: 2, buang: 2 },
+            flavour: 'Kue Palembang yang dikukus DELAPAN JAM penuh sampai gula merahnya jadi karamel pekat mengkilap. Satu loyang bisa seharian — langka banget!',
+            flavourEn: 'A Palembang cake steamed for a FULL EIGHT HOURS until its palm sugar turns into glossy, deep caramel. One pan can take all day — incredibly rare!' } },
+  { name: 'Kombo Badai',   nameEn: 'Combo Storm',   goal: { type: 'combo',  value: 5 },    drops: 55, pool: 'std',   powers: { sambal: 1, aduk: 2, buang: 1 } },
+  { name: 'Tumpeng Agung', nameEn: 'Tumpeng Agung', goal: { type: 'tier',   value: 9 },    drops: 110, pool: 'big',   powers: { sambal: 2, aduk: 2, buang: 2 } },
+  { name: 'Panen Skor',    nameEn: 'Score Harvest',    goal: { type: 'score',  value: 3000 }, drops: 60, pool: 'std',   powers: { sambal: 2, aduk: 1, buang: 2 } },
+  { name: 'Rantai Panjang', nameEn: 'Long Chain', goal: { type: 'merges', value: 26 },  drops: 50, pool: 'small', powers: { sambal: 1, aduk: 2, buang: 1 } },
+  { name: 'Bos Engkak Ketan', nameEn: 'Boss Engkak Ketan', goal: { type: 'boss', value: 0 },   drops: 100, pool: 'std',  powers: { sambal: 2, aduk: 2, buang: 2 },
     boss: { name: 'Engkak Ketan', art: 'engkak', hp: 700, shakeEvery: 8, gosongEvery: 2, bonus: 150,
-            flavour: 'Kue lapis ketan dari Lampung — lengket, legit, berlapis-lapis dari beras ketan dan santan kental. Tetangga sebelah aja sudah jarang yang masih bisa bikin!' } },
-  { name: 'Toples Neraka', goal: { type: 'score',  value: 3400 }, drops: 60, pool: 'big',   powers: { sambal: 2, aduk: 1, buang: 2 } },
-  { name: 'Jalan Tumpeng', goal: { type: 'tier',   value: 9 },    drops: 110, pool: 'big',   powers: { sambal: 2, aduk: 2, buang: 1 } },
-  { name: 'Kombo Gila',    goal: { type: 'combo',  value: 5 },    drops: 45, pool: 'std',   powers: { sambal: 1, aduk: 2, buang: 1 } },
-  { name: 'Gabungan Akbar', goal: { type: 'merges', value: 30 },  drops: 55, pool: 'std',   powers: { sambal: 2, aduk: 1, buang: 2 } },
-  { name: 'Bos Lapis India', goal: { type: 'boss', value: 0 },    drops: 110, pool: 'std',  powers: { sambal: 2, aduk: 2, buang: 2 },
+            flavour: 'Kue lapis ketan dari Lampung — lengket, legit, berlapis-lapis dari beras ketan dan santan kental. Tetangga sebelah aja sudah jarang yang masih bisa bikin!',
+            flavourEn: 'A layered glutinous-rice cake from Lampung — sticky, legit-sweet, layer upon layer of sticky rice and thick coconut milk. Even the neighbours rarely know how to make it anymore!' } },
+  { name: 'Toples Neraka', nameEn: 'Hell Jar', goal: { type: 'score',  value: 3400 }, drops: 60, pool: 'big',   powers: { sambal: 2, aduk: 1, buang: 2 } },
+  { name: 'Jalan Tumpeng', nameEn: 'Road to Tumpeng', goal: { type: 'tier',   value: 9 },    drops: 110, pool: 'big',   powers: { sambal: 2, aduk: 2, buang: 1 } },
+  { name: 'Kombo Gila',    nameEn: 'Crazy Combo',    goal: { type: 'combo',  value: 5 },    drops: 45, pool: 'std',   powers: { sambal: 1, aduk: 2, buang: 1 } },
+  { name: 'Gabungan Akbar', nameEn: 'Grand Merge', goal: { type: 'merges', value: 30 },  drops: 55, pool: 'std',   powers: { sambal: 2, aduk: 1, buang: 2 } },
+  { name: 'Bos Lapis India', nameEn: 'Boss Lapis India', goal: { type: 'boss', value: 0 },    drops: 110, pool: 'std',  powers: { sambal: 2, aduk: 2, buang: 2 },
     boss: { name: 'Kue Lapis India', art: 'lapisindia', hp: 800, shakeEvery: 8, gosongEvery: 1, bonus: 200,
-            flavour: 'Kue lapis bergelombang dari Banjarmasin — lapisannya meliuk kayak ombak, dan cuma tangan ahli yang bisa menaklukkannya. Konon resepnya dijaga turun-temurun!' } }
+            flavour: 'Kue lapis bergelombang dari Banjarmasin — lapisannya meliuk kayak ombak, dan cuma tangan ahli yang bisa menaklukkannya. Konon resepnya dijaga turun-temurun!',
+            flavourEn: 'A wavy layered cake from Banjarmasin — its layers ripple like waves, and only expert hands can conquer it. Legend says the recipe is guarded from generation to generation!' } }
 ];
 /* The boss roster for the GENERATED ladder (v3.4): levels 21-100 are
  * procedurally built from these rare cakes (see genLevel). Portraits
  * reuse each cake's `art` with a palette shift per honorific cycle. */
 var BOSS_ROSTER = [
-  { name: 'Maksuba',          art: 'maksuba',    flavour: 'Kue lapis telur legendaris dari Palembang — kaya, padat, manisnya nendang. Dulu cuma muncul di meja bangsawan dan acara paling istimewa!' },
-  { name: 'Kue Delapan Jam',  art: 'delapanjam', flavour: 'Kue Palembang yang dikukus DELAPAN JAM penuh sampai gula merahnya jadi karamel pekat mengkilap. Satu loyang bisa seharian — langka banget!' },
-  { name: 'Engkak Ketan',     art: 'engkak',     flavour: 'Kue lapis ketan dari Lampung — lengket, legit, berlapis-lapis dari beras ketan dan santan kental. Tetangga sebelah aja sudah jarang yang masih bisa bikin!' },
-  { name: 'Kue Lapis India',  art: 'lapisindia', flavour: 'Kue lapis bergelombang dari Banjarmasin — lapisannya meliuk kayak ombak, dan cuma tangan ahli yang bisa menaklukkannya. Konon resepnya dijaga turun-temurun!' },
-  { name: 'Jongkong',         art: 'jongkong',   flavour: 'Kue jongkong dari Bangka — tiga lapis hijau, putih, dan cokelat gula merah dalam satu cup daun. Lembutnya kayak puding, wanginya pandan asli!' },
-  { name: 'Gandus',           art: 'gandus',     flavour: 'Kue gandus dari Palembang — gurih santan bertabur ebi dan bawang goreng. Kecil-kecil cabe rawit: yang ketemu dia di pasar tradisional, beruntung!' },
-  { name: 'Kojo',             art: 'kojo',       flavour: 'Kue kojo dari Jambi dan Palembang — hijau pandan-suji yang legit dan padat. Dulu sajian bangsawan Melayu, sekarang makin susah dicari!' },
-  { name: 'Amparan Tatak',    art: 'amparan',    flavour: 'Amparan tatak dari Banjarmasin — lapis ketan dan pisang/sari kaya yang manis legit. Wadainya urang Banjar yang makin langka di pasar wadai!' },
-  { name: 'Bingka',           art: 'bingka',     flavour: 'Bingka dari Banjarmasin — dibakar sampai pinggirnya karamel, tengahnya lembut membal. Bingka berandam legendaris cuma muncul di bulan puasa!' },
-  { name: 'Cente Manis',      art: 'cente',      flavour: 'Cente manis dari Betawi — mutiara sagu merah muda dalam santan, dibungkus plastik satu-satu. Cantik, kenyal, dan makin jarang yang jual!' }
+  { name: 'Maksuba',          art: 'maksuba',    flavour: 'Kue lapis telur legendaris dari Palembang — kaya, padat, manisnya nendang. Dulu cuma muncul di meja bangsawan dan acara paling istimewa!', flavourEn: 'A legendary layered egg cake from Palembang — rich, dense, and powerfully sweet. It once graced only the tables of nobles and the grandest occasions!' },
+  { name: 'Kue Delapan Jam',  art: 'delapanjam', flavour: 'Kue Palembang yang dikukus DELAPAN JAM penuh sampai gula merahnya jadi karamel pekat mengkilap. Satu loyang bisa seharian — langka banget!', flavourEn: 'A Palembang cake steamed for a FULL EIGHT HOURS until its palm sugar turns into glossy, deep caramel. One pan can take all day — incredibly rare!' },
+  { name: 'Engkak Ketan',     art: 'engkak',     flavour: 'Kue lapis ketan dari Lampung — lengket, legit, berlapis-lapis dari beras ketan dan santan kental. Tetangga sebelah aja sudah jarang yang masih bisa bikin!', flavourEn: 'A layered glutinous-rice cake from Lampung — sticky, legit-sweet, layer upon layer of sticky rice and thick coconut milk. Even the neighbours rarely know how to make it anymore!' },
+  { name: 'Kue Lapis India',  art: 'lapisindia', flavour: 'Kue lapis bergelombang dari Banjarmasin — lapisannya meliuk kayak ombak, dan cuma tangan ahli yang bisa menaklukkannya. Konon resepnya dijaga turun-temurun!', flavourEn: 'A wavy layered cake from Banjarmasin — its layers ripple like waves, and only expert hands can conquer it. Legend says the recipe is guarded from generation to generation!' },
+  { name: 'Jongkong',         art: 'jongkong',   flavour: 'Kue jongkong dari Bangka — tiga lapis hijau, putih, dan cokelat gula merah dalam satu cup daun. Lembutnya kayak puding, wanginya pandan asli!', flavourEn: 'Jongkong cake from Bangka — three layers of green, white, and palm-sugar brown in a single leaf cup. Soft as pudding, fragrant with real pandan!' },
+  { name: 'Gandus',           art: 'gandus',     flavour: 'Kue gandus dari Palembang — gurih santan bertabur ebi dan bawang goreng. Kecil-kecil cabe rawit: yang ketemu dia di pasar tradisional, beruntung!', flavourEn: 'Gandus cake from Palembang — savoury coconut topped with dried shrimp and fried shallots. Small but mighty: find one at a traditional market and consider yourself lucky!' },
+  { name: 'Kojo',             art: 'kojo',       flavour: 'Kue kojo dari Jambi dan Palembang — hijau pandan-suji yang legit dan padat. Dulu sajian bangsawan Melayu, sekarang makin susah dicari!', flavourEn: 'Kojo cake from Jambi and Palembang — a dense, legit-sweet green of pandan and suji leaves. Once served to Malay nobility, now harder and harder to find!' },
+  { name: 'Amparan Tatak',    art: 'amparan',    flavour: 'Amparan tatak dari Banjarmasin — lapis ketan dan pisang/sari kaya yang manis legit. Wadainya urang Banjar yang makin langka di pasar wadai!', flavourEn: 'Amparan tatak from Banjarmasin — layers of sticky rice and banana with rich sari kaya, sweet and legit. A Banjarese wadai growing rare in the cake markets!' },
+  { name: 'Bingka',           art: 'bingka',     flavour: 'Bingka dari Banjarmasin — dibakar sampai pinggirnya karamel, tengahnya lembut membal. Bingka berandam legendaris cuma muncul di bulan puasa!', flavourEn: 'Bingka from Banjarmasin — baked until its edges caramelise while the middle stays soft and springy. The legendary soaked bingka appears only in the fasting month!' },
+  { name: 'Cente Manis',      art: 'cente',      flavour: 'Cente manis dari Betawi — mutiara sagu merah muda dalam santan, dibungkus plastik satu-satu. Cantik, kenyal, dan makin jarang yang jual!', flavourEn: 'Cente manis from Betawi — pink sago pearls in coconut milk, wrapped one by one in plastic. Pretty, chewy, and fewer and fewer people sell it!' }
 ];
 /* Honorific suffixes: cycle 0 = the plain name, then Agung, Kaisar,
  * Dewata, and numbered "Takhta Ke-N" cycles after that. */
@@ -2113,7 +2432,7 @@ function genBossDef(bossIndex) {
   var hon = cycle < BOSS_HONORIFICS.length ? BOSS_HONORIFICS[cycle] : 'Takhta Ke-' + (cycle - 2);
   return {
     name: hon ? roster.name + ' ' + hon : roster.name,
-    art: roster.art, flavour: roster.flavour, shift: cycle,
+    art: roster.art, flavour: roster.flavour, flavourEn: roster.flavourEn, shift: cycle,
     hp: Math.round((700 + (bossIndex - 5) * 22) / 10) * 10,
     shakeEvery: Math.max(5, 9 - Math.floor((bossIndex - 5) / 3)),
     gosongEvery: bossIndex >= 12 ? 1 : 2,
@@ -2122,13 +2441,15 @@ function genBossDef(bossIndex) {
 }
 var GEN_NAME_A = ['Panen', 'Rantai', 'Toples', 'Kombo', 'Gabungan', 'Jalan', 'Festival', 'Dapur', 'Pasar', 'Istana'];
 var GEN_NAME_B = ['Raya', 'Akbar', 'Sultan', 'Emas', 'Pusaka', 'Nusantara', 'Legit', 'Manis', 'Gurih', 'Mega'];
+var GEN_NAME_A_EN = ['Harvest', 'Chain', 'Jar', 'Combo', 'Merge', 'Road', 'Festival', 'Kitchen', 'Market', 'Palace'];
+var GEN_NAME_B_EN = ['Grand', 'Great', 'Sultan', 'Gold', 'Heirloom', 'Nusantara', 'Legit', 'Sweet', 'Savory', 'Mega'];
 function genLevel(n) {
   var t = (n - 21) / 79; // 0..1 across the generated span
   if (n % 5 === 0) {
     var bi = n / 5;
     var bd = genBossDef(bi);
     return {
-      name: 'Bos ' + bd.name, goal: { type: 'boss', value: 0 },
+      name: 'Bos ' + bd.name, nameEn: 'Boss ' + bd.name, goal: { type: 'boss', value: 0 },
       drops: Math.min(130, 102 + (bi - 4) * 2), pool: 'std',
       powers: { sambal: 2, aduk: 2, buang: 2 }, boss: bd
     };
@@ -2178,6 +2499,7 @@ function genLevel(n) {
   var pw = [{ sambal: 2, aduk: 1, buang: 2 }, { sambal: 1, aduk: 2, buang: 1 }, { sambal: 2, aduk: 2, buang: 2 }];
   return {
     name: GEN_NAME_A[n % 10] + ' ' + GEN_NAME_B[(n * 7) % 10],
+    nameEn: GEN_NAME_A_EN[n % 10] + ' ' + GEN_NAME_B_EN[(n * 7) % 10],
     goal: goal, drops: drops, pool: pool, powers: pw[n % 3]
   };
 }
@@ -2290,6 +2612,7 @@ var dailyBtn = el('dailyBtn');
 var dailyMsgEl = el('dailyMsg');
 var musicBtn = el('musicBtn');
 var soundBtn2 = el('soundBtn2');
+var langBtn = el('langBtn'); // v3.10: lobby ID|EN language toggle
 var howBtn = el('howBtn');
 var howEl = el('howto');
 var howBackBtn = el('howBack');
@@ -2770,7 +3093,7 @@ function musicLevel() {
   for (var i = 0; i < arr.length; i++) { var d = (arr[i] - 128) / 128; sum += d * d; }
   return Math.sqrt(sum / arr.length);
 }
-function updateMusicBtn() { musicBtn.textContent = musicOn ? 'MUSIK: ON' : 'MUSIK: OFF'; }
+function updateMusicBtn() { musicBtn.textContent = musicOn ? t('musicOn') : t('musicOff'); }
 
 /* =====================================================================
  * ECONOMY (v2.2) — earning Koin Kue, VIP levels, daily bonus.
@@ -2830,39 +3153,35 @@ function updateWalletUI() {
 }
 function renderVip() {
   vipLevelEl.textContent = 'VIP ' + eco.vip;
-  var perks = 'Bonus harian: ' + dailyBonusAmount() + ' koin • Charge kekuatan ekstra tiap main: +' + vipPowerBonus();
-  perks += eco.vip >= 7
-    ? ' • Skin Legenda "Tumpeng Agung" & "Mahkota Emas" sudah masuk pool Gacha!'
-    : (eco.vip >= 3
-      ? ' • Skin Legenda "Tumpeng Agung" sudah masuk pool Gacha! VIP 7 membuka "Mahkota Emas".'
-      : ' • VIP 3 membuka Skin Legenda "Tumpeng Agung", VIP 7 membuka "Mahkota Emas" di Gacha.');
+  var perks = tf('vipPerksBase', dailyBonusAmount(), vipPowerBonus());
+  perks += eco.vip >= 7 ? t('vipPerks7') : (eco.vip >= 3 ? t('vipPerks3') : t('vipPerks0'));
   vipPerksEl.textContent = perks;
   if (eco.vip >= VIP_THRESHOLDS.length) {
-    vipNextEl.textContent = 'MAX • total koin seumur main: ' + eco.lifetime;
+    vipNextEl.textContent = tf('vipMax', eco.lifetime);
     vipFillEl.style.width = '100%';
   } else {
     var prev = eco.vip === 0 ? 0 : VIP_THRESHOLDS[eco.vip - 1];
     var next = VIP_THRESHOLDS[eco.vip];
-    vipNextEl.textContent = eco.lifetime + ' / ' + next + ' koin ke VIP ' + (eco.vip + 1);
+    vipNextEl.textContent = tf('vipNext', eco.lifetime, next, eco.vip + 1);
     vipFillEl.style.width = Math.min(100, Math.max(0, (eco.lifetime - prev) / (next - prev) * 100)) + '%';
   }
   var claimed = eco.lastDaily === todayStr();
   dailyBtn.disabled = claimed;
-  dailyBtn.textContent = claimed ? '✓ Bonus Hari Ini Sudah Diambil' : '🎁 Bonus Harian: +' + dailyBonusAmount() + ' koin';
-  dailyMsgEl.textContent = claimed ? 'Datang lagi besok ya!' : '';
+  dailyBtn.textContent = claimed ? t('dailyClaimed') : tf('dailyBtn', dailyBonusAmount());
+  dailyMsgEl.textContent = claimed ? t('dailyComeBack') : '';
 }
 
 /* ---------------- Skin gallery (lobby picker + gacha collection) ---------------- */
 function skinStatusText(id) {
   var sk = SKINS[id];
-  if (id === currentSkin) return 'Dipakai';
+  if (id === currentSkin) return t('statusEquipped');
   if (sk.gacha) {
-    if (eco.owned[id]) return 'Pakai';
+    if (eco.owned[id]) return t('statusEquip');
     if (sk.vipGate && eco.vip < sk.vipGate) return 'VIP ' + sk.vipGate + '+';
-    return 'Di Gacha';
+    return t('statusInGacha');
   }
-  if (skinUnlocked(id)) return 'Pakai';
-  return 'Level ' + (sk.unlockLevel + 1);
+  if (skinUnlocked(id)) return t('statusEquip');
+  return tf('statusLevel', sk.unlockLevel + 1);
 }
 /* Gallery layout: tiles are grouped under rarity section headers —
  * SKIN LEVEL (the three level-unlock themes) first, then the gacha
@@ -2889,7 +3208,7 @@ function renderSkinGallery(container) {
     if (!ids.length) continue;
     var head = document.createElement('div');
     head.className = 'ghead ghead-' + group.key;
-    head.textContent = group.label;
+    head.textContent = group.key === 'level' ? t('groupLevel') : rarityLabel(group.key);
     container.appendChild(head);
     for (var j = 0; j < ids.length; j++) {
       (function (id) {
@@ -2905,7 +3224,7 @@ function renderSkinGallery(container) {
         var rar = document.createElement('span');
         if (sk.gacha) {
           rar.className = 'rar rar-' + sk.rarity;
-          rar.textContent = RARITY_LABEL[sk.rarity];
+          rar.textContent = rarityLabel(sk.rarity);
         } else {
           rar.className = 'rar rar-level';
           rar.textContent = 'LEVEL';
@@ -3000,8 +3319,8 @@ function renderGacha() {
 function updatePullBtns() {
   pull1Btn.disabled = gachaBusy || eco.coins < GACHA_PRICE;
   pull10Btn.disabled = gachaBusy || eco.coins < GACHA_PRICE * 10;
-  pull1Btn.textContent = 'BUKA 1× • ' + GACHA_PRICE;
-  pull10Btn.textContent = 'BUKA 10× • ' + (GACHA_PRICE * 10);
+  pull1Btn.textContent = tf('pullBtn', 1, GACHA_PRICE);
+  pull10Btn.textContent = tf('pullBtn', 10, GACHA_PRICE * 10);
 }
 function resetGachaStage() {
   gachaBoxEl.classList.remove('hidden');
@@ -3035,13 +3354,11 @@ function showReveal(res) {
   revealSwatchEl.className = 'swatch-big sw-' + res.id;
   paintSkinArt(revealSwatchEl, res.id, 300, 192);
   revealRarityEl.className = 'rarity-banner rar-' + res.rarity;
-  revealRarityEl.textContent = RARITY_LABEL[res.rarity];
+  revealRarityEl.textContent = rarityLabel(res.rarity);
   revealNameEl.textContent = SKINS[res.id].name;
-  revealNoteEl.textContent = res.dup ? 'Duplikat! +' + res.refund + ' koin kembali.' : 'Skin baru masuk koleksi!';
+  revealNoteEl.textContent = res.dup ? tf('revealDup', res.refund) : t('revealNew');
   gachaRevealEl.classList.remove('hidden');
-  gachaMsgEl.textContent = res.dup
-    ? 'Dapat duplikat — koin kembali ' + res.refund + '.'
-    : 'Selamat! Skin baru: ' + SKINS[res.id].name;
+  gachaMsgEl.textContent = res.dup ? tf('gachaMsgDup', res.refund) : tf('gachaMsgNew', SKINS[res.id].name);
 }
 function showMulti(results) {
   clearChildren(gachaMultiEl);
@@ -3055,13 +3372,13 @@ function showMulti(results) {
     card.style.animationDelay = (i * 0.07) + 's';
     var sw = document.createElement('span'); sw.className = 'gsw sw-' + res.id;
     paintSkinArt(sw, res.id, 80, 56);
-    var rar = document.createElement('span'); rar.className = 'rar rar-' + res.rarity; rar.textContent = RARITY_LABEL[res.rarity];
+    var rar = document.createElement('span'); rar.className = 'rar rar-' + res.rarity; rar.textContent = rarityLabel(res.rarity);
     var nm = document.createElement('span'); nm.className = 'gname'; nm.textContent = SKINS[res.id].name;
     card.appendChild(sw); card.appendChild(rar); card.appendChild(nm);
     gachaMultiEl.appendChild(card);
   }
   gachaMultiEl.classList.remove('hidden');
-  gachaMsgEl.textContent = newCount + ' skin baru!' + (refunds ? ' Duplikat kembali ' + refunds + ' koin.' : '');
+  gachaMsgEl.textContent = tf('multiNew', newCount) + (refunds ? tf('multiDup', refunds) : '');
 }
 function startPull(n) {
   if (gachaBusy) return;
@@ -3071,14 +3388,14 @@ function startPull(n) {
     gachaBoxEl.classList.remove('denied');
     void gachaBoxEl.offsetWidth;
     gachaBoxEl.classList.add('denied');
-    gachaMsgEl.textContent = 'Koin Kue kurang! Main dulu untuk mengumpulkan koin.';
+    gachaMsgEl.textContent = t('gachaPoor');
     blip(160, 0.15, 'square', 0.08);
     return;
   }
   gachaBusy = true;
   updatePullBtns();
   resetGachaStage();
-  gachaMsgEl.textContent = 'Mengocok toples…';
+  gachaMsgEl.textContent = t('gachaShaking');
   sndAduk();
   gachaBoxEl.classList.add('shaking');
   setTimeout(function () {
@@ -3166,7 +3483,7 @@ function renderShop() {
     if (!ids.length) continue;
     var head = document.createElement('div');
     head.className = 'ghead ghead-' + group.key;
-    head.textContent = group.label;
+    head.textContent = rarityLabel(group.key);
     shopGridEl.appendChild(head);
     for (var j = 0; j < ids.length; j++) (function (id) {
       var sk = SKINS[id];
@@ -3182,7 +3499,7 @@ function renderShop() {
       paintSkinArt(sw, id, 80, 56, { cakes: true });
       var rar = document.createElement('span');
       rar.className = 'rar rar-' + sk.rarity;
-      rar.textContent = RARITY_LABEL[sk.rarity];
+      rar.textContent = rarityLabel(sk.rarity);
       card.appendChild(rar);
       var nm = document.createElement('span');
       nm.className = 'gname';
@@ -3192,7 +3509,7 @@ function renderShop() {
       btn.type = 'button';
       if (owned) {
         btn.className = 'buy-btn ' + (id === currentSkin ? 'owned' : 'equip');
-        btn.textContent = id === currentSkin ? 'Dipakai ✓' : 'Pakai';
+        btn.textContent = id === currentSkin ? t('shopEquipped') : t('shopEquip');
         btn.disabled = id === currentSkin;
         btn.addEventListener('click', function () {
           userGestured = true; ensureAudio();
@@ -3204,16 +3521,16 @@ function renderShop() {
         });
       } else if (vipLocked) {
         btn.className = 'buy-btn';
-        btn.textContent = '🔒 VIP ' + sk.vipGate + '+';
+        btn.textContent = tf('shopVipLock', sk.vipGate);
         btn.disabled = true;
       } else {
         btn.className = 'buy-btn' + (shopArmId === id ? ' arm' : '');
-        btn.textContent = shopArmId === id ? 'Yakin? ' + price + ' koin' : 'Beli • ' + price;
+        btn.textContent = shopArmId === id ? tf('shopArm', price) : tf('shopBuy', price);
         btn.addEventListener('click', function () {
           userGestured = true; ensureAudio();
           if (eco.coins < price) {
             shopArmClear();
-            shopMsgEl.textContent = 'Koin Kue kurang! "' + sk.name + '" harganya ' + price + ', kamu punya ' + eco.coins + '. Main dulu yuk!';
+            shopMsgEl.textContent = tf('shopPoor', sk.name, price, eco.coins);
             shopMsgEl.classList.add('poor');
             blip(160, 0.15, 'square', 0.1);
             renderShop();
@@ -3223,7 +3540,7 @@ function renderShop() {
             shopArmClear();
             shopArmId = id;
             shopArmTimer = setTimeout(function () { shopArmId = null; shopArmTimer = null; renderShop(); }, 3500);
-            shopMsgEl.textContent = 'Ketuk sekali lagi untuk membeli "' + sk.name + '" seharga ' + price + ' koin.';
+            shopMsgEl.textContent = tf('shopArmMsg', sk.name, price);
             shopMsgEl.classList.remove('poor');
             renderShop();
             return;
@@ -3231,11 +3548,11 @@ function renderShop() {
           shopArmClear();
           var res = buySkin(id);
           if (res.ok) {
-            shopMsgEl.textContent = '🎉 Skin "' + sk.name + '" masuk koleksi! Ketuk "Pakai" untuk memakainya.';
+            shopMsgEl.textContent = tf('shopBought', sk.name);
             shopMsgEl.classList.remove('poor');
             if (sk.rarity === 'legenda') sndWin(); else sndEarn();
           } else {
-            shopMsgEl.textContent = 'Yah, belum bisa dibeli. Coba lagi ya!';
+            shopMsgEl.textContent = t('shopFail');
             shopMsgEl.classList.add('poor');
           }
           renderShop();
@@ -4824,7 +5141,7 @@ function slotSummary(snap) {
     var ec = JSON.parse(snap.data.kueEcoV1 || 'null');
     if (ec) { coins = ec.coins | 0; vip = vipLevelFor(ec.lifetime || 0); }
   } catch (e) { /* ignore */ }
-  return 'Level maks ' + lvl + ' • ' + coins + ' koin • VIP ' + vip;
+  return tf('slotSummary', lvl, coins, vip);
 }
 function reloadGame() {
   try { if (typeof location !== 'undefined' && location.reload) location.reload(); } catch (e) { /* ignore */ }
@@ -4888,7 +5205,7 @@ function renderSaveSection() {
     var nm = document.createElement('b');
     nm.textContent = 'Slot ' + (i + 1);
     var cd = document.createElement('small');
-    cd.textContent = snap ? fmtSaveTime(snap.at) + ' — ' + slotSummary(snap) : 'Kosong';
+    cd.textContent = snap ? fmtSaveTime(snap.at) + ' — ' + slotSummary(snap) : t('slotEmpty');
     info.appendChild(nm);
     info.appendChild(cd);
     row.appendChild(info);
@@ -4897,11 +5214,11 @@ function renderSaveSection() {
     var saveBtn = document.createElement('button');
     saveBtn.type = 'button';
     saveBtn.className = 'mini-btn';
-    saveBtn.textContent = 'Simpan';
+    saveBtn.textContent = t('slotSave');
     saveBtn.addEventListener('click', function () {
       saveToSlot(i);
       saveArm = { key: '', until: 0 };
-      saveMsg = 'Slot ' + (i + 1) + ' tersimpan ✓';
+      saveMsg = tf('slotSaved', i + 1);
       renderSaveSection();
     });
     btns.appendChild(saveBtn);
@@ -4909,7 +5226,7 @@ function renderSaveSection() {
       var loadBtn = document.createElement('button');
       loadBtn.type = 'button';
       loadBtn.className = 'mini-btn';
-      loadBtn.textContent = saveArmFresh('muat', i) ? 'Yakin? Ketuk lagi' : 'Muat';
+      loadBtn.textContent = saveArmFresh('muat', i) ? t('slotLoadArm') : t('slotLoad');
       loadBtn.addEventListener('click', function () {
         if (saveArmFresh('muat', i)) { saveArm = { key: '', until: 0 }; loadFromSlot(i); }
         else armSave('muat', i);
@@ -4918,12 +5235,12 @@ function renderSaveSection() {
       var delBtn = document.createElement('button');
       delBtn.type = 'button';
       delBtn.className = 'mini-btn';
-      delBtn.textContent = saveArmFresh('hapus', i) ? 'Hapus? Ketuk lagi' : 'Hapus';
+      delBtn.textContent = saveArmFresh('hapus', i) ? t('slotDelArm') : t('slotDel');
       delBtn.addEventListener('click', function () {
         if (saveArmFresh('hapus', i)) {
           saveArm = { key: '', until: 0 };
           deleteSlot(i);
-          saveMsg = 'Slot ' + (i + 1) + ' dihapus.';
+          saveMsg = tf('slotDeleted', i + 1);
           renderSaveSection();
         } else armSave('hapus', i);
       });
@@ -5042,21 +5359,22 @@ function startEndless() {
   resetRun({ mode: 'endless', pool: 'std', drops: null, powers: { sambal: 1, aduk: 1, buang: 1 } });
 }
 
-function goalDesc(lv) {
+function goalBare(lv) {
   var g = lv.goal;
-  if (g.type === 'boss') return 'Target: kalahkan BOS ' + lv.boss.name + '!';
-  if (g.type === 'score') return 'Target: Skor ' + g.value;
-  if (g.type === 'tier') return 'Target: buat ' + TIERS[g.value].name;
-  if (g.type === 'merges') return 'Target: ' + g.value + ' gabungan';
-  return 'Target: kombo ×' + g.value;
+  if (g.type === 'boss') return tf('goalBoss', lv.boss.name);
+  if (g.type === 'score') return tf('goalScore', g.value);
+  if (g.type === 'tier') return tf('goalTier', TIERS[g.value].name);
+  if (g.type === 'merges') return tf('goalMerges', g.value);
+  return tf('goalCombo', g.value);
 }
+function goalDesc(lv) { return t('targetPrefix') + goalBare(lv); }
 function goalProgText() {
   var g = LEVELS[levelIdx].goal;
-  if (g.type === 'boss') return boss ? 'HP Bos: ' + Math.max(0, Math.ceil(boss.hp)) + '/' + boss.maxHp : '';
+  if (g.type === 'boss') return boss ? tf('progBossHp', Math.max(0, Math.ceil(boss.hp)), boss.maxHp) : '';
   if (g.type === 'score') return score + ' / ' + g.value;
-  if (g.type === 'tier') return 'terbaik: ' + TIERS[highestTier].name;
+  if (g.type === 'tier') return tf('progTierBest', TIERS[highestTier].name);
   if (g.type === 'merges') return mergesCount + ' / ' + g.value;
-  return 'maks ×' + maxCombo + ' / ×' + g.value;
+  return tf('progComboMax', maxCombo, g.value);
 }
 function goalMet() {
   var g = LEVELS[levelIdx].goal;
@@ -5092,8 +5410,8 @@ function levelComplete() {
   var stars = starsForRun();
   addCoins(40 + 30 * stars); // level completion bonus: 40 + 30 per star
   var unlockMsg = '';
-  if (levelIdx === SKINS.malam.unlockLevel && !progress.stars[levelIdx]) unlockMsg = 'Skin baru terbuka: PASAR MALAM!';
-  if (levelIdx === SKINS.emas.unlockLevel && !progress.stars[levelIdx]) unlockMsg = 'Skin baru terbuka: EMAS!';
+  if (levelIdx === SKINS.malam.unlockLevel && !progress.stars[levelIdx]) unlockMsg = tf('unlockSkin', 'PASAR MALAM');
+  if (levelIdx === SKINS.emas.unlockLevel && !progress.stars[levelIdx]) unlockMsg = tf('unlockSkin', 'EMAS');
   // Boss levels pay a bonus on top (def.bonus + 50 per star) and record
   // the defeat for the crown on the level grid.
   var bossBonus = 0;
@@ -5105,7 +5423,7 @@ function levelComplete() {
   if (!progress.stars[levelIdx] || progress.stars[levelIdx] < stars) progress.stars[levelIdx] = stars;
   if (progress.unlocked < levelIdx + 1) progress.unlocked = Math.min(levelIdx + 1, LEVELS.length - 1);
   saveProgress();
-  resultTitleEl.textContent = 'Level ' + (levelIdx + 1) + ' Selesai!';
+  resultTitleEl.textContent = tf('resultComplete', levelIdx + 1);
   clearChildren(resultStarsEl);
   for (var i = 0; i < 3; i++) {
     var sp = document.createElement('span');
@@ -5113,16 +5431,14 @@ function levelComplete() {
     sp.textContent = '★';
     resultStarsEl.appendChild(sp);
   }
-  resultStatsEl.textContent = 'Skor ' + score + ' • Jatuhan dipakai ' + dropsUsed + '/' + dropsTotal +
-    ' • Gabungan ' + mergesCount + ' • Kombo maks ×' + Math.min(maxCombo, 5) +
-    ' • Koin +' + runCoins;
-  resultUnlockEl.textContent = (bossBonus ? '👑 BOS TAKLUK! Bonus +' + bossBonus + ' koin! ' : '') + unlockMsg;
+  resultStatsEl.textContent = tf('resultStats', score, dropsUsed, dropsTotal, mergesCount, Math.min(maxCombo, 5), runCoins);
+  resultUnlockEl.textContent = (bossBonus ? tf('bossBonusLine', bossBonus) : '') + unlockMsg;
   // v3.8: on a BOSS clear only, gently remind the player to back up
   // their Kode Save (progress is device-local; the code is the only
   // way to carry it to a new phone). Non-blocking; dismissible.
   resultSaveTipEl.classList.toggle('hidden', !LEVELS[levelIdx].boss);
   resultNextBtn.style.display = (levelIdx + 1 < LEVELS.length) ? '' : 'none';
-  resultRetryBtn.textContent = 'Ulang';
+  resultRetryBtn.textContent = t('resultRetry');
   showSheet(resultEl);
   updateLevelBar();
 }
@@ -5134,7 +5450,7 @@ function levelFail(reason) {
   disarm();
   PortalSDK.gameplayStop();
   sndGameOver();
-  resultTitleEl.textContent = 'Belum Berhasil…';
+  resultTitleEl.textContent = t('failTitle');
   clearChildren(resultStarsEl);
   for (var i = 0; i < 3; i++) {
     var sp = document.createElement('span');
@@ -5143,13 +5459,13 @@ function levelFail(reason) {
     resultStarsEl.appendChild(sp);
   }
   var why = reason === 'toples'
-    ? 'Toples kepenuhan! Targetnya ' + goalProgText() + ' dari ' + goalDesc(LEVELS[levelIdx]).replace('Target: ', '') + '.'
-    : 'Jatuhan habis sebelum target tercapai (' + goalProgText() + ').';
+    ? tf('failJar', goalProgText(), goalBare(LEVELS[levelIdx]))
+    : tf('failDrops', goalProgText());
   resultStatsEl.textContent = why;
   resultUnlockEl.textContent = '';
   resultSaveTipEl.classList.add('hidden'); // the backup reminder is for boss CLEARS only
   resultNextBtn.style.display = 'none';
-  resultRetryBtn.textContent = 'Coba Lagi';
+  resultRetryBtn.textContent = t('failRetry');
   showSheet(resultEl);
   updateLevelBar();
 }
@@ -5168,7 +5484,7 @@ function endGame() {
   }
   finalScoreEl.textContent = score;
   finalBestEl.textContent = best;
-  overCoinsEl.textContent = runCoins > 0 ? 'Koin Kue didapat: +' + runCoins : '';
+  overCoinsEl.textContent = runCoins > 0 ? tf('overCoins', runCoins) : '';
   showSheet(overlayEl);
   updateHUD();
 }
@@ -5187,7 +5503,7 @@ function damageBoss(tier, mult) {
     boss.defeated = true;
     burst(W / 2, 44, 60, 9);
     particles.push({ ring: true, x: W / 2, y: 44, r: 30, life: 0.5, max: 0.5, tier: 9 });
-    popups.push({ big: true, x: W / 2, y: 158, text: 'BOS TAKLUK!', life: 1.3, max: 1.3 });
+    popups.push({ big: true, x: W / 2, y: 158, text: t('popupBossDown'), life: 1.3, max: 1.3 });
     sndWin();
   }
 }
@@ -5203,7 +5519,7 @@ function bossInterfere() {
   }
   shake = Math.min(shake + 5, 9);
   sndAduk();
-  popups.push({ big: true, x: W / 2, y: 158, text: 'BOS MENGGUNCANG TOPLES!', life: 0.9, max: 0.9 });
+  popups.push({ big: true, x: W / 2, y: 158, text: t('popupBossShake'), life: 0.9, max: 0.9 });
   if (boss.def.gosongEvery && boss.attacks % boss.def.gosongEvery === 0) spawnGosong();
 }
 
@@ -5234,8 +5550,8 @@ function comboAssist() {
       (byTier[b.tier] = byTier[b.tier] || []).push(b);
     }
     var pairTier = -1;
-    for (var t = 0; t <= MAX_TIER; t++) {
-      if (byTier[t] && byTier[t].length >= 2) { pairTier = t; break; }
+    for (var pt = 0; pt <= MAX_TIER; pt++) {
+      if (byTier[pt] && byTier[pt].length >= 2) { pairTier = pt; break; }
     }
     assistDepth++;
     if (pairTier >= 0) {
@@ -5253,11 +5569,11 @@ function comboAssist() {
       if (nb.x > world.width - nb.r) nb.x = world.width - nb.r;
       if (nb.y > world.height - nb.r) nb.y = world.height - nb.r;
       if (nb.y < nb.r) nb.y = nb.r;
-      popups.push({ x: mx, y: my - nb.r - 24, text: 'PERCIKAN!', life: 1.0, max: 1.0, color: '#c2185b' });
+      popups.push({ x: mx, y: my - nb.r - 24, text: t('popupSpark'), life: 1.0, max: 1.0, color: '#c2185b' });
       onMerge(nb); // the free merge resolves like any other merge
     } else {
       powers.sambal++;
-      popups.push({ x: W / 2, y: Math.round(H * 0.39), text: 'PERCIKAN! +1 SAMBAL', life: 1.0, max: 1.0, color: '#c2185b' });
+      popups.push({ x: W / 2, y: Math.round(H * 0.39), text: t('popupSparkSambal'), life: 1.0, max: 1.0, color: '#c2185b' });
       sndEarn();
     }
     assistDepth--;
@@ -5273,7 +5589,7 @@ function comboAssist() {
     var grant = names[earnCycle % 3];
     earnCycle++;
     powers[grant]++;
-    popups.push({ x: W / 2, y: Math.round(H * 0.39), text: 'BADAI KOMBO! +1 ' + grant.toUpperCase() + (burnt.length ? ' • GOSONG BERSIH!' : ''), life: 1.2, max: 1.2, color: '#c2185b' });
+    popups.push({ x: W / 2, y: Math.round(H * 0.39), text: tf('popupStorm', grant.toUpperCase()) + (burnt.length ? t('popupStormClean') : ''), life: 1.2, max: 1.2, color: '#c2185b' });
     sndEarn();
     assistDepth--;
     updatePowerUI();
@@ -5391,15 +5707,13 @@ function armPower(name) {
   ensureAudio();
   if (armed === name) { disarm(); return; }
   if (powers[name] <= 0) {
-    setPowerHint(name.toUpperCase() + ' habis! Gabungkan kue besar (tier 6+) untuk dapat charge baru.');
+    setPowerHint(tf('powerOut', name.toUpperCase()));
     return;
   }
   if (name === 'aduk') { useAduk(); return; }
   armed = name;
   stageEl.classList.add('armed');
-  setPowerHint(name === 'sambal'
-    ? 'SAMBAL aktif — ketuk satu kue untuk meledakkannya + kue kecil di sekitarnya!'
-    : 'BUANG aktif — ketuk satu kue untuk membuangnya!');
+  setPowerHint(name === 'sambal' ? t('hintSambal') : t('hintBuang'));
   blip(700, 0.08, 'sine', 0.08);
   updatePowerUI();
 }
@@ -5455,7 +5769,7 @@ function fireTarget(x, y) {
 function useAduk() {
   if (screen !== 'playing' || gameOver) return;
   if (powers.aduk <= 0) {
-    setPowerHint('ADUK habis! Gabungkan kue besar (tier 6+) untuk dapat charge baru.');
+    setPowerHint(tf('powerOut', 'ADUK'));
     return;
   }
   if (!world || !world.bodies.length) return;
@@ -5483,15 +5797,15 @@ function updateLevelBar() {
   levelBarEl.classList.toggle('hidden', !show);
   if (!show) return;
   var lv = LEVELS[levelIdx];
-  lvlNameEl.textContent = 'LEVEL ' + (levelIdx + 1) + ' — ' + lv.name;
+  lvlNameEl.textContent = 'LEVEL ' + (levelIdx + 1) + ' — ' + levelName(lv);
   lvlGoalEl.textContent = goalDesc(lv);
   if (screen === 'intro') { // no run yet: show the level's terms, not stale stats
     lvlProgEl.textContent = '';
-    lvlDropsEl.textContent = 'Jatuhan: ' + lv.drops;
+    lvlDropsEl.textContent = tf('dropsLabel', lv.drops);
     return;
   }
   lvlProgEl.textContent = goalProgText();
-  lvlDropsEl.textContent = 'Jatuhan: ' + (dropsLeft === null ? '∞' : dropsLeft);
+  lvlDropsEl.textContent = tf('dropsLabel', dropsLeft === null ? '∞' : dropsLeft);
 }
 
 function updateComboMeter() {
@@ -5518,7 +5832,7 @@ function clearChildren(node) {
 
 function renderMenu() {
   stripNameEl.textContent = profile.name;
-  stripTitleEl.textContent = profile.title ? titleName(profile.title) : 'Belum ada gelar';
+  stripTitleEl.textContent = profile.title ? titleName(profile.title) : t('noTitle');
   stripAvatarWrapEl.className = 'avatar-wrap frame-' + profile.frame;
   paintAvatarArt(stripAvatarWrapEl, profile.avatar, 72, 72);
   paintFrameArt(stripAvatarWrapEl, profile.frame, 72, 72);
@@ -5560,7 +5874,7 @@ function renderMenu() {
   updateWalletUI();
   var done = 0;
   for (var k in progress.stars) if (progress.stars[k]) done++;
-  bestLineEl.textContent = 'Level selesai: ' + done + '/' + LEVELS.length + ' • Best Mode Bebas: ' + best;
+  bestLineEl.textContent = tf('bestLine', done, LEVELS.length, best);
 }
 
 function openMenu() {
@@ -5587,7 +5901,7 @@ function renderProfile() {
   profAvatarWrapEl.className = 'avatar-wrap big frame-' + profile.frame;
   paintAvatarArt(profAvatarWrapEl, profile.avatar, 132, 132);
   paintFrameArt(profAvatarWrapEl, profile.frame, 132, 132);
-  profTitleLineEl.textContent = profile.title ? '« ' + titleName(profile.title) + ' »' : 'Belum memakai gelar';
+  profTitleLineEl.textContent = profile.title ? '« ' + titleName(profile.title) + ' »' : t('noTitleEquipped');
   // Avatar picker (v3.5): avatars are EARNED — only the two starters
   // are open at first. Locked picks are greyed/silhouetted, carry
   // their syarat (condition) on the tile, and tapping one shows the
@@ -5607,15 +5921,15 @@ function renderProfile() {
     btn.appendChild(art);
     var nm = document.createElement('span');
     nm.className = 'av-name';
-    nm.textContent = def.name;
+    nm.textContent = dispName(def);
     btn.appendChild(nm);
     var cd = document.createElement('span');
     cd.className = 'av-cond';
-    cd.textContent = equipped ? 'Dipakai ✓' : (unlocked ? 'Ketuk untuk pakai' : '🔒 ' + def.cond);
+    cd.textContent = equipped ? t('avatarEquipped') : (unlocked ? t('avatarTap') : '🔒 ' + dispCond(def));
     btn.appendChild(cd);
     btn.addEventListener('click', function () {
       if (!avatarUnlocked(def.id)) {
-        avatarHintEl.textContent = '🔒 Avatar ' + def.name + ' masih terkunci — syarat: ' + def.cond + '.';
+        avatarHintEl.textContent = tf('avatarLockedHint', dispName(def), dispCond(def));
         return;
       }
       profile.avatar = def.id;
@@ -5629,16 +5943,16 @@ function renderProfile() {
   renderRank();
   // Stats.
   clearChildren(profStatsEl);
-  profStatsEl.appendChild(statRow('Level Tertinggi', (Math.min(progress.unlocked, LEVELS.length - 1) + 1) + ' / ' + LEVELS.length));
-  profStatsEl.appendChild(statRow('Level Selesai', levelsCompletedCount() + ' / ' + LEVELS.length));
-  profStatsEl.appendChild(statRow('Total Bintang', starsTotal() + ' / ' + (LEVELS.length * 3)));
-  profStatsEl.appendChild(statRow('Bos Ditaklukkan', bossesBeatenCount() + ' / 20'));
+  profStatsEl.appendChild(statRow(t('statHighest'), (Math.min(progress.unlocked, LEVELS.length - 1) + 1) + ' / ' + LEVELS.length));
+  profStatsEl.appendChild(statRow(t('statDone'), levelsCompletedCount() + ' / ' + LEVELS.length));
+  profStatsEl.appendChild(statRow(t('statStars'), starsTotal() + ' / ' + (LEVELS.length * 3)));
+  profStatsEl.appendChild(statRow(t('statBosses'), bossesBeatenCount() + ' / 20'));
   profStatsEl.appendChild(statRow('VIP', 'VIP ' + eco.vip));
-  profStatsEl.appendChild(statRow('Koin Seumur Main', eco.lifetime));
-  profStatsEl.appendChild(statRow('Skin Dimiliki', skinsOwnedCount() + ' / ' + ALL_SKINS.length));
-  profStatsEl.appendChild(statRow('Skor Mode Bebas Terbaik', best));
-  profStatsEl.appendChild(statRow('Kombo Terbaik (satu run)', '×' + Math.max(1, stats.bestCombo)));
-  profStatsEl.appendChild(statRow('Menang Beruntun Terbaik', stats.bestStreak + ' level'));
+  profStatsEl.appendChild(statRow(t('statLifetime'), eco.lifetime));
+  profStatsEl.appendChild(statRow(t('statSkins'), skinsOwnedCount() + ' / ' + ALL_SKINS.length));
+  profStatsEl.appendChild(statRow(t('statEndless'), best));
+  profStatsEl.appendChild(statRow(t('statCombo'), '×' + Math.max(1, stats.bestCombo)));
+  profStatsEl.appendChild(statRow(t('statStreak'), stats.bestStreak + t('streakUnit')));
   // Frames.
   clearChildren(frameListEl);
   FRAMES.forEach(function (fr) {
@@ -5652,15 +5966,15 @@ function renderProfile() {
     var info = document.createElement('span');
     info.className = 'prow-info';
     var nm = document.createElement('b');
-    nm.textContent = fr.name;
+    nm.textContent = dispName(fr);
     var cd = document.createElement('small');
-    cd.textContent = fr.cond;
+    cd.textContent = dispCond(fr);
     info.appendChild(nm);
     info.appendChild(cd);
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'mini-btn';
-    btn.textContent = !unlocked ? '🔒 Terkunci' : (profile.frame === fr.id ? 'Dipakai ✓' : 'Pakai');
+    btn.textContent = !unlocked ? t('rowLocked') : (profile.frame === fr.id ? t('rowEquipped') : t('rowEquip'));
     btn.disabled = !unlocked || profile.frame === fr.id;
     btn.addEventListener('click', function () {
       if (!frameUnlocked(fr.id)) return;
@@ -5684,15 +5998,15 @@ function renderProfile() {
     var info = document.createElement('span');
     info.className = 'prow-info';
     var nm = document.createElement('b');
-    nm.textContent = ti.name;
+    nm.textContent = dispName(ti);
     var cd = document.createElement('small');
-    cd.textContent = ti.cond;
+    cd.textContent = dispCond(ti);
     info.appendChild(nm);
     info.appendChild(cd);
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'mini-btn';
-    btn.textContent = !unlocked ? '🔒 Terkunci' : (equipped ? 'Lepas' : 'Pakai');
+    btn.textContent = !unlocked ? t('rowLocked') : (equipped ? t('rowUnequip') : t('rowEquip'));
     btn.disabled = !unlocked;
     btn.addEventListener('click', function () {
       if (!titleUnlocked(ti.id)) return;
@@ -5728,27 +6042,25 @@ function showIntro(idx) {
   mode = 'level';
   screen = 'intro';
   var lv = LEVELS[idx];
-  introTitleEl.textContent = 'Level ' + (idx + 1) + ' — ' + lv.name;
-  introDropsEl.textContent = 'Kamu punya ' + lv.drops + ' jatuhan. Toples tidak boleh meluap!';
-  var powersLine = 'Kekuatan awal: Sambal ×' + lv.powers.sambal + ' • Aduk ×' + lv.powers.aduk + ' • Buang ×' + lv.powers.buang +
-    '. Gabungkan kue tier 6+ untuk charge tambahan.';
+  introTitleEl.textContent = 'Level ' + (idx + 1) + ' — ' + levelName(lv);
+  introDropsEl.textContent = tf('introDrops', lv.drops);
+  var powersLine = tf('introPowers', lv.powers.sambal, lv.powers.aduk, lv.powers.buang);
   if (lv.boss) {
     // Boss levels get the boss intro card: banner, portrait, flavour.
     introEl.classList.add('boss-intro');
     bossCardEl.classList.remove('hidden');
-    bossBannerEl.textContent = 'BOS LEVEL ' + (idx + 1);
+    bossBannerEl.textContent = tf('bossBanner', idx + 1);
     bossNameEl.textContent = lv.boss.name;
-    bossFlavourEl.textContent = lv.boss.flavour;
+    bossFlavourEl.textContent = bossFlavourOf(lv.boss);
     drawBossPortrait(lv.boss.art, lv.boss.shift || 0);
-    introGoalEl.textContent = goalDesc(lv) + ' HP ' + lv.boss.hp + ' — setiap gabungan melukainya (tier × kombo)!';
-    introStartBtn.textContent = 'MULAI ⚔️';
-    powersLine += ' ⚠️ Bos mengguncang toples tiap ' + lv.boss.shakeEvery + ' jatuhan!' +
-      (lv.boss.gosongEvery ? ' Dia juga menjatuhkan Kue Gosong — bakar dengan SAMBAL/BUANG!' : '');
+    introGoalEl.textContent = goalDesc(lv) + tf('bossGoalSuffix', lv.boss.hp);
+    introStartBtn.textContent = t('bossStart');
+    powersLine += tf('bossWarn', lv.boss.shakeEvery) + (lv.boss.gosongEvery ? t('bossWarnGosong') : '');
   } else {
     introEl.classList.remove('boss-intro');
     bossCardEl.classList.add('hidden');
     introGoalEl.textContent = goalDesc(lv);
-    introStartBtn.textContent = 'Mulai!';
+    introStartBtn.textContent = t('startBtn');
   }
   introPowersEl.textContent = powersLine;
   showSheet(introEl);
@@ -6075,7 +6387,7 @@ function render() {
     ctx.fillStyle = 'rgba(217,60,50,0.9)';
     ctx.font = '700 13px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('PENUH!', W / 2, LINE_Y - 8);
+    ctx.fillText(t('popupFull'), W / 2, LINE_Y - 8);
   }
 
   // bodies (freshly merged snacks get a scale-pop: 0.45 -> overshoot -> 1)
@@ -6216,7 +6528,7 @@ function frame(now) {
     }
     if (expired) {
       removeBodiesFx(expired);
-      popups.push({ x: expired[0].x, y: expired[0].y - 22, text: 'Gosong hangus!', life: 0.8, max: 0.8, color: '#4a2c14' });
+      popups.push({ x: expired[0].x, y: expired[0].y - 22, text: t('popupBurnt'), life: 0.8, max: 0.8, color: '#4a2c14' });
     }
 
     if (cooldown > 0) cooldown -= dt;
@@ -6337,7 +6649,7 @@ window.addEventListener('keydown', function (e) {
  * two controls for the same state; MUSIK is a separate persisted toggle. */
 function updateSoundButtons() {
   muteBtn.textContent = muted ? 'SOUND: OFF' : 'SOUND: ON';
-  soundBtn2.textContent = muted ? 'SUARA: OFF' : 'SUARA: ON';
+  soundBtn2.textContent = muted ? t('soundOff') : t('soundOn');
 }
 function toggleMute() {
   userGestured = true;
@@ -6361,6 +6673,15 @@ musicBtn.addEventListener('click', function () {
   if (musicOn) { ensureAudio(); musicMaybeStart(); } else musicStop();
 });
 updateMusicBtn();
+
+/* v3.10: lobby language toggle — one tap flips ID ⇄ EN, applies
+ * instantly (applyLanguage repaints the open sheet) and persists
+ * into the profile, so it survives restarts and rides save codes. */
+langBtn.addEventListener('click', function () {
+  userGestured = true; ensureAudio();
+  setLanguage(LANG === 'en' ? 'id' : 'en');
+});
+updateLangBtn();
 
 howBtn.addEventListener('click', function () {
   userGestured = true; ensureAudio();
@@ -6400,21 +6721,21 @@ saveExportBtn.addEventListener('click', function () {
     }
   } catch (e) { /* clipboard unavailable: manual copy fallback */ }
   if (saveCodeOutEl.select) saveCodeOutEl.select();
-  saveMsg = copied ? 'Kode save dibuat & disalin ✓ — tempel di perangkat/browser lain.' : 'Kode save dibuat ✓ — salin teksnya dari kotak di atas.';
+  saveMsg = copied ? t('codeCopied') : t('codeMade');
   renderSaveSection();
 });
 saveImportBtn.addEventListener('click', function () {
   if (importSaveCode(saveCodeInEl.value)) {
     reloadGame();
   } else {
-    saveMsg = 'Kode tidak valid ✗ — progresmu TIDAK berubah. Periksa lagi kodenya.';
+    saveMsg = t('codeInvalid');
     renderSaveSection();
   }
 });
 profSaveNameBtn.addEventListener('click', function () {
   userGestured = true; ensureAudio();
   var nm = profNameInputEl.value.trim().slice(0, 16);
-  profile.name = nm || 'Pemain';
+  profile.name = nm || t('defaultName');
   saveProfile();
   renderProfile();
   renderMenu();
@@ -6436,9 +6757,7 @@ dailyBtn.addEventListener('click', function () {
   var amt = claimDaily();
   renderVip();
   updateWalletUI();
-  dailyMsgEl.textContent = amt > 0
-    ? 'Bonus +' + amt + ' koin masuk! Sampai jumpa besok.'
-    : 'Sudah diambil — datang lagi besok ya!';
+  dailyMsgEl.textContent = amt > 0 ? tf('dailyGot', amt) : t('dailyAlready');
   if (amt > 0) sndEarn();
 });
 
@@ -6468,10 +6787,105 @@ powerBtns.sambal.addEventListener('click', function () { userGestured = true; ar
 powerBtns.aduk.addEventListener('click', function () { userGestured = true; armPower('aduk'); });
 powerBtns.buang.addEventListener('click', function () { userGestured = true; armPower('buang'); });
 
+
+/* ---------------- Language switching (v3.10) ----------------
+ * setLanguage() persists the choice into profile.lang (inside
+ * kueProfileV1, so slots + save codes carry it) and repaints
+ * EVERYTHING in place — no reload: the static HTML labels via
+ * applyStaticStrings(), the toggle buttons, and whichever sheet is
+ * currently open via its own renderer. */
+function setText(id, txt) { var e = el(id); if (e) e.textContent = txt; }
+function setHTML(id, html) { var e = el(id); if (e) e.innerHTML = html; }
+function applyStaticStrings() {
+  setText('walletLabelMain', t('coinName'));
+  setText('walletLabelGacha', t('coinName'));
+  setText('walletLabelShop', t('coinName'));
+  setText('menuFlavour', t('menuFlavour'));
+  setText('stripGo', t('stripGo'));
+  var cb = el('continueBtn');
+  if (cb && cb.childNodes && cb.childNodes.length && cb.childNodes[0].nodeType === 3) {
+    cb.childNodes[0].textContent = t('continuePre');
+  }
+  setText('navStart', t('navStart'));
+  setText('navBoss', t('navBoss'));
+  setText('navLatest', t('navLatest'));
+  setText('endlessBtn', t('endlessBtn'));
+  setText('gachaSub', t('gachaSub'));
+  setText('shopSub', t('shopSub'));
+  setText('menuSkinH', t('menuSkinH'));
+  setText('menuSetH', t('menuSetH'));
+  setText('howBtn', t('howBtn'));
+  setText('profH', t('profH'));
+  setText('profSaveName', t('profSaveName'));
+  setText('profRankH', t('profRankH'));
+  setText('profStatsH', t('profStatsH'));
+  setText('profFramesH', t('profFramesH'));
+  setText('profTitlesH', t('profTitlesH'));
+  setText('profSaveH', t('profSaveH'));
+  setHTML('saveNote', t('saveNote'));
+  setText('saveExportBtn', t('saveExportBtn'));
+  setText('saveImportBtn', t('saveImportBtn'));
+  setText('profileBack', t('profileBack'));
+  setText('howH', t('howH'));
+  setText('howBack', t('howBack'));
+  var howListEl = el('howList');
+  if (howListEl) {
+    clearChildren(howListEl);
+    var items = t('howItems');
+    for (var hi = 0; hi < items.length; hi++) {
+      var li = document.createElement('li');
+      li.innerHTML = items[hi];
+      howListEl.appendChild(li);
+    }
+  }
+  setText('gachaFlavour', t('gachaFlavour'));
+  setText('gachaOdds', t('gachaOdds'));
+  setText('gachaCollH', t('gachaCollH'));
+  setText('gachaShopBtn', t('gachaShopBtn'));
+  setText('gachaBack', t('gachaBack'));
+  setText('shopFlavour', t('shopFlavour'));
+  setText('shopNote', t('shopNote'));
+  setText('shopBack', t('shopBack'));
+  setHTML('resultTipText', t('resultTipText'));
+  setText('resultSaveBtn', t('resultSaveBtn'));
+  setText('resultNext', t('resultNext'));
+  setText('powSambalSub', t('powSambalSub'));
+  setText('powAdukSub', t('powAdukSub'));
+  setText('powBuangSub', t('powBuangSub'));
+  var pni = el('profNameInput'); if (pni) pni.placeholder = t('profNamePlaceholder');
+  var sco = el('saveCodeOut'); if (sco) sco.placeholder = t('saveCodeOutPh');
+  var sci = el('saveCodeIn'); if (sci) sci.placeholder = t('saveCodeInPh');
+}
+function updateLangBtn() {
+  if (!langBtn) return;
+  langBtn.innerHTML = LANG === 'en' ? '🌐 ID | <b>EN</b>' : '🌐 <b>ID</b> | EN';
+}
+function applyLanguage() {
+  if (document.documentElement) document.documentElement.lang = LANG;
+  applyStaticStrings();
+  updateLangBtn();
+  updateSoundButtons();
+  updateMusicBtn();
+  if (screen === 'menu') renderMenu();
+  else if (screen === 'profile') renderProfile();
+  else if (screen === 'gacha') renderGacha();
+  else if (screen === 'shop') renderShop();
+  else if (screen === 'intro') showIntro(levelIdx);
+  updateLevelBar();
+  updateWalletUI();
+}
+function setLanguage(l) {
+  LANG = (l === 'en') ? 'en' : 'id';
+  profile.lang = LANG;
+  saveProfile();
+  applyLanguage();
+}
+
 /* ---------------- Boot ---------------- */
 applySkin(currentSkin);
 resetRun({ mode: 'endless', pool: 'std', drops: null, powers: { sambal: 1, aduk: 1, buang: 1 } });
 openMenu(); // the game opens on the menu; the empty jar idles behind it
+applyLanguage(); // v3.10: paint the saved language over every label (ID unless the profile says EN)
 fitPlayfield(); // size the jar to this screen before the first frame
 PortalSDK.loadingFinished();
 requestAnimationFrame(frame);
@@ -6599,15 +7013,19 @@ window.__KUE__ = {
     if (o.avatar && avatarUnlocked(o.avatar)) profile.avatar = o.avatar;
     if (o.frame && frameUnlocked(o.frame)) profile.frame = o.frame;
     if (typeof o.title === 'string' && (o.title === '' || titleUnlocked(o.title))) profile.title = o.title;
+    if (o.lang) setLanguage(o.lang);
     saveProfile();
   },
   /* v3.5: avatar gating test accessors */
   avatarUnlocked: function (id) { return avatarUnlocked(id); },
   getAvatars: function () {
     return AVATARS.map(function (d) {
-      return { id: d.id, name: d.name, kind: d.kind, cond: d.cond, unlocked: avatarUnlocked(d.id) };
+      return { id: d.id, name: dispName(d), kind: d.kind, cond: dispCond(d), unlocked: avatarUnlocked(d.id) };
     });
   },
+  /* v3.10: language test accessors */
+  getLang: function () { return LANG; },
+  setLang: function (l) { setLanguage(l); },
   getStats: function () { return JSON.parse(JSON.stringify(stats)); },
   testSetStats: function (o) {
     if (typeof o.bestCombo === 'number') stats.bestCombo = o.bestCombo;
