@@ -472,7 +472,7 @@ body.themed .lvl-btn.boss { border-color: var(--accent); }
   #levelBar { padding: 3px 10px; font-size: 11px; }
   body.in-game #comboWrap { height: 30px; }
   #levelGrid { max-height: 190px; }
-  #skinRow, #collectionGrid { max-height: 190px; }
+  #skinRow, #collectionGrid, #shopGrid { max-height: 190px; }
   #gachaStage { min-height: 170px; }
   .power { min-height: 44px; padding: 5px 4px 4px; }
   .power small { font-size: 9.5px; }
@@ -609,7 +609,7 @@ body[data-skin="emas"] #levelBar { background: #6b4e08; }
 #dailyMsg { min-height: 14px; }
 
 /* ---------- skin gallery (lobby picker + gacha collection) ---------- */
-#skinRow, #collectionGrid {
+#skinRow, #collectionGrid, #shopGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 7px;
@@ -618,6 +618,8 @@ body[data-skin="emas"] #levelBar { background: #6b4e08; }
   overflow-x: hidden;
   padding: 2px;
 }
+/* v3.8: shop cards get 3 wider columns so the price labels always fit */
+#shopGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .ghead {
   grid-column: 1 / -1;
   font-size: 11px; font-weight: 900; letter-spacing: 0.1em;
@@ -1099,6 +1101,85 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
 /* Level-grid navigation row */
 #bossNav { display: flex; gap: 6px; justify-content: center; margin: 6px 0 2px; flex-wrap: wrap; }
 
+/* =====================================================================
+ * v3.8: SHOP SKIN, RANK LOKAL, boss save-backup reminder
+ * ===================================================================== */
+.big-btn.shop { background: linear-gradient(180deg, #2fa36c, #1d7a4c); }
+#shopMsg { min-height: 15px; font-weight: 800; color: #1d7a4c; }
+#shopMsg.poor { color: #b03a2e; }
+.scard {
+  border: 2px solid #d9a75a;
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px 3px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #3a2410;
+  min-width: 0;
+  overflow: hidden;
+}
+.scard .rar { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 8px; letter-spacing: 0; padding: 2px 4px; }
+.scard .gsw { width: 40px; height: 28px; border-radius: 7px; border: 2px solid rgba(0,0,0,0.25); }
+.scard .gname { font-size: 11.5px; font-weight: 800; line-height: 1.2; text-align: center; overflow-wrap: break-word; max-width: 100%; }
+.scard.active { border-color: #e2703a; box-shadow: 0 0 0 2px rgba(226,112,58,0.45); }
+.scard.locked .gsw { filter: grayscale(1) brightness(0.38); }
+.scard.locked .gname { color: #6e573a; }
+.scard .buy-btn {
+  margin-top: 3px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 5px 1px;
+  border-radius: 8px;
+  border: 2px solid #1d7a4c;
+  background: #e7f6ee;
+  color: #14532d;
+  cursor: pointer;
+  white-space: nowrap;
+  width: 100%;
+  box-sizing: border-box;
+}
+.scard .buy-btn:active { transform: scale(0.96); }
+.scard .buy-btn.arm { background: #ffe9a8; border-color: #b8860b; color: #7a5200; white-space: normal; line-height: 1.15; text-align: center; }
+.scard .buy-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.scard .buy-btn.equip { border-color: #b3540a; background: #fff3e0; color: #8a4a12; }
+.scard .buy-btn.owned { border-color: rgba(0,0,0,0.15); background: #f3ead6; color: #8a6a45; }
+
+#rankBox { text-align: left; }
+.rank-head { display: flex; justify-content: space-between; align-items: baseline; font-weight: 900; }
+#rankName { color: #1d7a4c; font-size: 16.5px; letter-spacing: 0.03em; }
+#rankPoints { font-size: 11.5px; color: #8a6a45; font-weight: 700; }
+#rankFill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #57c98b, #1d9e57);
+  border-radius: 7px; transition: width 0.5s ease;
+}
+#rankNext { margin-top: 2px; }
+
+.save-tip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 8px 9px;
+  border: 2px dashed rgba(46, 125, 50, 0.55);
+  border-radius: 10px;
+  background: rgba(46, 125, 50, 0.08);
+  font-size: 12px;
+  font-weight: 700;
+  color: #2e5d33;
+  text-align: left;
+}
+.save-tip.hidden { display: none; }
+.save-tip .tip-text { flex: 1; line-height: 1.35; }
+.save-tip .mini-btn { margin-top: 0; white-space: nowrap; }
+.save-tip .tip-x {
+  border: none; background: transparent; cursor: pointer;
+  font-size: 14px; font-weight: 900; color: #7a9a7d; padding: 2px 4px;
+}
+
 </style>
 </head>
 <body data-skin="dapur">
@@ -1175,6 +1256,8 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
         <button id="endlessBtn" type="button" class="big-btn alt">Mode Bebas — Endless</button>
         <button id="gachaBtn" type="button" class="big-btn gacha">✦ GACHA SKIN ✦</button>
         <p class="tiny gacha-sub">Buka Toples Misteri — 100 koin per buka</p>
+        <button id="shopBtn" type="button" class="big-btn shop">🛒 SHOP SKIN</button>
+        <p class="tiny gacha-sub">Beli skin langsung pakai Koin Kue — tanpa gacha</p>
         <h2 class="sub">VIP</h2>
         <div id="vipBox">
           <div class="vip-head"><span id="vipLevel">VIP 0</span><span id="vipNext"></span></div>
@@ -1207,6 +1290,12 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
         <h2 class="sub">Avatar</h2>
         <div id="avatarGrid"></div>
         <p id="avatarHint" class="avatar-hint"></p>
+        <h2 class="sub">Rank Lokal</h2>
+        <div id="rankBox">
+          <div class="rank-head"><span id="rankName">Anak Warung</span><span id="rankPoints"></span></div>
+          <div class="vip-track"><div id="rankFill"></div></div>
+          <p class="tiny" id="rankNext"></p>
+        </div>
         <h2 class="sub">Statistik</h2>
         <div id="profStats"></div>
         <h2 class="sub">Bingkai</h2>
@@ -1239,6 +1328,8 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
           <li><b>Level Bos (5, 10, …):</b> kalahkan kue langka raksasa sebelum jatuhan habis! Setiap gabungan melukai bos (tier × kombo). Bos bisa mengguncang toples — dan Bos Level 10 menjatuhkan <b>Kue Gosong</b> yang tidak bisa bergabung; bakar pakai SAMBAL/BUANG atau tunggu 20 detik sampai hangus sendiri.</li>
           <li><b>Bonus Kombo:</b> kombo ×3 memicu <b>Percikan</b> — pasangan kue terkecil di toples bergabung sendiri (atau +1 SAMBAL). Kombo ×5 memicu <b>Badai Kombo</b> — semua Kue Gosong bersih + 1 charge kekuatan gratis!</li>
           <li><b>Koin Kue:</b> didapat dari menggabungkan kue, menyelesaikan level, dan bonus harian VIP. Pakai untuk membuka <b>Gacha Skin</b>!</li>
+          <li><b>Shop Skin:</b> kalau lagi mengincar satu skin tertentu, beli langsung di Shop pakai Koin Kue — harganya menurut rarity (Biasa 300, Langka 800, Epik 2.000, Legenda 5.000). Gacha lebih murah tapi acak; Shop lebih mahal tapi pasti dapat yang kamu mau.</li>
+          <li><b>Rank Lokal:</b> poin rank = total bintang + 2 × level selesai. Naikkan rankmu dari Anak Warung sampai Legenda Nusantara — lihat kemajuannya di Profil.</li>
           <li><b>VIP:</b> makin banyak koin seumur main yang kamu kumpulkan, makin tinggi level VIP-mu — bonus koin harian lebih besar dan charge kekuatan ekstra tiap main.</li>
         </ul>
         <button id="howBack" type="button" class="big-btn">Kembali</button>
@@ -1269,7 +1360,20 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
         <p class="tiny" id="gachaOdds">Peluang: Biasa 55% • Langka 30% • Epik 12% • Legenda 3%. Skin duplikat otomatis berubah jadi koin lagi (40–400 koin tergantung rarity).</p>
         <h2 class="sub">Koleksi Skin</h2>
         <div id="collectionGrid"></div>
+        <button id="gachaShopBtn" type="button" class="mini-btn">🛒 Beli Langsung di Shop</button>
         <button id="gachaBack" type="button" class="mini-btn">Kembali ke Lobi</button>
+      </div>
+    </div>
+
+    <div id="shop" class="sheet hidden">
+      <div class="panel wide shop-panel">
+        <h1>Shop Skin</h1>
+        <p class="flavour">Pilih skin incaranmu dan beli langsung pakai Koin Kue — tanpa acak, tanpa uang asli.</p>
+        <div class="gacha-wallet"><span class="coin-ico"></span><span id="shopCoins">0</span><span class="wallet-label">Koin Kue</span></div>
+        <p class="tiny" id="shopMsg"></p>
+        <div id="shopGrid"></div>
+        <p class="tiny">Harga menurut rarity: Biasa 300 • Langka 800 • Epik 2.000 • Legenda 5.000 koin. Skin Level (Pasar Malam, Emas) tetap hadiah menyelesaikan level — tidak dijual. Skin VIP tetap butuh level VIP-nya dulu.</p>
+        <button id="shopBack" type="button" class="mini-btn">Kembali ke Lobi</button>
       </div>
     </div>
 
@@ -1296,6 +1400,11 @@ body[data-skin="tumpeng"] #title span { color: #a5e8a0; }
         <div id="resultStars" class="stars-big">★★★</div>
         <p id="resultStats"></p>
         <p id="resultUnlock" class="unlock"></p>
+        <div id="resultSaveTip" class="save-tip hidden">
+          <span class="tip-text">💾 Progres makin jauh! Backup pakai <b>Kode Save</b> yuk, biar aman kalau ganti HP.</span>
+          <button id="resultSaveBtn" type="button" class="mini-btn">Profil → Simpanan</button>
+          <button id="resultSaveX" type="button" class="tip-x" aria-label="Tutup pengingat">✕</button>
+        </div>
         <div class="btn-row">
           <button id="resultRetry" type="button" class="big-btn alt">Ulang</button>
           <button id="resultNext" type="button" class="big-btn">Lanjut ▶</button>
@@ -1835,6 +1944,51 @@ function frameUnlocked(id) { for (var i = 0; i < FRAMES.length; i++) if (FRAMES[
 function titleUnlocked(id) { for (var i = 0; i < TITLES.length; i++) if (TITLES[i].id === id) return TITLES[i].test(); return false; }
 function titleName(id) { for (var i = 0; i < TITLES.length; i++) if (TITLES[i].id === id) return TITLES[i].name; return ''; }
 
+/* ---------------- RANK LOKAL (v3.8) ----------------
+ * A local ladder on top of the progress the game already tracks —
+ * no server, no new save keys: points are DERIVED on the spot from
+ * progress (total stars + 2 per completed level, max 300 + 200 =
+ * 500). Warung-themed rungs, deliberately distinct from the Gelar
+ * titles (those are one-off honours; this is a ladder you climb).
+ * The top rung (460) asks for all 100 levels plus ~260 stars, so it
+ * stays rare; a full clear with the QA bot's 203 stars lands at
+ * rank 8 (403 poin) — close, but not handed out. */
+var RANKS = [
+  { name: 'Anak Warung', min: 0 },
+  { name: 'Penjaga Gerobak', min: 15 },
+  { name: 'Peracik Pemula', min: 40 },
+  { name: 'Juru Masak Muda', min: 75 },
+  { name: 'Koki Warung', min: 120 },
+  { name: 'Koki Andal', min: 175 },
+  { name: 'Master Kue', min: 240 },
+  { name: 'Suhu Dapur', min: 310 },
+  { name: 'Raja Dapur Nusantara', min: 380 },
+  { name: 'Legenda Nusantara', min: 460 }
+];
+function rankPoints() { return starsTotal() + levelsCompletedCount() * 2; }
+function rankInfo() {
+  var pts = rankPoints();
+  var idx = 0;
+  for (var i = 0; i < RANKS.length; i++) if (pts >= RANKS[i].min) idx = i;
+  var cur = RANKS[idx];
+  var next = RANKS[idx + 1] || null;
+  return {
+    points: pts, idx: idx, name: cur.name,
+    nextName: next ? next.name : null,
+    toNext: next ? next.min - pts : 0,
+    frac: next ? Math.min(1, Math.max(0, (pts - cur.min) / (next.min - cur.min))) : 1
+  };
+}
+function renderRank() {
+  var ri = rankInfo();
+  rankNameEl.textContent = ri.name;
+  rankPointsEl.textContent = ri.points + ' poin rank';
+  rankFillEl.style.width = Math.round(ri.frac * 100) + '%';
+  rankNextEl.textContent = ri.nextName
+    ? ri.toNext + ' poin lagi ke ' + ri.nextName + ' • Poin = total bintang + 2 × level selesai'
+    : 'Rank tertinggi! 👑 • Poin = total bintang + 2 × level selesai';
+}
+
 /* ---------------- Avatars (v3.5) ----------------
  * Niccolò's rule: profile avatars are EARNED, never all open at the
  * start — every avatar has a syarat (condition). Only two starters are
@@ -2136,6 +2290,23 @@ var pull10Btn = el('pull10Btn');
 var gachaMsgEl = el('gachaMsg');
 var collectionGridEl = el('collectionGrid');
 var gachaBackBtn = el('gachaBack');
+/* v3.8: SHOP SKIN sheet + lobby/gacha entry buttons */
+var shopBtn = el('shopBtn');
+var shopEl = el('shop');
+var shopCoinsEl = el('shopCoins');
+var shopMsgEl = el('shopMsg');
+var shopGridEl = el('shopGrid');
+var shopBackBtn = el('shopBack');
+var gachaShopBtn = el('gachaShopBtn');
+/* v3.8: RANK LOKAL box in the profile sheet */
+var rankNameEl = el('rankName');
+var rankPointsEl = el('rankPoints');
+var rankFillEl = el('rankFill');
+var rankNextEl = el('rankNext');
+/* v3.8: boss-clear save-backup reminder on the result sheet */
+var resultSaveTipEl = el('resultSaveTip');
+var resultSaveBtn = el('resultSaveBtn');
+var resultSaveXBtn = el('resultSaveX');
 /* v3.4: profile strip + profile sheet + grid navigation */
 var profileEl = el('profile');
 var profileStripEl = el('profileStrip');
@@ -2163,7 +2334,7 @@ var saveMsgEl = el('saveMsg');
 var navStartBtn = el('navStart');
 var navBossBtn = el('navBoss');
 var navLatestBtn = el('navLatest');
-var SHEETS = [overlayEl, menuEl, introEl, resultEl, howEl, gachaEl, profileEl];
+var SHEETS = [overlayEl, menuEl, introEl, resultEl, howEl, gachaEl, profileEl, shopEl];
 
 function fitCanvas(c, w, h) {
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -2222,11 +2393,34 @@ var muted = false;
 var userGestured = false; // browsers block AudioContext before a real gesture
 try { muted = localStorage.getItem('kueMuted') === '1'; } catch (e) { /* private mode */ }
 
+/* v3.8: everything audible runs through one master gain (plus a
+ * compressor when the browser offers one) so the louder v3.8 mix
+ * stays clear instead of clipping. Feature-checked throughout: the
+ * headless test stub has no createDynamicsCompressor, and older
+ * browsers may not either — then the master gain alone is the bus. */
+var masterGain = null;
+function sfxDest() { return masterGain || (audioCtx ? audioCtx.destination : null); }
 function ensureAudio() {
   if (!userGestured) return; // stay silent (and warning-free) until first tap/click
   if (!audioCtx) {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (AC) audioCtx = new AC();
+    if (audioCtx && audioCtx.createGain) {
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.95;
+      if (audioCtx.createDynamicsCompressor) {
+        var comp = audioCtx.createDynamicsCompressor();
+        if (comp.threshold) comp.threshold.value = -16;
+        if (comp.knee) comp.knee.value = 18;
+        if (comp.ratio) comp.ratio.value = 5;
+        if (comp.attack) comp.attack.value = 0.004;
+        if (comp.release) comp.release.value = 0.18;
+        masterGain.connect(comp);
+        comp.connect(audioCtx.destination);
+      } else {
+        masterGain.connect(audioCtx.destination);
+      }
+    }
   }
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
   musicMaybeStart(); // the first gesture also starts the music (autoplay policy)
@@ -2243,70 +2437,124 @@ function blip(freq, dur, type, vol, when, glideTo) {
   gain.gain.setValueAtTime(vol || 0.12, t0);
   gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   osc.connect(gain);
-  gain.connect(audioCtx.destination);
+  gain.connect(sfxDest());
   osc.start(t0);
   osc.stop(t0 + dur + 0.02);
 }
 
-function sndDrop() { blip(240, 0.08, 'triangle', 0.08); }
+/* v3.8 SFX pass — louder/clearer than v2.1 (Niccolò's note), voiced
+ * to sit inside the dangdut mix: a soft pop on drop, a rising suling-
+ * style chime arpeggio on merges that climbs with the combo, and a
+ * low kendang-style thump under big-tier merges and boss hits. */
+function sndDrop() { blip(330, 0.09, 'sine', 0.16, 0, 165); } // soft pop: quick downward chirp
 function sndMerge(tier, comboMult) {
   duckMusic(); // keep the pops on top of the music
   // The pop's pitch climbs with the tier — small kue squeak, big kue sing.
   var base = 300 + tier * 55;
-  blip(base, 0.14, 'sine', 0.15, 0, base * 1.6);       // the pop (pitch sweeps up)
-  blip(base * 1.5, 0.16, 'triangle', 0.1, 0.04);
-  if (comboMult >= 3) blip(base * 2, 0.2, 'sine', 0.1, 0.1);
-  if (tier >= 7) { blip(880, 0.25, 'triangle', 0.1, 0.12); blip(1320, 0.3, 'sine', 0.08, 0.2); }
+  blip(base, 0.14, 'sine', 0.20, 0, base * 1.6);       // the pop (pitch sweeps up)
+  blip(base * 1.5, 0.16, 'triangle', 0.13, 0.04);
+  if (comboMult >= 3) blip(base * 2, 0.2, 'sine', 0.12, 0.1);
+  if (tier >= 6) { // heavy hit: a low thump under the sparkle
+    blip(96, 0.22, 'sine', 0.22, 0, 52);
+    blip(880, 0.25, 'triangle', 0.12, 0.12);
+    blip(1320, 0.3, 'sine', 0.10, 0.2);
+  }
 }
+/* The combo chime climbs the same hijaz ladder as the music, one
+ * extra note per combo step (x2 -> 3 notes ... x5 -> 6 notes). */
+var SND_HIJAZ = [440, 466.16, 554.37, 587.33, 659.25, 698.46, 783.99, 880];
 function sndCombo(mult) {
   duckMusic();
-  // A rising arpeggio on top of the merge pop — higher combo, higher notes.
-  var base = 520 + mult * 90;
-  blip(base, 0.12, 'square', 0.06, 0);
-  blip(base * 1.25, 0.12, 'square', 0.06, 0.07);
-  blip(base * 1.5, 0.18, 'square', 0.07, 0.14);
+  var n = Math.min(2 + Math.max(mult, 1), SND_HIJAZ.length);
+  var start = Math.max(0, 3 - Math.floor(mult / 2));
+  for (var i = 0; i < n; i++) {
+    var f = SND_HIJAZ[Math.min(start + i, SND_HIJAZ.length - 1)];
+    blip(f, 0.16, 'sine', 0.11, i * 0.055);
+    blip(f * 2, 0.1, 'sine', 0.045, i * 0.055);
+  }
 }
-function sndPower() { blip(180, 0.3, 'sawtooth', 0.12, 0, 60); blip(1200, 0.15, 'sine', 0.08, 0.05, 300); }
-function sndAduk() { blip(300, 0.35, 'triangle', 0.12, 0, 900); blip(500, 0.3, 'sine', 0.08, 0.08, 1400); }
-function sndEarn() { blip(1046, 0.1, 'sine', 0.09); blip(1568, 0.16, 'sine', 0.09, 0.08); }
+function sndPower() { blip(180, 0.3, 'sawtooth', 0.15, 0, 60); blip(1200, 0.15, 'sine', 0.10, 0.05, 300); }
+function sndAduk() { blip(300, 0.35, 'triangle', 0.15, 0, 900); blip(500, 0.3, 'sine', 0.10, 0.08, 1400); }
+function sndEarn() { blip(1046, 0.1, 'sine', 0.12); blip(1568, 0.16, 'sine', 0.12, 0.08); }
 function sndWin() {
-  blip(523, 0.16, 'triangle', 0.12); blip(659, 0.16, 'triangle', 0.12, 0.14);
-  blip(784, 0.16, 'triangle', 0.12, 0.28); blip(1046, 0.34, 'triangle', 0.13, 0.42);
+  blip(523, 0.16, 'triangle', 0.15); blip(659, 0.16, 'triangle', 0.15, 0.14);
+  blip(784, 0.16, 'triangle', 0.15, 0.28); blip(1046, 0.34, 'triangle', 0.16, 0.42);
 }
 function sndGameOver() {
-  blip(392, 0.25, 'triangle', 0.12);
-  blip(311, 0.25, 'triangle', 0.12, 0.22);
-  blip(233, 0.45, 'triangle', 0.12, 0.44);
+  blip(392, 0.25, 'triangle', 0.15);
+  blip(311, 0.25, 'triangle', 0.15, 0.22);
+  blip(233, 0.45, 'triangle', 0.15, 0.44);
 }
 
 /* =====================================================================
- * MUSIC (v2.1) — a cheerful gamelan-inspired loop, 100% synthesized.
- * C major pentatonic mallet melody (bright metallophone-style tones with
- * inharmonic partials and quick decay) over a soft bouncy bass, shaker
- * and kendang-style drum taps, and a soft gong every 4 bars. 16 bars:
- * an A section (bars 0-7) and a brighter B variation (bars 8-15).
+ * MUSIC (v3.8) — DANGDUT MELAYU SANTAI, 100% synthesized in WebAudio
+ * (no audio files). Niccolò auditioned five styles and locked this
+ * one ("yang kayak gini aja", 2026-12-01); the recipe mirrors the
+ * approved offline reference (sound-sample/buat-dangdut.py):
+ *   - suling (bamboo flute) lead on the hijaz/melayu scale of A:
+ *     A Bb C# D E F G — sine + soft 2nd harmonic, vibrato that blooms
+ *     in after the attack, phrases with real breathing room;
+ *   - kendang dangdut: a low "dang" drum on every beat and skin-slap
+ *     "tak" noise on the off-eighths, plus a closing flick;
+ *   - plucked chord accompaniment (Karplus-Strong strings rendered
+ *     once into buffers at setup) strummed on beats 1 and 3;
+ *   - pizzicato bass pluck: root on beat 1, fifth on beat 3.
+ * Progression Am–Dm–Am–E, 88 BPM, 16 bars (the 8-bar phrase played
+ * twice; the second pass lifts the melody and adds a kendang flick).
  * A lookahead scheduler (25 ms interval, 0.12 s horizon) keeps time.
- * Music runs on its own bus (with an analyser, so tests can "hear" it)
- * at background level and ducks briefly under merge/combo sounds.
- * At combo x3+ an extra percussion layer joins in.
+ * The music bus is louder than v2.1's gamelan loop (0.85 vs 0.55)
+ * and still ducks briefly under merge/combo sounds; at combo x3+ an
+ * extra tak layer joins in. MUSIK toggle + persistence unchanged.
  * ===================================================================== */
-var MUS_BPM = 108;
+var MUS_BPM = 88;
 var MUS_STEP = 60 / MUS_BPM / 4; // seconds per 16th note
 var MUS_BARS = 16;
-var PENTA = [0, 2, 4, 7, 9]; // major pentatonic semitone offsets
-var MUS_ROOTS = [36, 41, 36, 43, 36, 41, 43, 36,   // A: C  F  C  G | C  F  G  C
-                 45, 41, 36, 43, 45, 41, 43, 36];  // B: Am F  C  G | Am F  G  C
-var MUS_MELODY = [ // one row per bar, 8 eighth-note slots, scale degrees (-1 = rest)
-  [4, -1, 5, 6, -1, 6, 5, 4], [5, -1, 4, 3, 4, -1, -1, -1],
-  [4, -1, 5, 6, -1, 7, 6, 5], [6, 5, 4, 3, 4, -1, -1, -1],
-  [7, -1, 6, 5, 6, -1, 5, 4], [5, -1, 4, 3, 4, -1, 3, -1],
-  [4, -1, 5, 6, 7, -1, 6, 5], [4, -1, 3, 4, -1, -1, -1, -1],
-  [6, -1, 7, 8, -1, 8, 7, 6], [7, -1, 6, 5, 6, -1, -1, -1],
-  [5, -1, 6, 7, -1, 6, 5, 4], [5, 4, 3, 4, -1, -1, 3, -1],
-  [7, -1, 6, 5, 6, -1, 7, 8], [8, 7, 6, 5, 6, -1, -1, -1],
-  [6, -1, 5, 4, 5, -1, 4, 3], [4, -1, -1, 3, 4, -1, -1, -1]
+var MUS_BUS_LEVEL = 0.85;
+/* Suling scale degrees -> MIDI (hijaz on A): A4 Bb4 C#5 D5 E5 F5 G5 A5 */
+var HIJAZ = [69, 70, 73, 74, 76, 77, 79, 81];
+/* One row per bar: [eighth-note slot, scale degree] events. */
+var MUS_MELODY = [
+  [[0, 0], [2, 2], [4, 3], [6, 4]],           // 0  Am
+  [[0, 5], [4, 4], [6, 3]],                   // 1  Dm
+  [[0, 4], [2, 3], [4, 2], [6, 1]],           // 2  Am
+  [[0, 0]],                                   // 3  E  (A4 rings the whole bar)
+  [[0, 0], [2, 2], [4, 3], [6, 4]],           // 4  Am
+  [[0, 5], [3, 7], [4, 5], [6, 4]],           // 5  Dm (A5 pickup at slot 3)
+  [[0, 3], [2, 4], [4, 2]],                   // 6  Am
+  [[0, 0]],                                   // 7  E
+  [[0, 0], [2, 2], [4, 3], [6, 6]],           // 8  Am — second pass lifts to G5
+  [[0, 5], [4, 4], [6, 3], [7, 2]],           // 9  Dm + passing tone
+  [[0, 4], [2, 3], [4, 2], [6, 1]],           // 10 Am
+  [[0, 4], [2, 3], [4, 2], [6, 0]],           // 11 E  descending run home
+  [[0, 0], [2, 2], [4, 3], [6, 4]],           // 12 Am
+  [[0, 5], [3, 7], [6, 4]],                   // 13 Dm (A5 rings longer)
+  [[0, 3], [2, 4], [4, 2], [6, 1]],           // 14 Am
+  [[0, 0]]                                    // 15 E  final
 ];
-var MUS_BASS = { 0: 0, 6: 0, 8: 7, 14: 0 }; // 16th step -> semitone offset from the bar root
+var MUS_PROG = ['Am', 'Dm', 'Am', 'E', 'Am', 'Dm', 'Am', 'E',
+                'Am', 'Dm', 'Am', 'E', 'Am', 'Dm', 'Am', 'E'];
+var MUS_CHORDS = {
+  Am: { bass: 45, fifth: 52, tones: [57, 60, 64] },  // A2 / E3 / A3 C4 E4
+  Dm: { bass: 50, fifth: 57, tones: [62, 65, 69] },  // D3 / A3 / D4 F4 A4
+  E:  { bass: 40, fifth: 47, tones: [52, 56, 59] }   // E2 / B2 / E3 G#3 B3
+};
+/* Flattened suling events over the whole loop: step (16ths) ->
+ * {deg, len} where len is the gap to the next event in 16ths, so the
+ * flute note rings exactly until the next phrase note (x0.97). */
+var MUS_EVENTS = {};
+(function () {
+  var flat = [];
+  for (var b = 0; b < MUS_BARS; b++) {
+    var evs = MUS_MELODY[b];
+    for (var i = 0; i < evs.length; i++) flat.push({ step: b * 16 + evs[i][0] * 2, deg: evs[i][1] });
+  }
+  for (var k = 0; k < flat.length; k++) {
+    var nxt = flat[(k + 1) % flat.length];
+    var len = nxt.step - flat[k].step;
+    if (len <= 0) len += MUS_BARS * 16;
+    MUS_EVENTS[flat[k].step] = { deg: flat[k].deg, len: len };
+  }
+})();
 var musicOn = true;
 try { musicOn = localStorage.getItem('kueMusic') !== '0'; } catch (e) { /* default ON */ }
 var musicBus = null;
@@ -2318,104 +2566,152 @@ var musicNextTime = 0;
 var musicNotes = 0; // scheduled-note counter (test evidence + diagnostics)
 
 function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-function pentaMidi(deg) { return 72 + PENTA[deg % 5] + 12 * Math.floor(deg / 5); }
 
 function musicSetup() {
   if (!audioCtx || musicBus) return;
   musicBus = audioCtx.createGain();
-  musicBus.gain.value = 0.55;
+  musicBus.gain.value = MUS_BUS_LEVEL;
   if (audioCtx.createAnalyser) {
     musicAnalyser = audioCtx.createAnalyser();
     musicAnalyser.fftSize = 512;
     musicBus.connect(musicAnalyser);
-    musicAnalyser.connect(audioCtx.destination);
+    musicAnalyser.connect(sfxDest());
   } else {
-    musicBus.connect(audioCtx.destination);
+    musicBus.connect(sfxDest());
   }
   noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate, audioCtx.sampleRate);
   var data = noiseBuf.getChannelData(0);
   for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  buildPluckBuffers();
+}
+/* Karplus-Strong plucked strings, rendered ONCE into buffers at
+ * setup (one per pitch the accompaniment uses) — playback is then a
+ * plain BufferSource, so the per-note cost is negligible. The same
+ * algorithm as the offline reference's pluck() voice. */
+var pluckBuffers = {};
+function buildPluckBuffers() {
+  if (!audioCtx || !audioCtx.createBuffer) return;
+  var wanted = {};
+  for (var name in MUS_CHORDS) {
+    var cd = MUS_CHORDS[name];
+    wanted[cd.bass] = 1; wanted[cd.fifth] = 1;
+    for (var i = 0; i < cd.tones.length; i++) wanted[cd.tones[i]] = 1;
+  }
+  var sr = audioCtx.sampleRate;
+  for (var key in wanted) {
+    var midi = +key;
+    var f = mtof(midi);
+    var dur = f < 130 ? 1.5 : 1.1;
+    var n = Math.floor(sr * dur);
+    var buf = audioCtx.createBuffer(1, n, sr);
+    var out = new Float32Array(n);
+    var N = Math.max(2, Math.round(sr / f));
+    var line = new Float32Array(N);
+    for (var s = 0; s < N; s++) line[s] = Math.random() * 2 - 1;
+    var damp = f < 130 ? 0.9965 : 0.9955;
+    var idx = 0, peak = 0;
+    for (var j = 0; j < n; j++) {
+      var cur = line[idx];
+      line[idx] = damp * 0.5 * (cur + line[(idx + 1) % N]);
+      out[j] = cur;
+      var a = Math.abs(cur);
+      if (a > peak) peak = a;
+      idx = (idx + 1) % N;
+    }
+    if (peak > 0) for (var k = 0; k < n; k++) out[k] = out[k] / peak * 0.85;
+    var ch = buf.getChannelData(0);
+    for (var m = 0; m < n; m++) ch[m] = out[m];
+    pluckBuffers[midi] = buf;
+  }
 }
 function musEnv(param, t, peak, decay) {
   param.setValueAtTime(0.0001, t);
   param.exponentialRampToValueAtTime(peak, t + 0.006);
   param.exponentialRampToValueAtTime(0.0001, t + decay);
 }
-function malletHit(deg, t) {
-  var f = mtof(pentaMidi(deg));
-  var o1 = audioCtx.createOscillator(); o1.type = 'sine'; o1.frequency.value = f;
-  var g1 = audioCtx.createGain(); musEnv(g1.gain, t, 0.12, 0.5);
-  o1.connect(g1); g1.connect(musicBus); o1.start(t); o1.stop(t + 0.55);
-  var o2 = audioCtx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2.76;
-  var g2 = audioCtx.createGain(); musEnv(g2.gain, t, 0.04, 0.16);
-  o2.connect(g2); g2.connect(musicBus); o2.start(t); o2.stop(t + 0.2);
-  var o3 = audioCtx.createOscillator(); o3.type = 'sine'; o3.frequency.value = f * 5.4;
-  var g3 = audioCtx.createGain(); musEnv(g3.gain, t, 0.014, 0.07);
-  o3.connect(g3); g3.connect(musicBus); o3.start(t); o3.stop(t + 0.09);
+/* Suling: sine fundamental + a breath of 2nd harmonic, vibrato that
+ * blooms in over the first quarter second (like the reference's
+ * flute()), slow attack, release inside the note's own length. */
+function sulingHit(deg, t, durSec) {
+  var f = mtof(HIJAZ[deg]);
+  var dur = Math.max(0.22, durSec);
+  var peak = 0.19;
+  var o = audioCtx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+  var o2 = audioCtx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2;
+  var lfo = audioCtx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 5.5;
+  var lfoG = audioCtx.createGain(); lfoG.gain.value = f * 0.006;
+  lfo.connect(lfoG); lfoG.connect(o.frequency); lfoG.connect(o2.frequency);
+  var g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(peak, t + 0.08);
+  g.gain.setValueAtTime(peak * 0.85, t + Math.max(0.09, dur - 0.13));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  var g2 = audioCtx.createGain(); g2.gain.value = 0.2;
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(musicBus);
+  o.start(t); o2.start(t); lfo.start(t);
+  o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05);
   musicNotes++;
 }
-function bassHit(midi, t) {
-  var f = mtof(midi);
-  var o = audioCtx.createOscillator(); o.type = 'triangle'; o.frequency.value = f;
-  var g = audioCtx.createGain(); musEnv(g.gain, t, 0.09, 0.38);
-  o.connect(g); g.connect(musicBus); o.start(t); o.stop(t + 0.42);
-  var o2 = audioCtx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f;
-  var g2 = audioCtx.createGain(); musEnv(g2.gain, t, 0.045, 0.3);
-  o2.connect(g2); g2.connect(musicBus); o2.start(t); o2.stop(t + 0.34);
+/* Plucked string from the pre-rendered Karplus-Strong buffers; a
+ * plain decaying triangle is the fallback if a buffer is missing. */
+function pluckHit(midi, t, vol) {
+  var buf = pluckBuffers[midi];
+  if (buf) {
+    var src = audioCtx.createBufferSource(); src.buffer = buf;
+    var g = audioCtx.createGain(); g.gain.value = vol;
+    src.connect(g); g.connect(musicBus);
+    src.start(t);
+  } else {
+    var o = audioCtx.createOscillator(); o.type = 'triangle'; o.frequency.value = mtof(midi);
+    var g2 = audioCtx.createGain(); musEnv(g2.gain, t, vol, 0.35);
+    o.connect(g2); g2.connect(musicBus); o.start(t); o.stop(t + 0.4);
+  }
   musicNotes++;
 }
-function drumHit(t, base, peak) {
+/* Kendang "dang": a low drum whose pitch falls as the skin settles. */
+function kendangHit(t, vol) {
   var o = audioCtx.createOscillator(); o.type = 'sine';
-  o.frequency.setValueAtTime(base, t);
-  o.frequency.exponentialRampToValueAtTime(base * 0.45, t + 0.09);
-  var g = audioCtx.createGain(); musEnv(g.gain, t, peak, 0.16);
+  o.frequency.setValueAtTime(122, t);
+  o.frequency.exponentialRampToValueAtTime(58, t + 0.1);
+  var g = audioCtx.createGain(); musEnv(g.gain, t, vol, 0.15);
   o.connect(g); g.connect(musicBus); o.start(t); o.stop(t + 0.2);
   musicNotes++;
 }
-function takHit(t) {
-  var o = audioCtx.createOscillator(); o.type = 'square'; o.frequency.value = 320;
-  var g = audioCtx.createGain(); musEnv(g.gain, t, 0.026, 0.05);
-  o.connect(g); g.connect(musicBus); o.start(t); o.stop(t + 0.06);
-  musicNotes++;
-}
-function shakerHit(t, vol) {
+/* Kendang "tak": a short highpassed noise slap. */
+function takHit(t, vol) {
   var src = audioCtx.createBufferSource(); src.buffer = noiseBuf;
-  var bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 6800; bp.Q.value = 0.9;
+  var hp = audioCtx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2800;
   var g = audioCtx.createGain();
   g.gain.setValueAtTime(vol, t);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-  src.connect(bp); bp.connect(g); g.connect(musicBus);
-  src.start(t, Math.random() * 0.5); src.stop(t + 0.06);
-  musicNotes++;
-}
-function gongHit(midi, t) {
-  var f = mtof(midi);
-  var o = audioCtx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
-  var g = audioCtx.createGain(); musEnv(g.gain, t, 0.045, 1.8);
-  o.connect(g); g.connect(musicBus); o.start(t); o.stop(t + 1.9);
-  var o2 = audioCtx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2.02;
-  var g2 = audioCtx.createGain(); musEnv(g2.gain, t, 0.012, 0.9);
-  o2.connect(g2); g2.connect(musicBus); o2.start(t); o2.stop(t + 1.0);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+  src.connect(hp); hp.connect(g); g.connect(musicBus);
+  src.start(t, Math.random() * 0.5); src.stop(t + 0.07);
   musicNotes++;
 }
 function comboActive() { return screen === 'playing' && comboTimer > 0 && combo >= 3; }
 function scheduleStep(step, t) {
   var bar = Math.floor(step / 16) % MUS_BARS;
   var s16 = step % 16;
-  var root = MUS_ROOTS[bar];
-  if (s16 === 0 && bar % 4 === 0) gongHit(root, t);
-  if (MUS_BASS[s16] !== undefined) bassHit(root + 12 + MUS_BASS[s16], t);
-  if (s16 % 2 === 0) {
-    var deg = MUS_MELODY[bar][s16 / 2];
-    if (deg >= 0) malletHit(deg, t);
+  var cd = MUS_CHORDS[MUS_PROG[bar]];
+  // Suling lead: phrase events ring until the next one starts.
+  var ev = MUS_EVENTS[step];
+  if (ev) sulingHit(ev.deg, t, ev.len * MUS_STEP * 0.97);
+  // Kendang dangdut: dang on every beat, tak on the off-eighths,
+  // a closing flick on the last 16th of the bar.
+  if (s16 % 4 === 0) kendangHit(t, 0.30);
+  if (s16 % 4 === 2) takHit(t, 0.085);
+  if (s16 === 15) takHit(t, 0.06);
+  if (bar >= 8 && s16 === 7) takHit(t, 0.05); // second pass: a little lift
+  // Plucked chords strummed on beats 1 and 3 (14 ms stagger, like
+  // fingers across strings); bass root on 1, fifth on 3.
+  if (s16 === 0 || s16 === 8) {
+    for (var j = 0; j < cd.tones.length; j++) pluckHit(cd.tones[j], t + j * 0.014, 0.15);
   }
-  if (s16 % 4 === 2) shakerHit(t, 0.028);
-  if (s16 === 0) drumHit(t, 130, 0.10);
-  if (s16 === 8) drumHit(t, 155, 0.08);
-  if (s16 === 12 && bar >= 8) takHit(t);
-  if (comboActive()) { // high combo: extra percussion layer joins in
-    if (s16 % 2 === 0) shakerHit(t, 0.014);
-    if (s16 === 4) takHit(t);
+  if (s16 === 0) pluckHit(cd.bass, t, 0.42);
+  if (s16 === 8) pluckHit(cd.fifth, t, 0.30);
+  if (comboActive()) { // high combo: extra kendang layer joins in
+    if (s16 === 4) takHit(t, 0.07);
+    if (s16 % 2 === 0) takHit(t, 0.035);
   }
 }
 function musicTick() {
@@ -2444,8 +2740,8 @@ function duckMusic() {
   var g = musicBus.gain;
   g.cancelScheduledValues(t);
   g.setValueAtTime(g.value, t);
-  g.linearRampToValueAtTime(0.30, t + 0.02);
-  g.linearRampToValueAtTime(0.55, t + 0.35);
+  g.linearRampToValueAtTime(0.48, t + 0.02);
+  g.linearRampToValueAtTime(MUS_BUS_LEVEL, t + 0.35);
 }
 function musicLevel() {
   if (!musicAnalyser) return 0;
@@ -2494,6 +2790,7 @@ function claimDaily() {
 function updateWalletUI() {
   coinCountEl.textContent = eco.coins;
   gachaCoinsEl.textContent = eco.coins;
+  shopCoinsEl.textContent = eco.coins;
   var label = eco.vip > 0 ? 'VIP ' + eco.vip : '';
   vipMiniEl.textContent = label;
   vipMiniEl.classList.toggle('hidden', !label);
@@ -2781,6 +3078,156 @@ function startPull(n) {
     gachaBusy = false;
     renderGacha();
   }, 720);
+}
+
+/* =====================================================================
+ * SHOP SKIN (v3.8) — buy the skin you want, directly, with Koin Kue.
+ * The complement to the Gacha: the jar is cheaper but random; the
+ * shop charges a certainty premium. Prices by rarity — Biasa 300 /
+ * Langka 800 / Epik 2.000 / Legenda 5.000 — tuned against the real
+ * economy: a pull costs 100 and a SPECIFIC Legenda from the jar
+ * alone would take ~33 pulls per random Legenda (3% odds) with no
+ * choice of which one, while a full 100-level playthrough earns
+ * ~55k lifetime coins. So the whole Biasa+Langka shelf costs less
+ * than one Legenda, and even a completionist cannot buy the shelf
+ * outright without playing a lot first. In-game coins ONLY — no
+ * real money anywhere, exactly like the Gacha. Purchases land in
+ * the same eco.owned map the Gacha writes, so ownership, avatars
+ * and the Kolektor title all see shop skins identically. Level
+ * skins (Pasar Malam, Emas) are NOT sold — they stay level rewards;
+ * VIP-gated skins still need their VIP tier before they can be
+ * bought (the gate is about prestige, not price).
+ * Buying is two-tap (first tap arms "Yakin?", second confirms),
+ * mirroring the SIMPANAN slot safety pattern.
+ * ===================================================================== */
+var SHOP_PRICE = { biasa: 300, langka: 800, epik: 2000, legenda: 5000 };
+var shopArmId = null;
+var shopArmTimer = null;
+function shopPrice(id) {
+  var sk = SKINS[id];
+  return (sk && sk.gacha) ? SHOP_PRICE[sk.rarity] : null;
+}
+function buySkin(id) {
+  var sk = SKINS[id];
+  if (!sk || !sk.gacha) return { ok: false, reason: 'noshop' };
+  if (eco.owned[id]) return { ok: false, reason: 'owned' };
+  if (sk.vipGate && eco.vip < sk.vipGate) return { ok: false, reason: 'vip' };
+  var price = SHOP_PRICE[sk.rarity];
+  if (eco.coins < price) return { ok: false, reason: 'koin' };
+  eco.coins -= price;
+  eco.owned[id] = true;
+  saveEco();
+  updateWalletUI();
+  return { ok: true, price: price };
+}
+function shopArmClear() {
+  shopArmId = null;
+  if (shopArmTimer) { clearTimeout(shopArmTimer); shopArmTimer = null; }
+}
+function openShop() {
+  screen = 'shop';
+  shopArmClear();
+  shopMsgEl.textContent = '';
+  shopMsgEl.classList.remove('poor');
+  renderShop();
+  showSheet(shopEl);
+  updateLevelBar();
+}
+function renderShop() {
+  updateWalletUI();
+  shopCoinsEl.textContent = eco.coins;
+  clearChildren(shopGridEl);
+  for (var g = 0; g < SKIN_GROUPS.length; g++) {
+    var group = SKIN_GROUPS[g];
+    if (group.key === 'level') continue; // level skins are earned, never sold
+    var ids = [];
+    for (var i = 0; i < GACHA_ORDER.length; i++) {
+      if (skinGroupKey(GACHA_ORDER[i]) === group.key) ids.push(GACHA_ORDER[i]);
+    }
+    if (!ids.length) continue;
+    var head = document.createElement('div');
+    head.className = 'ghead ghead-' + group.key;
+    head.textContent = group.label;
+    shopGridEl.appendChild(head);
+    for (var j = 0; j < ids.length; j++) (function (id) {
+      var sk = SKINS[id];
+      var owned = !!eco.owned[id];
+      var vipLocked = !!(sk.vipGate && eco.vip < sk.vipGate);
+      var price = SHOP_PRICE[sk.rarity];
+      var card = document.createElement('div');
+      card.className = 'scard' + (id === currentSkin ? ' active' : '') + (!owned && vipLocked ? ' locked' : '');
+      card.setAttribute('data-shop-id', id);
+      var sw = document.createElement('span');
+      sw.className = 'gsw sw-' + id;
+      card.appendChild(sw);
+      paintSkinArt(sw, id, 80, 56);
+      var rar = document.createElement('span');
+      rar.className = 'rar rar-' + sk.rarity;
+      rar.textContent = RARITY_LABEL[sk.rarity];
+      card.appendChild(rar);
+      var nm = document.createElement('span');
+      nm.className = 'gname';
+      nm.textContent = sk.name;
+      card.appendChild(nm);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      if (owned) {
+        btn.className = 'buy-btn ' + (id === currentSkin ? 'owned' : 'equip');
+        btn.textContent = id === currentSkin ? 'Dipakai ✓' : 'Pakai';
+        btn.disabled = id === currentSkin;
+        btn.addEventListener('click', function () {
+          userGestured = true; ensureAudio();
+          shopArmClear();
+          applySkin(id);
+          renderShop();
+          renderMenu();
+          renderCollection();
+        });
+      } else if (vipLocked) {
+        btn.className = 'buy-btn';
+        btn.textContent = '🔒 VIP ' + sk.vipGate + '+';
+        btn.disabled = true;
+      } else {
+        btn.className = 'buy-btn' + (shopArmId === id ? ' arm' : '');
+        btn.textContent = shopArmId === id ? 'Yakin? ' + price + ' koin' : 'Beli • ' + price;
+        btn.addEventListener('click', function () {
+          userGestured = true; ensureAudio();
+          if (eco.coins < price) {
+            shopArmClear();
+            shopMsgEl.textContent = 'Koin Kue kurang! "' + sk.name + '" harganya ' + price + ', kamu punya ' + eco.coins + '. Main dulu yuk!';
+            shopMsgEl.classList.add('poor');
+            blip(160, 0.15, 'square', 0.1);
+            renderShop();
+            return;
+          }
+          if (shopArmId !== id) { // first tap arms the confirm
+            shopArmClear();
+            shopArmId = id;
+            shopArmTimer = setTimeout(function () { shopArmId = null; shopArmTimer = null; renderShop(); }, 3500);
+            shopMsgEl.textContent = 'Ketuk sekali lagi untuk membeli "' + sk.name + '" seharga ' + price + ' koin.';
+            shopMsgEl.classList.remove('poor');
+            renderShop();
+            return;
+          }
+          shopArmClear();
+          var res = buySkin(id);
+          if (res.ok) {
+            shopMsgEl.textContent = '🎉 Skin "' + sk.name + '" masuk koleksi! Ketuk "Pakai" untuk memakainya.';
+            shopMsgEl.classList.remove('poor');
+            if (sk.rarity === 'legenda') sndWin(); else sndEarn();
+          } else {
+            shopMsgEl.textContent = 'Yah, belum bisa dibeli. Coba lagi ya!';
+            shopMsgEl.classList.add('poor');
+          }
+          renderShop();
+          renderCollection();
+          renderMenu();
+        });
+      }
+      card.appendChild(btn);
+      shopGridEl.appendChild(card);
+    })(ids[j]);
+  }
 }
 
 /* ---------------- Deterministic decoration RNG ---------------- */
@@ -4448,6 +4895,10 @@ function levelComplete() {
     ' • Gabungan ' + mergesCount + ' • Kombo maks ×' + Math.min(maxCombo, 5) +
     ' • Koin +' + runCoins;
   resultUnlockEl.textContent = (bossBonus ? '👑 BOS TAKLUK! Bonus +' + bossBonus + ' koin! ' : '') + unlockMsg;
+  // v3.8: on a BOSS clear only, gently remind the player to back up
+  // their Kode Save (progress is device-local; the code is the only
+  // way to carry it to a new phone). Non-blocking; dismissible.
+  resultSaveTipEl.classList.toggle('hidden', !LEVELS[levelIdx].boss);
   resultNextBtn.style.display = (levelIdx + 1 < LEVELS.length) ? '' : 'none';
   resultRetryBtn.textContent = 'Ulang';
   showSheet(resultEl);
@@ -4474,6 +4925,7 @@ function levelFail(reason) {
     : 'Jatuhan habis sebelum target tercapai (' + goalProgText() + ').';
   resultStatsEl.textContent = why;
   resultUnlockEl.textContent = '';
+  resultSaveTipEl.classList.add('hidden'); // the backup reminder is for boss CLEARS only
   resultNextBtn.style.display = 'none';
   resultRetryBtn.textContent = 'Coba Lagi';
   showSheet(resultEl);
@@ -4653,6 +5105,7 @@ function onMerge(nb) {
 }
 
 function burst(x, y, r, tier) {
+  if (particles.length > 240) return; // perf guard: never flood the jar
   var colors = ['#f7c948', '#f28bb4', '#8bc98b', '#57b25e', '#eec987', '#ffffff'];
   for (var i = 0; i < 10 + tier; i++) {
     var a = Math.random() * Math.PI * 2;
@@ -4665,6 +5118,23 @@ function burst(x, y, r, tier) {
       color: colors[(Math.random() * colors.length) | 0]
     });
   }
+  // v3.8: big merges throw gold sparks, and a tier-8+ merge gets a
+  // second shockwave ring — the "berat" feel for the heavy kue.
+  if (tier >= 5) {
+    var sparks = tier >= 8 ? 7 : 4;
+    for (var s2 = 0; s2 < sparks; s2++) {
+      var a2 = Math.random() * Math.PI * 2;
+      var sp2 = 90 + Math.random() * 140;
+      particles.push({
+        x: x, y: y,
+        vx: Math.cos(a2) * sp2, vy: Math.sin(a2) * sp2 - 60,
+        life: 0.6 + Math.random() * 0.25, max: 0.85,
+        r: 1.4 + Math.random() * 1.2,
+        color: '#ffd94d'
+      });
+    }
+  }
+  if (tier >= 8) particles.push({ ring: true, x: x, y: y, r: r * 0.3, life: 0.45, max: 0.45, tier: tier });
 }
 
 /* ---------------- Powers ---------------- */
@@ -4933,6 +5403,8 @@ function renderProfile() {
     });
     avatarGridEl.appendChild(btn);
   });
+  // RANK LOKAL (v3.8): derived live from progress — no stored state.
+  renderRank();
   // Stats.
   clearChildren(profStatsEl);
   profStatsEl.appendChild(statRow('Level Tertinggi', (Math.min(progress.unlocked, LEVELS.length - 1) + 1) + ' / ' + LEVELS.length));
@@ -5280,6 +5752,52 @@ function buildBackground() {
   c.fillRect(0, 0, W, 46);
 }
 
+/* ---------------- Living background: drifting steam (v3.8) --------
+ * Warm kue steam, rising slowly inside the jar so the scene breathes
+ * without ever competing with the snacks: four wisps, each a single
+ * pre-rendered radial-gradient sprite, alpha peaking at ~0.085, on
+ * 26–44 s rise cycles. Cost per frame: four drawImage calls — safe
+ * for the 60 fps budget on a mid-range phone. */
+var steamSprite = null;
+var STEAM_WISPS = [
+  { x: 66, period: 34, ph: 0.0, s: 56 },
+  { x: 158, period: 44, ph: 0.37, s: 74 },
+  { x: 252, period: 29, ph: 0.68, s: 50 },
+  { x: 342, period: 39, ph: 0.15, s: 66 }
+];
+function makeSteamSprite() {
+  steamSprite = document.createElement('canvas');
+  steamSprite.width = 96;
+  steamSprite.height = 120;
+  var c = steamSprite.getContext('2d');
+  var g = c.createRadialGradient(48, 60, 4, 48, 60, 52);
+  g.addColorStop(0, 'rgba(255,255,255,0.8)');
+  g.addColorStop(0.55, 'rgba(255,255,255,0.32)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = g;
+  c.beginPath();
+  c.ellipse(48, 60, 34, 52, 0, 0, Math.PI * 2);
+  c.fill();
+}
+function drawSteam() {
+  if (!steamSprite) {
+    try { makeSteamSprite(); } catch (e) { /* no steam, no problem */ }
+    if (!steamSprite) return;
+  }
+  var t = performance.now() / 1000;
+  ctx.save();
+  for (var i = 0; i < STEAM_WISPS.length; i++) {
+    var w = STEAM_WISPS[i];
+    var cyc = (t / w.period + w.ph) % 1;                    // 0 at the base, 1 near the top
+    var y = (H - 46) - cyc * (H - 210);
+    var x = w.x + Math.sin(t * 0.32 + w.ph * 6.28) * 13;   // gentle sideways sway
+    var sc = w.s * (0.8 + cyc * 0.55);
+    ctx.globalAlpha = Math.sin(cyc * Math.PI) * 0.085;     // fade in, fade out
+    ctx.drawImage(steamSprite, x - sc / 2, y - sc * 0.625, sc, sc * 1.25);
+  }
+  ctx.restore();
+}
+
 function applySkin(id) {
   if (!SKINS[id]) return;
   currentSkin = id;
@@ -5308,6 +5826,9 @@ function render() {
 
   // jar interior (pre-rendered per skin)
   if (bgCanvas) ctx.drawImage(bgCanvas, 0, 0, W, H);
+
+  // v3.8: warm steam drifts up the jar — the background is alive
+  drawSteam();
 
   // the boss looms at the top of the jar during a boss fight
   if (boss && screen === 'playing') drawBoss(ctx);
@@ -5623,6 +6144,17 @@ howBtn.addEventListener('click', function () {
 howBackBtn.addEventListener('click', function () { userGestured = true; ensureAudio(); openMenu(); });
 gachaBtn.addEventListener('click', function () { userGestured = true; ensureAudio(); openGacha(); });
 gachaBackBtn.addEventListener('click', function () { userGestured = true; ensureAudio(); openMenu(); });
+/* v3.8: SHOP entry points + the boss-clear save-backup reminder */
+shopBtn.addEventListener('click', function () { userGestured = true; ensureAudio(); openShop(); });
+gachaShopBtn.addEventListener('click', function () { userGestured = true; ensureAudio(); openShop(); });
+shopBackBtn.addEventListener('click', function () { userGestured = true; ensureAudio(); openMenu(); });
+resultSaveBtn.addEventListener('click', function () {
+  userGestured = true; ensureAudio();
+  openProfile();
+  // Land the player right at the Simpanan section of the profile.
+  setTimeout(function () { try { saveAutoEl.scrollIntoView({ block: 'start' }); } catch (e) { /* older browsers */ } }, 60);
+});
+resultSaveXBtn.addEventListener('click', function () { resultSaveTipEl.classList.add('hidden'); });
 profileStripEl.addEventListener('click', function () { userGestured = true; ensureAudio(); openProfile(); });
 profileBackBtn.addEventListener('click', function () { userGestured = true; ensureAudio(); openMenu(); });
 /* v3.7: save-code export/import. Export always mints a FRESH code
@@ -5863,6 +6395,11 @@ window.__KUE__ = {
   levelsCompletedCount: function () { return levelsCompletedCount(); },
   testBeatBoss: function (i) { progress.bossBeaten[i] = true; saveProgress(); },
   openProfile: function () { openProfile(); },
+  /* v3.8: SHOP + RANK test accessors */
+  openShop: function () { openShop(); },
+  buySkin: function (id) { return buySkin(id); },
+  shopPrice: function (id) { return shopPrice(id); },
+  getRank: function () { return rankInfo(); },
   reset: function () { startEndless(); }
 };
 
