@@ -6,6 +6,16 @@
 <title>Kue Nusantara — Merge Game</title>
 <meta name="description" content="Drop and merge Indonesian traditional snacks, from a tiny klepon all the way up to a giant tumpeng.">
 <link rel="icon" href="data:,">
+<!-- PWA: installable + fully offline after the first visit (GitHub Pages
+     deployment). All references are relative; on file:// or portals
+     without these files they simply 404 and the game runs as before. -->
+<meta name="theme-color" content="#241407">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kue Nusantara">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 /* Kue Nusantara — layout. Warm warung-inspired palette, portrait-first.
  * v2: combo meter, powers bar, menu/level sheets, and 3 skins switched via
@@ -5711,6 +5721,23 @@ window.__KUE__ = {
   reset: function () { startEndless(); }
 };
 
+</script>
+<script>
+/* PWA service worker — cache-first app shell so the game works fully
+ * offline after the first visit. Guarded to http(s) only and fully
+ * try/caught: on file:// (downloaded single file) or portals without
+ * sw.js this is a silent no-op and the game runs exactly as before. */
+(function () {
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    if (!/^https?:$/.test(location.protocol)) return;
+    window.addEventListener('load', function () {
+      try {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      } catch (e) { /* no SW — online-only, game unaffected */ }
+    });
+  } catch (e) { /* registration is an enhancement, never a requirement */ }
+})();
 </script>
 </body>
 </html>
